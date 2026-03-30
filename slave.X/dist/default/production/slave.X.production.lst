@@ -1,0 +1,1184 @@
+
+
+Microchip MPLAB XC8 Assembler V3.00 build 20241204225717 
+                                                                                               Sun May 25 09:21:56 2025
+
+Microchip MPLAB XC8 C Compiler v3.00 (Free license) build 20241204225717 Og1 
+     1                           	processor	16F877A
+     2                           	pagewidth 120
+     3                           	opt	flic
+     4                           	psect	strings,global,class=STRING,space=0,delta=2,noexec
+     5                           	psect	cinit,global,class=CODE,space=0,merge=1,delta=2
+     6                           	psect	bssCOMMON,global,class=COMMON,space=1,delta=1,noexec
+     7                           	psect	cstackCOMMON,global,class=COMMON,space=1,delta=1,noexec
+     8                           	psect	maintext,global,class=CODE,space=0,split=1,delta=2
+     9                           	psect	text1,local,class=CODE,space=0,merge=1,delta=2
+    10                           	psect	text2,local,class=CODE,space=0,merge=1,delta=2
+    11                           	psect	text3,local,class=CODE,space=0,merge=1,delta=2
+    12                           	psect	text4,local,class=CODE,space=0,merge=1,delta=2
+    13                           	psect	text5,local,class=CODE,space=0,merge=1,delta=2
+    14                           	psect	text6,local,class=CODE,space=0,merge=1,delta=2
+    15                           	psect	text7,local,class=CODE,space=0,merge=1,delta=2
+    16                           	psect	config,global,abs,ovrld,class=CONFIG,space=4,delta=2,noexec
+    17                           	dabs	1,0x7E,2
+    18     0000                     
+    19                           ; Generated 12/10/2023 GMT
+    20                           ; 
+    21                           ; Copyright © 2023, Microchip Technology Inc. and its subsidiaries ("Microchip")
+    22                           ; All rights reserved.
+    23                           ; 
+    24                           ; This software is developed by Microchip Technology Inc. and its subsidiaries ("Microch
+      +                          ip").
+    25                           ; 
+    26                           ; Redistribution and use in source and binary forms, with or without modification, are
+    27                           ; permitted provided that the following conditions are met:
+    28                           ; 
+    29                           ;     1. Redistributions of source code must retain the above copyright notice, this lis
+      +                          t of
+    30                           ;        conditions and the following disclaimer.
+    31                           ; 
+    32                           ;     2. Redistributions in binary form must reproduce the above copyright notice, this 
+      +                          list
+    33                           ;        of conditions and the following disclaimer in the documentation and/or other
+    34                           ;        materials provided with the distribution. Publication is not required when
+    35                           ;        this file is used in an embedded application.
+    36                           ; 
+    37                           ;     3. Microchip's name may not be used to endorse or promote products derived from th
+      +                          is
+    38                           ;        software without specific prior written permission.
+    39                           ; 
+    40                           ; THIS SOFTWARE IS PROVIDED BY MICROCHIP "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES,
+    41                           ; INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS F
+      +                          OR
+    42                           ; PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL MICROCHIP BE LIABLE FOR ANY DIRECT, INDIREC
+      +                          T,
+    43                           ; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING BUT NOT LIMITED TO
+    44                           ; PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA OR PROFITS; OR BUSINESS
+    45                           ; INTERRUPTION) HOWSOEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, ST
+      +                          RICT
+    46                           ; LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE U
+      +                          SE OF
+    47                           ; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+    48                           ; 
+    49                           ; 
+    50                           ; Code-generator required, PIC16F877A Definitions
+    51                           ; 
+    52                           ; SFR Addresses
+    53     0004                     fsr             equ	4
+    54     0004                     fsr0            equ	4
+    55     0000                     indf            equ	0
+    56     0000                     indf0           equ	0
+    57     0002                     pc              equ	2
+    58     0002                     pcl             equ	2
+    59     000A                     pclath          equ	10
+    60     0003                     status          equ	3
+    61     0000                     INDF            equ	0	;# 
+    62     0001                     TMR0            equ	1	;# 
+    63     0002                     PCL             equ	2	;# 
+    64     0003                     STATUS          equ	3	;# 
+    65     0004                     FSR             equ	4	;# 
+    66     0005                     PORTA           equ	5	;# 
+    67     0006                     PORTB           equ	6	;# 
+    68     0007                     PORTC           equ	7	;# 
+    69     0008                     PORTD           equ	8	;# 
+    70     0009                     PORTE           equ	9	;# 
+    71     000A                     PCLATH          equ	10	;# 
+    72     000B                     INTCON          equ	11	;# 
+    73     000C                     PIR1            equ	12	;# 
+    74     000D                     PIR2            equ	13	;# 
+    75     000E                     TMR1            equ	14	;# 
+    76     000E                     TMR1L           equ	14	;# 
+    77     000F                     TMR1H           equ	15	;# 
+    78     0010                     T1CON           equ	16	;# 
+    79     0011                     TMR2            equ	17	;# 
+    80     0012                     T2CON           equ	18	;# 
+    81     0013                     SSPBUF          equ	19	;# 
+    82     0014                     SSPCON          equ	20	;# 
+    83     0015                     CCPR1           equ	21	;# 
+    84     0015                     CCPR1L          equ	21	;# 
+    85     0016                     CCPR1H          equ	22	;# 
+    86     0017                     CCP1CON         equ	23	;# 
+    87     0018                     RCSTA           equ	24	;# 
+    88     0019                     TXREG           equ	25	;# 
+    89     001A                     RCREG           equ	26	;# 
+    90     001B                     CCPR2           equ	27	;# 
+    91     001B                     CCPR2L          equ	27	;# 
+    92     001C                     CCPR2H          equ	28	;# 
+    93     001D                     CCP2CON         equ	29	;# 
+    94     001E                     ADRESH          equ	30	;# 
+    95     001F                     ADCON0          equ	31	;# 
+    96     0081                     OPTION_REG      equ	129	;# 
+    97     0085                     TRISA           equ	133	;# 
+    98     0086                     TRISB           equ	134	;# 
+    99     0087                     TRISC           equ	135	;# 
+   100     0088                     TRISD           equ	136	;# 
+   101     0089                     TRISE           equ	137	;# 
+   102     008C                     PIE1            equ	140	;# 
+   103     008D                     PIE2            equ	141	;# 
+   104     008E                     PCON            equ	142	;# 
+   105     0091                     SSPCON2         equ	145	;# 
+   106     0092                     PR2             equ	146	;# 
+   107     0093                     SSPADD          equ	147	;# 
+   108     0094                     SSPSTAT         equ	148	;# 
+   109     0098                     TXSTA           equ	152	;# 
+   110     0099                     SPBRG           equ	153	;# 
+   111     009C                     CMCON           equ	156	;# 
+   112     009D                     CVRCON          equ	157	;# 
+   113     009E                     ADRESL          equ	158	;# 
+   114     009F                     ADCON1          equ	159	;# 
+   115     010C                     EEDATA          equ	268	;# 
+   116     010D                     EEADR           equ	269	;# 
+   117     010E                     EEDATH          equ	270	;# 
+   118     010F                     EEADRH          equ	271	;# 
+   119     018C                     EECON1          equ	396	;# 
+   120     018D                     EECON2          equ	397	;# 
+   121     0000                     INDF            equ	0	;# 
+   122     0001                     TMR0            equ	1	;# 
+   123     0002                     PCL             equ	2	;# 
+   124     0003                     STATUS          equ	3	;# 
+   125     0004                     FSR             equ	4	;# 
+   126     0005                     PORTA           equ	5	;# 
+   127     0006                     PORTB           equ	6	;# 
+   128     0007                     PORTC           equ	7	;# 
+   129     0008                     PORTD           equ	8	;# 
+   130     0009                     PORTE           equ	9	;# 
+   131     000A                     PCLATH          equ	10	;# 
+   132     000B                     INTCON          equ	11	;# 
+   133     000C                     PIR1            equ	12	;# 
+   134     000D                     PIR2            equ	13	;# 
+   135     000E                     TMR1            equ	14	;# 
+   136     000E                     TMR1L           equ	14	;# 
+   137     000F                     TMR1H           equ	15	;# 
+   138     0010                     T1CON           equ	16	;# 
+   139     0011                     TMR2            equ	17	;# 
+   140     0012                     T2CON           equ	18	;# 
+   141     0013                     SSPBUF          equ	19	;# 
+   142     0014                     SSPCON          equ	20	;# 
+   143     0015                     CCPR1           equ	21	;# 
+   144     0015                     CCPR1L          equ	21	;# 
+   145     0016                     CCPR1H          equ	22	;# 
+   146     0017                     CCP1CON         equ	23	;# 
+   147     0018                     RCSTA           equ	24	;# 
+   148     0019                     TXREG           equ	25	;# 
+   149     001A                     RCREG           equ	26	;# 
+   150     001B                     CCPR2           equ	27	;# 
+   151     001B                     CCPR2L          equ	27	;# 
+   152     001C                     CCPR2H          equ	28	;# 
+   153     001D                     CCP2CON         equ	29	;# 
+   154     001E                     ADRESH          equ	30	;# 
+   155     001F                     ADCON0          equ	31	;# 
+   156     0081                     OPTION_REG      equ	129	;# 
+   157     0085                     TRISA           equ	133	;# 
+   158     0086                     TRISB           equ	134	;# 
+   159     0087                     TRISC           equ	135	;# 
+   160     0088                     TRISD           equ	136	;# 
+   161     0089                     TRISE           equ	137	;# 
+   162     008C                     PIE1            equ	140	;# 
+   163     008D                     PIE2            equ	141	;# 
+   164     008E                     PCON            equ	142	;# 
+   165     0091                     SSPCON2         equ	145	;# 
+   166     0092                     PR2             equ	146	;# 
+   167     0093                     SSPADD          equ	147	;# 
+   168     0094                     SSPSTAT         equ	148	;# 
+   169     0098                     TXSTA           equ	152	;# 
+   170     0099                     SPBRG           equ	153	;# 
+   171     009C                     CMCON           equ	156	;# 
+   172     009D                     CVRCON          equ	157	;# 
+   173     009E                     ADRESL          equ	158	;# 
+   174     009F                     ADCON1          equ	159	;# 
+   175     010C                     EEDATA          equ	268	;# 
+   176     010D                     EEADR           equ	269	;# 
+   177     010E                     EEDATH          equ	270	;# 
+   178     010F                     EEADRH          equ	271	;# 
+   179     018C                     EECON1          equ	396	;# 
+   180     018D                     EECON2          equ	397	;# 
+   181     0019                     _TXREG          set	25
+   182     0018                     _RCSTA          set	24
+   183     001A                     _RCREG          set	26
+   184     0006                     _PORTB          set	6
+   185     0008                     _PORTD          set	8
+   186     0031                     _RB1            set	49
+   187     0033                     _RB3            set	51
+   188     0064                     _TXIF           set	100
+   189     0065                     _RCIF           set	101
+   190     0099                     _SPBRG          set	153
+   191     0098                     _TXSTA          set	152
+   192     0086                     _TRISBbits      set	134
+   193     0088                     _TRISD          set	136
+   194     043E                     _TRISC6         set	1086
+   195     043F                     _TRISC7         set	1087
+   196                           
+   197                           	psect	strings
+   198     0003                     __pstrings:
+   199     0003                     stringtab:
+   200     0003                     __stringtab:
+   201     0003                     stringcode:	
+   202                           ;	String table - string pointers are 1 byte each
+   203                           
+   204     0003                     stringdir:
+   205     0003  3000               	movlw	high stringdir
+   206     0004  008A               	movwf	10
+   207     0005  0804               	movf	4,w
+   208     0006  0A84               	incf	4,f
+   209     0007  0782               	addwf	2,f
+   210     0008                     __stringbase:
+   211     0008  3400               	retlw	0
+   212     0009                     __end_of__stringtab:
+   213     0009                     STR_1:
+   214     0009  3452               	retlw	82	;'R'
+   215     000A  3478               	retlw	120	;'x'
+   216     000B  3420               	retlw	32	;' '
+   217     000C  3464               	retlw	100	;'d'
+   218     000D  3461               	retlw	97	;'a'
+   219     000E  3474               	retlw	116	;'t'
+   220     000F  3461               	retlw	97	;'a'
+   221     0010  3420               	retlw	32	;' '
+   222     0011  343A               	retlw	58	;':'
+   223     0012  3420               	retlw	32	;' '
+   224     0013  3400               	retlw	0
+   225     0014                     STR_2:
+   226     0014  3454               	retlw	84	;'T'
+   227     0015  3478               	retlw	120	;'x'
+   228     0016  3420               	retlw	32	;' '
+   229     0017  3464               	retlw	100	;'d'
+   230     0018  3461               	retlw	97	;'a'
+   231     0019  3474               	retlw	116	;'t'
+   232     001A  3461               	retlw	97	;'a'
+   233     001B  3420               	retlw	32	;' '
+   234     001C  343A               	retlw	58	;':'
+   235     001D  3420               	retlw	32	;' '
+   236     001E  3400               	retlw	0
+   237                           
+   238                           	psect	cinit
+   239     07FB                     start_initialization:	
+   240                           ; #config settings
+   241                           
+   242     07FB                     __initialization:
+   243                           
+   244                           ; Clear objects allocated to COMMON
+   245     07FB  01F5               	clrf	__pbssCOMMON& (0+127)
+   246     07FC                     end_of_initialization:	
+   247                           ;End of C runtime variable initialization code
+   248                           
+   249     07FC                     __end_of__initialization:
+   250     07FC  0183               	clrf	3
+   251     07FD  120A  118A  2FA4   	ljmp	_main	;jump to C main() function
+   252                           
+   253                           	psect	bssCOMMON
+   254     0075                     __pbssCOMMON:
+   255     0075                     _rx_data:
+   256     0075                     	ds	1
+   257                           
+   258                           	psect	cstackCOMMON
+   259     0070                     __pcstackCOMMON:
+   260     0070                     ?_lcd_init:
+   261     0070                     ?_uart_init:	
+   262                           ; 1 bytes @ 0x0
+   263                           
+   264     0070                     ?_lcd_cmd:	
+   265                           ; 1 bytes @ 0x0
+   266                           
+   267     0070                     ?_lcd_data:	
+   268                           ; 1 bytes @ 0x0
+   269                           
+   270     0070                     ?_to_lower:	
+   271                           ; 1 bytes @ 0x0
+   272                           
+   273     0070                     ?_uart_tx:	
+   274                           ; 1 bytes @ 0x0
+   275                           
+   276     0070                     ?_main:	
+   277                           ; 1 bytes @ 0x0
+   278                           
+   279     0070                     uart_tx@data:	
+   280                           ; 1 bytes @ 0x0
+   281                           
+   282     0070                     to_lower@ch:	
+   283                           ; 1 bytes @ 0x0
+   284                           
+   285     0070                     ??_uart_init:	
+   286                           ; 1 bytes @ 0x0
+   287                           
+   288     0070                     ??_lcd_cmd:	
+   289                           ; 1 bytes @ 0x0
+   290                           
+   291     0070                     ??_lcd_data:	
+   292                           ; 1 bytes @ 0x0
+   293                           
+   294     0070                     ??_to_lower:	
+   295                           ; 1 bytes @ 0x0
+   296                           
+   297     0070                     ??_uart_tx:	
+   298                           ; 1 bytes @ 0x0
+   299                           
+   300                           
+   301                           ; 1 bytes @ 0x0
+   302     0070                     	ds	2
+   303     0072                     lcd_cmd@cmd:
+   304     0072                     lcd_data@data:	
+   305                           ; 1 bytes @ 0x2
+   306                           
+   307                           
+   308                           ; 1 bytes @ 0x2
+   309     0072                     	ds	1
+   310     0073                     ?_lcd_print_string:
+   311     0073                     lcd_print_string@str:	
+   312                           ; 1 bytes @ 0x3
+   313                           
+   314     0073                     ??_lcd_init:	
+   315                           ; 1 bytes @ 0x3
+   316                           
+   317                           
+   318                           ; 1 bytes @ 0x3
+   319     0073                     	ds	1
+   320     0074                     ??_lcd_print_string:
+   321                           
+   322                           ; 1 bytes @ 0x4
+   323     0074                     	ds	1
+   324     0075                     ??_main:
+   325                           
+   326                           	psect	maintext
+   327     07A4                     __pmaintext:	
+   328                           ; 1 bytes @ 0x5
+   329 ;;
+   330 ;;Main: autosize = 0, tempsize = 0, incstack = 0, save=0
+   331 ;;
+   332 ;; *************** function _main *****************
+   333 ;; Defined at:
+   334 ;;		line 31 in file "slave.c"
+   335 ;; Parameters:    Size  Location     Type
+   336 ;;		None
+   337 ;; Auto vars:     Size  Location     Type
+   338 ;;		None
+   339 ;; Return value:  Size  Location     Type
+   340 ;;                  1    wreg      void 
+   341 ;; Registers used:
+   342 ;;		wreg, fsr0l, fsr0h, status,2, status,0, pclath, cstack
+   343 ;; Tracked objects:
+   344 ;;		On entry : B00/0
+   345 ;;		On exit  : 0/0
+   346 ;;		Unchanged: 0/0
+   347 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   348 ;;      Params:         0       0       0       0       0
+   349 ;;      Locals:         0       0       0       0       0
+   350 ;;      Temps:          0       0       0       0       0
+   351 ;;      Totals:         0       0       0       0       0
+   352 ;;Total ram usage:        0 bytes
+   353 ;; Hardware stack levels required when called: 2
+   354 ;; This function calls:
+   355 ;;		_lcd_cmd
+   356 ;;		_lcd_data
+   357 ;;		_lcd_init
+   358 ;;		_lcd_print_string
+   359 ;;		_to_lower
+   360 ;;		_uart_init
+   361 ;;		_uart_tx
+   362 ;; This function is called by:
+   363 ;;		Startup code after reset
+   364 ;; This function uses a non-reentrant model
+   365 ;;
+   366                           
+   367     07A4                     _main:	
+   368                           ;psect for function _main
+   369                           
+   370     07A4                     l725:	
+   371                           ;incstack = 0
+   372                           ; Regs used in _main: [wreg-fsr0h+status,2+status,0+pclath+cstack]
+   373                           
+   374                           
+   375                           ;slave.c: 33:     TRISD = 0x00;
+   376     07A4  1683               	bsf	3,5	;RP0=1, select bank1
+   377     07A5  1303               	bcf	3,6	;RP1=0, select bank1
+   378     07A6  0188               	clrf	8	;volatile
+   379     07A7                     l727:
+   380                           
+   381                           ;slave.c: 34:     TRISBbits.TRISB1 = 0;
+   382     07A7  1086               	bcf	6,1	;volatile
+   383     07A8                     l729:
+   384                           
+   385                           ;slave.c: 35:     TRISBbits.TRISB3 = 0;
+   386     07A8  1186               	bcf	6,3	;volatile
+   387     07A9                     l731:
+   388                           
+   389                           ;slave.c: 36:     TRISC7 = 1;
+   390     07A9  1787               	bsf	7,7	;volatile
+   391     07AA                     l733:
+   392                           
+   393                           ;slave.c: 37:     TRISC6 = 0;
+   394     07AA  1307               	bcf	7,6	;volatile
+   395                           
+   396                           ;slave.c: 39:     PORTD = 0x00;
+   397     07AB  1283               	bcf	3,5	;RP0=0, select bank0
+   398     07AC  1303               	bcf	3,6	;RP1=0, select bank0
+   399     07AD  0188               	clrf	8	;volatile
+   400                           
+   401                           ;slave.c: 40:     PORTB = 0x00;
+   402     07AE  0186               	clrf	6	;volatile
+   403     07AF                     l735:
+   404                           
+   405                           ;slave.c: 42:     lcd_init();
+   406     07AF  120A  118A  277A  120A  118A  	fcall	_lcd_init
+   407     07B4                     l737:
+   408                           
+   409                           ;slave.c: 43:     uart_init();
+   410     07B4  120A  118A  2715  120A  118A  	fcall	_uart_init
+   411     07B9                     l739:
+   412                           
+   413                           ;slave.c: 46:         if (RCIF) {
+   414     07B9  1283               	bcf	3,5	;RP0=0, select bank0
+   415     07BA  1303               	bcf	3,6	;RP1=0, select bank0
+   416     07BB  1E8C               	btfss	12,5	;volatile
+   417     07BC  2FBE               	goto	u71
+   418     07BD  2FBF               	goto	u70
+   419     07BE                     u71:
+   420     07BE  2FB9               	goto	l739
+   421     07BF                     u70:
+   422     07BF                     l741:
+   423                           
+   424                           ;slave.c: 47:             rx_data = RCREG;
+   425     07BF  081A               	movf	26,w	;volatile
+   426     07C0  00F5               	movwf	_rx_data
+   427     07C1                     l743:
+   428                           
+   429                           ;slave.c: 49:             lcd_cmd(0x80);
+   430     07C1  3080               	movlw	128
+   431     07C2  120A  118A  2734  120A  118A  	fcall	_lcd_cmd
+   432     07C7                     l745:
+   433                           
+   434                           ;slave.c: 50:             lcd_print_string("Rx data : ");
+   435     07C7  3001               	movlw	(low ((STR_1-__stringbase)| (0+32768)))& (0+255)
+   436     07C8  00F3               	movwf	lcd_print_string@str
+   437     07C9  120A  118A  275E  120A  118A  	fcall	_lcd_print_string
+   438     07CE                     l747:
+   439                           
+   440                           ;slave.c: 51:             lcd_data(rx_data);
+   441     07CE  0875               	movf	_rx_data,w
+   442     07CF  120A  118A  2749  120A  118A  	fcall	_lcd_data
+   443     07D4                     l749:
+   444                           
+   445                           ;slave.c: 53:             lcd_cmd(0xC0);
+   446     07D4  30C0               	movlw	192
+   447     07D5  120A  118A  2734  120A  118A  	fcall	_lcd_cmd
+   448     07DA                     l751:
+   449                           
+   450                           ;slave.c: 54:             lcd_print_string("Tx data : ");
+   451     07DA  300C               	movlw	(low ((STR_2-__stringbase)| (0+32768)))& (0+255)
+   452     07DB  00F3               	movwf	lcd_print_string@str
+   453     07DC  120A  118A  275E  120A  118A  	fcall	_lcd_print_string
+   454     07E1                     l753:
+   455                           
+   456                           ;slave.c: 55:             lcd_data(to_lower(rx_data));
+   457     07E1  0875               	movf	_rx_data,w
+   458     07E2  120A  118A  2722  120A  118A  	fcall	_to_lower
+   459     07E7  120A  118A  2749  120A  118A  	fcall	_lcd_data
+   460     07EC                     l755:
+   461                           
+   462                           ;slave.c: 57:             uart_tx(to_lower(rx_data));
+   463     07EC  0875               	movf	_rx_data,w
+   464     07ED  120A  118A  2722  120A  118A  	fcall	_to_lower
+   465     07F2  120A  118A  270B  120A  118A  	fcall	_uart_tx
+   466     07F7  2FB9               	goto	l739
+   467     07F8  120A  118A  2800   	ljmp	start
+   468     07FB                     __end_of_main:
+   469                           
+   470                           	psect	text1
+   471     070B                     __ptext1:	
+   472 ;; *************** function _uart_tx *****************
+   473 ;; Defined at:
+   474 ;;		line 70 in file "slave.c"
+   475 ;; Parameters:    Size  Location     Type
+   476 ;;  data            1    wreg     unsigned char 
+   477 ;; Auto vars:     Size  Location     Type
+   478 ;;  data            1    0[COMMON] unsigned char 
+   479 ;; Return value:  Size  Location     Type
+   480 ;;                  1    wreg      void 
+   481 ;; Registers used:
+   482 ;;		wreg
+   483 ;; Tracked objects:
+   484 ;;		On entry : 0/0
+   485 ;;		On exit  : 0/0
+   486 ;;		Unchanged: 0/0
+   487 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   488 ;;      Params:         0       0       0       0       0
+   489 ;;      Locals:         1       0       0       0       0
+   490 ;;      Temps:          0       0       0       0       0
+   491 ;;      Totals:         1       0       0       0       0
+   492 ;;Total ram usage:        1 bytes
+   493 ;; Hardware stack levels used: 1
+   494 ;; This function calls:
+   495 ;;		Nothing
+   496 ;; This function is called by:
+   497 ;;		_main
+   498 ;; This function uses a non-reentrant model
+   499 ;;
+   500                           
+   501     070B                     _uart_tx:	
+   502                           ;psect for function _uart_tx
+   503                           
+   504                           
+   505                           ;incstack = 0
+   506                           ; Regs used in _uart_tx: [wreg]
+   507                           ;uart_tx@data stored from wreg
+   508     070B  00F0               	movwf	uart_tx@data
+   509     070C                     l681:
+   510     070C                     l63:	
+   511                           ;slave.c: 71:     while (!TXIF);
+   512                           
+   513     070C  1283               	bcf	3,5	;RP0=0, select bank0
+   514     070D  1303               	bcf	3,6	;RP1=0, select bank0
+   515     070E  1E0C               	btfss	12,4	;volatile
+   516     070F  2F11               	goto	u41
+   517     0710  2F12               	goto	u40
+   518     0711                     u41:
+   519     0711  2F0C               	goto	l63
+   520     0712                     u40:
+   521     0712                     l683:
+   522                           
+   523                           ;slave.c: 72:     TXREG = data;
+   524     0712  0870               	movf	uart_tx@data,w
+   525     0713  0099               	movwf	25	;volatile
+   526     0714                     l66:
+   527     0714  0008               	return
+   528     0715                     __end_of_uart_tx:
+   529                           
+   530                           	psect	text2
+   531     0715                     __ptext2:	
+   532 ;; *************** function _uart_init *****************
+   533 ;; Defined at:
+   534 ;;		line 63 in file "slave.c"
+   535 ;; Parameters:    Size  Location     Type
+   536 ;;		None
+   537 ;; Auto vars:     Size  Location     Type
+   538 ;;		None
+   539 ;; Return value:  Size  Location     Type
+   540 ;;                  1    wreg      void 
+   541 ;; Registers used:
+   542 ;;		None
+   543 ;; Tracked objects:
+   544 ;;		On entry : 0/0
+   545 ;;		On exit  : 0/0
+   546 ;;		Unchanged: 0/0
+   547 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   548 ;;      Params:         0       0       0       0       0
+   549 ;;      Locals:         0       0       0       0       0
+   550 ;;      Temps:          0       0       0       0       0
+   551 ;;      Totals:         0       0       0       0       0
+   552 ;;Total ram usage:        0 bytes
+   553 ;; Hardware stack levels used: 1
+   554 ;; This function calls:
+   555 ;;		Nothing
+   556 ;; This function is called by:
+   557 ;;		_main
+   558 ;; This function uses a non-reentrant model
+   559 ;;
+   560                           
+   561     0715                     _uart_init:	
+   562                           ;psect for function _uart_init
+   563                           
+   564     0715                     l659:	
+   565                           ;incstack = 0
+   566                           ; Regs used in _uart_init: []
+   567                           
+   568                           
+   569                           ;slave.c: 64:     TXSTA = 0x24;
+   570     0715  3024               	movlw	36
+   571     0716  1683               	bsf	3,5	;RP0=1, select bank1
+   572     0717  1303               	bcf	3,6	;RP1=0, select bank1
+   573     0718  0098               	movwf	24	;volatile
+   574                           
+   575                           ;slave.c: 65:     RCSTA = 0x90;
+   576     0719  3090               	movlw	144
+   577     071A  1283               	bcf	3,5	;RP0=0, select bank0
+   578     071B  1303               	bcf	3,6	;RP1=0, select bank0
+   579     071C  0098               	movwf	24	;volatile
+   580                           
+   581                           ;slave.c: 66:     SPBRG = 38;
+   582     071D  3026               	movlw	38
+   583     071E  1683               	bsf	3,5	;RP0=1, select bank1
+   584     071F  1303               	bcf	3,6	;RP1=0, select bank1
+   585     0720  0099               	movwf	25	;volatile
+   586     0721                     l60:
+   587     0721  0008               	return
+   588     0722                     __end_of_uart_init:
+   589                           
+   590                           	psect	text3
+   591     0722                     __ptext3:	
+   592 ;; *************** function _to_lower *****************
+   593 ;; Defined at:
+   594 ;;		line 76 in file "slave.c"
+   595 ;; Parameters:    Size  Location     Type
+   596 ;;  ch              1    wreg     unsigned char 
+   597 ;; Auto vars:     Size  Location     Type
+   598 ;;  ch              1    0[COMMON] unsigned char 
+   599 ;; Return value:  Size  Location     Type
+   600 ;;                  1    wreg      unsigned char 
+   601 ;; Registers used:
+   602 ;;		wreg, status,2, status,0
+   603 ;; Tracked objects:
+   604 ;;		On entry : 0/0
+   605 ;;		On exit  : 0/0
+   606 ;;		Unchanged: 0/0
+   607 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   608 ;;      Params:         0       0       0       0       0
+   609 ;;      Locals:         1       0       0       0       0
+   610 ;;      Temps:          0       0       0       0       0
+   611 ;;      Totals:         1       0       0       0       0
+   612 ;;Total ram usage:        1 bytes
+   613 ;; Hardware stack levels used: 1
+   614 ;; This function calls:
+   615 ;;		Nothing
+   616 ;; This function is called by:
+   617 ;;		_main
+   618 ;; This function uses a non-reentrant model
+   619 ;;
+   620                           
+   621     0722                     _to_lower:	
+   622                           ;psect for function _to_lower
+   623                           
+   624                           
+   625                           ;incstack = 0
+   626                           ; Regs used in _to_lower: [wreg+status,2+status,0]
+   627                           ;to_lower@ch stored from wreg
+   628     0722  00F0               	movwf	to_lower@ch
+   629     0723                     l669:
+   630                           
+   631                           ;slave.c: 77:     if (ch >= 'A' && ch <= 'D') return ch + 32;
+   632     0723  3041               	movlw	65
+   633     0724  0270               	subwf	to_lower@ch,w
+   634     0725  1C03               	skipc
+   635     0726  2F28               	goto	u21
+   636     0727  2F29               	goto	u20
+   637     0728                     u21:
+   638     0728  2F32               	goto	l677
+   639     0729                     u20:
+   640     0729                     l671:
+   641     0729  3045               	movlw	69
+   642     072A  0270               	subwf	to_lower@ch,w
+   643     072B  1803               	skipnc
+   644     072C  2F2E               	goto	u31
+   645     072D  2F2F               	goto	u30
+   646     072E                     u31:
+   647     072E  2F32               	goto	l677
+   648     072F                     u30:
+   649     072F                     l673:
+   650     072F  0870               	movf	to_lower@ch,w
+   651     0730  3E20               	addlw	32
+   652     0731  2F33               	goto	l70
+   653     0732                     l677:
+   654                           
+   655                           ;slave.c: 78:     return ch;
+   656     0732  0870               	movf	to_lower@ch,w
+   657     0733                     l70:
+   658     0733  0008               	return
+   659     0734                     __end_of_to_lower:
+   660                           
+   661                           	psect	text4
+   662     075E                     __ptext4:	
+   663 ;; *************** function _lcd_print_string *****************
+   664 ;; Defined at:
+   665 ;;		line 112 in file "slave.c"
+   666 ;; Parameters:    Size  Location     Type
+   667 ;;  str             1    3[COMMON] PTR const unsigned char 
+   668 ;;		 -> STR_2(11), STR_1(11), 
+   669 ;; Auto vars:     Size  Location     Type
+   670 ;;		None
+   671 ;; Return value:  Size  Location     Type
+   672 ;;                  1    wreg      void 
+   673 ;; Registers used:
+   674 ;;		wreg, fsr0l, fsr0h, status,2, status,0, pclath, cstack
+   675 ;; Tracked objects:
+   676 ;;		On entry : 0/0
+   677 ;;		On exit  : 0/0
+   678 ;;		Unchanged: 0/0
+   679 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   680 ;;      Params:         1       0       0       0       0
+   681 ;;      Locals:         0       0       0       0       0
+   682 ;;      Temps:          0       0       0       0       0
+   683 ;;      Totals:         1       0       0       0       0
+   684 ;;Total ram usage:        1 bytes
+   685 ;; Hardware stack levels used: 1
+   686 ;; Hardware stack levels required when called: 1
+   687 ;; This function calls:
+   688 ;;		_lcd_data
+   689 ;; This function is called by:
+   690 ;;		_main
+   691 ;; This function uses a non-reentrant model
+   692 ;;
+   693                           
+   694     075E                     _lcd_print_string:	
+   695                           ;psect for function _lcd_print_string
+   696                           
+   697     075E                     l717:	
+   698                           ;incstack = 0
+   699                           ; Regs used in _lcd_print_string: [wreg-fsr0h+status,2+status,0+pclath+cstack]
+   700                           
+   701                           
+   702                           ;slave.c: 113:     while (*str) {
+   703     075E  2F6D               	goto	l723
+   704     075F                     l719:
+   705                           
+   706                           ;slave.c: 114:         lcd_data(*str++);
+   707     075F  0873               	movf	lcd_print_string@str,w
+   708     0760  0084               	movwf	4
+   709     0761  120A  118A  2003  120A  118A  	fcall	stringdir
+   710     0766  120A  118A  2749  120A  118A  	fcall	_lcd_data
+   711     076B                     l721:
+   712     076B  3001               	movlw	1
+   713     076C  07F3               	addwf	lcd_print_string@str,f
+   714     076D                     l723:
+   715                           
+   716                           ;slave.c: 113:     while (*str) {
+   717     076D  0873               	movf	lcd_print_string@str,w
+   718     076E  0084               	movwf	4
+   719     076F  120A  118A  2003  120A  118A  	fcall	stringdir
+   720     0774  3A00               	xorlw	0
+   721     0775  1D03               	skipz
+   722     0776  2F78               	goto	u61
+   723     0777  2F79               	goto	u60
+   724     0778                     u61:
+   725     0778  2F5F               	goto	l719
+   726     0779                     u60:
+   727     0779                     l85:
+   728     0779  0008               	return
+   729     077A                     __end_of_lcd_print_string:
+   730                           
+   731                           	psect	text5
+   732     0749                     __ptext5:	
+   733 ;; *************** function _lcd_data *****************
+   734 ;; Defined at:
+   735 ;;		line 102 in file "slave.c"
+   736 ;; Parameters:    Size  Location     Type
+   737 ;;  data            1    wreg     unsigned char 
+   738 ;; Auto vars:     Size  Location     Type
+   739 ;;  data            1    2[COMMON] unsigned char 
+   740 ;; Return value:  Size  Location     Type
+   741 ;;                  1    wreg      void 
+   742 ;; Registers used:
+   743 ;;		wreg
+   744 ;; Tracked objects:
+   745 ;;		On entry : 0/0
+   746 ;;		On exit  : 0/0
+   747 ;;		Unchanged: 0/0
+   748 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   749 ;;      Params:         0       0       0       0       0
+   750 ;;      Locals:         1       0       0       0       0
+   751 ;;      Temps:          2       0       0       0       0
+   752 ;;      Totals:         3       0       0       0       0
+   753 ;;Total ram usage:        3 bytes
+   754 ;; Hardware stack levels used: 1
+   755 ;; This function calls:
+   756 ;;		Nothing
+   757 ;; This function is called by:
+   758 ;;		_main
+   759 ;;		_lcd_print_string
+   760 ;; This function uses a non-reentrant model
+   761 ;;
+   762                           
+   763     0749                     _lcd_data:	
+   764                           ;psect for function _lcd_data
+   765                           
+   766                           
+   767                           ;incstack = 0
+   768                           ; Regs used in _lcd_data: [wreg]
+   769                           ;lcd_data@data stored from wreg
+   770     0749  00F2               	movwf	lcd_data@data
+   771     074A                     l639:
+   772                           
+   773                           ;slave.c: 103:     RB3 = 1;
+   774     074A  1283               	bcf	3,5	;RP0=0, select bank0
+   775     074B  1303               	bcf	3,6	;RP1=0, select bank0
+   776     074C  1586               	bsf	6,3	;volatile
+   777     074D                     l641:
+   778                           
+   779                           ;slave.c: 104:     PORTD = data;
+   780     074D  0872               	movf	lcd_data@data,w
+   781     074E  0088               	movwf	8	;volatile
+   782     074F                     l643:
+   783                           
+   784                           ;slave.c: 105:     RB1 = 1;
+   785     074F  1486               	bsf	6,1	;volatile
+   786     0750                     l645:
+   787                           
+   788                           ;slave.c: 106:     _delay((unsigned long)((1)*(6000000/4000000.0)));
+   789     0750  0000               	nop
+   790     0751                     l647:
+   791                           
+   792                           ;slave.c: 107:     RB1 = 0;
+   793     0751  1283               	bcf	3,5	;RP0=0, select bank0
+   794     0752  1303               	bcf	3,6	;RP1=0, select bank0
+   795     0753  1086               	bcf	6,1	;volatile
+   796                           
+   797                           ;slave.c: 108:     _delay((unsigned long)((2)*(6000000/4000.0)));
+   798     0754  3004               	movlw	4
+   799     0755  00F1               	movwf	??_lcd_data+1
+   800     0756  30E4               	movlw	228
+   801     0757  00F0               	movwf	??_lcd_data
+   802     0758                     u87:
+   803     0758  0BF0               	decfsz	??_lcd_data,f
+   804     0759  2F58               	goto	u87
+   805     075A  0BF1               	decfsz	??_lcd_data+1,f
+   806     075B  2F58               	goto	u87
+   807     075C  0000               	nop
+   808     075D                     l79:
+   809     075D  0008               	return
+   810     075E                     __end_of_lcd_data:
+   811                           
+   812                           	psect	text6
+   813     077A                     __ptext6:	
+   814 ;; *************** function _lcd_init *****************
+   815 ;; Defined at:
+   816 ;;		line 82 in file "slave.c"
+   817 ;; Parameters:    Size  Location     Type
+   818 ;;		None
+   819 ;; Auto vars:     Size  Location     Type
+   820 ;;		None
+   821 ;; Return value:  Size  Location     Type
+   822 ;;                  1    wreg      void 
+   823 ;; Registers used:
+   824 ;;		wreg, status,2, status,0, pclath, cstack
+   825 ;; Tracked objects:
+   826 ;;		On entry : 0/0
+   827 ;;		On exit  : 0/0
+   828 ;;		Unchanged: 0/0
+   829 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   830 ;;      Params:         0       0       0       0       0
+   831 ;;      Locals:         0       0       0       0       0
+   832 ;;      Temps:          2       0       0       0       0
+   833 ;;      Totals:         2       0       0       0       0
+   834 ;;Total ram usage:        2 bytes
+   835 ;; Hardware stack levels used: 1
+   836 ;; Hardware stack levels required when called: 1
+   837 ;; This function calls:
+   838 ;;		_lcd_cmd
+   839 ;; This function is called by:
+   840 ;;		_main
+   841 ;; This function uses a non-reentrant model
+   842 ;;
+   843                           
+   844     077A                     _lcd_init:	
+   845                           ;psect for function _lcd_init
+   846                           
+   847     077A                     l649:	
+   848                           ;incstack = 0
+   849                           ; Regs used in _lcd_init: [wreg+status,2+status,0+pclath+cstack]
+   850                           
+   851                           
+   852                           ;slave.c: 83:     _delay((unsigned long)((20)*(6000000/4000.0)));
+   853     077A  3027               	movlw	39
+   854     077B  00F4               	movwf	??_lcd_init+1
+   855     077C  30F5               	movlw	245
+   856     077D  00F3               	movwf	??_lcd_init
+   857     077E                     u97:
+   858     077E  0BF3               	decfsz	??_lcd_init,f
+   859     077F  2F7E               	goto	u97
+   860     0780  0BF4               	decfsz	??_lcd_init+1,f
+   861     0781  2F7E               	goto	u97
+   862     0782                     l651:
+   863                           
+   864                           ;slave.c: 84:     lcd_cmd(0x38);
+   865     0782  3038               	movlw	56
+   866     0783  120A  118A  2734  120A  118A  	fcall	_lcd_cmd
+   867     0788                     l653:
+   868                           
+   869                           ;slave.c: 85:     lcd_cmd(0x0C);
+   870     0788  300C               	movlw	12
+   871     0789  120A  118A  2734  120A  118A  	fcall	_lcd_cmd
+   872     078E                     l655:
+   873                           
+   874                           ;slave.c: 86:     lcd_cmd(0x06);
+   875     078E  3006               	movlw	6
+   876     078F  120A  118A  2734  120A  118A  	fcall	_lcd_cmd
+   877     0794                     l657:
+   878                           
+   879                           ;slave.c: 87:     lcd_cmd(0x01);
+   880     0794  3001               	movlw	1
+   881     0795  120A  118A  2734  120A  118A  	fcall	_lcd_cmd
+   882                           
+   883                           ;slave.c: 88:     _delay((unsigned long)((2)*(6000000/4000.0)));
+   884     079A  3004               	movlw	4
+   885     079B  00F4               	movwf	??_lcd_init+1
+   886     079C  30E4               	movlw	228
+   887     079D  00F3               	movwf	??_lcd_init
+   888     079E                     u107:
+   889     079E  0BF3               	decfsz	??_lcd_init,f
+   890     079F  2F9E               	goto	u107
+   891     07A0  0BF4               	decfsz	??_lcd_init+1,f
+   892     07A1  2F9E               	goto	u107
+   893     07A2  0000               	nop
+   894     07A3                     l73:
+   895     07A3  0008               	return
+   896     07A4                     __end_of_lcd_init:
+   897                           
+   898                           	psect	text7
+   899     0734                     __ptext7:	
+   900 ;; *************** function _lcd_cmd *****************
+   901 ;; Defined at:
+   902 ;;		line 92 in file "slave.c"
+   903 ;; Parameters:    Size  Location     Type
+   904 ;;  cmd             1    wreg     unsigned char 
+   905 ;; Auto vars:     Size  Location     Type
+   906 ;;  cmd             1    2[COMMON] unsigned char 
+   907 ;; Return value:  Size  Location     Type
+   908 ;;                  1    wreg      void 
+   909 ;; Registers used:
+   910 ;;		wreg
+   911 ;; Tracked objects:
+   912 ;;		On entry : 0/0
+   913 ;;		On exit  : 0/0
+   914 ;;		Unchanged: 0/0
+   915 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   916 ;;      Params:         0       0       0       0       0
+   917 ;;      Locals:         1       0       0       0       0
+   918 ;;      Temps:          2       0       0       0       0
+   919 ;;      Totals:         3       0       0       0       0
+   920 ;;Total ram usage:        3 bytes
+   921 ;; Hardware stack levels used: 1
+   922 ;; This function calls:
+   923 ;;		Nothing
+   924 ;; This function is called by:
+   925 ;;		_main
+   926 ;;		_lcd_init
+   927 ;; This function uses a non-reentrant model
+   928 ;;
+   929                           
+   930     0734                     _lcd_cmd:	
+   931                           ;psect for function _lcd_cmd
+   932                           
+   933                           
+   934                           ;incstack = 0
+   935                           ; Regs used in _lcd_cmd: [wreg]
+   936                           ;lcd_cmd@cmd stored from wreg
+   937     0734  00F2               	movwf	lcd_cmd@cmd
+   938     0735                     l629:
+   939                           
+   940                           ;slave.c: 93:     RB3 = 0;
+   941     0735  1283               	bcf	3,5	;RP0=0, select bank0
+   942     0736  1303               	bcf	3,6	;RP1=0, select bank0
+   943     0737  1186               	bcf	6,3	;volatile
+   944     0738                     l631:
+   945                           
+   946                           ;slave.c: 94:     PORTD = cmd;
+   947     0738  0872               	movf	lcd_cmd@cmd,w
+   948     0739  0088               	movwf	8	;volatile
+   949     073A                     l633:
+   950                           
+   951                           ;slave.c: 95:     RB1 = 1;
+   952     073A  1486               	bsf	6,1	;volatile
+   953     073B                     l635:
+   954                           
+   955                           ;slave.c: 96:     _delay((unsigned long)((1)*(6000000/4000000.0)));
+   956     073B  0000               	nop
+   957     073C                     l637:
+   958                           
+   959                           ;slave.c: 97:     RB1 = 0;
+   960     073C  1283               	bcf	3,5	;RP0=0, select bank0
+   961     073D  1303               	bcf	3,6	;RP1=0, select bank0
+   962     073E  1086               	bcf	6,1	;volatile
+   963                           
+   964                           ;slave.c: 98:     _delay((unsigned long)((2)*(6000000/4000.0)));
+   965     073F  3004               	movlw	4
+   966     0740  00F1               	movwf	??_lcd_cmd+1
+   967     0741  30E4               	movlw	228
+   968     0742  00F0               	movwf	??_lcd_cmd
+   969     0743                     u117:
+   970     0743  0BF0               	decfsz	??_lcd_cmd,f
+   971     0744  2F43               	goto	u117
+   972     0745  0BF1               	decfsz	??_lcd_cmd+1,f
+   973     0746  2F43               	goto	u117
+   974     0747  0000               	nop
+   975     0748                     l76:
+   976     0748  0008               	return
+   977     0749                     __end_of_lcd_cmd:
+   978     0002                     ___latbits      equ	2
+   979     007E                     btemp           set	126	;btemp
+   980     007E                     wtemp0          set	126
+   981                           
+   982                           	psect	config
+   983                           
+   984                           ;Config register CONFIG @ 0x2007
+   985                           ;	Oscillator Selection bits
+   986                           ;	FOSC = EXTRC, RC oscillator
+   987                           ;	Watchdog Timer Enable bit
+   988                           ;	WDTE = OFF, WDT disabled
+   989                           ;	Power-up Timer Enable bit
+   990                           ;	PWRTE = OFF, PWRT disabled
+   991                           ;	Brown-out Reset Enable bit
+   992                           ;	BOREN = OFF, BOR disabled
+   993                           ;	Low-Voltage (Single-Supply) In-Circuit Serial Programming Enable bit
+   994                           ;	LVP = OFF, RB3 is digital I/O, HV on MCLR must be used for programming
+   995                           ;	Data EEPROM Memory Code Protection bit
+   996                           ;	CPD = OFF, Data EEPROM code protection off
+   997                           ;	Flash Program Memory Write Enable bits
+   998                           ;	WRT = OFF, Write protection off; all program memory may be written to by EECON control
+   999                           ;	In-Circuit Debugger Mode bit
+  1000                           ;	DEBUG = 0x1, unprogrammed default
+  1001                           ;	Flash Program Memory Code Protection bit
+  1002                           ;	CP = OFF, Code protection off
+  1003     2007                     	org	8199
+  1004     2007  3F3B               	dw	16187
+
+Data Sizes:
+    Strings     22
+    Constant    0
+    Data        0
+    BSS         1
+    Persistent  0
+    Stack       0
+
+Auto Spaces:
+    Space          Size  Autos    Used
+    COMMON           14      5       6
+    BANK0            80      0       0
+    BANK1            80      0       0
+    BANK3            96      0       0
+    BANK2            96      0       0
+
+Pointer List with Targets:
+
+    lcd_print_string@str	PTR const unsigned char  size(1) Largest target is 11
+		 -> STR_1(CODE[11]), STR_2(CODE[11]), 
+
+
+Critical Paths under _main in COMMON
+
+    _main->_lcd_init
+    _lcd_print_string->_lcd_data
+    _lcd_init->_lcd_cmd
+
+Critical Paths under _main in BANK0
+
+    None.
+
+Critical Paths under _main in BANK1
+
+    None.
+
+Critical Paths under _main in BANK3
+
+    None.
+
+Critical Paths under _main in BANK2
+
+    None.
+
+Call Graph Tables:
+
+ ---------------------------------------------------------------------------------
+ (Depth) Function   	        Calls       Base Space   Used Autos Params    Refs
+ ---------------------------------------------------------------------------------
+ (0) _main                                                 0     0      0     182
+                            _lcd_cmd
+                           _lcd_data
+                           _lcd_init
+                   _lcd_print_string
+                           _to_lower
+                          _uart_init
+                            _uart_tx
+ ---------------------------------------------------------------------------------
+ (1) _uart_tx                                              1     1      0      15
+                                              0 COMMON     1     1      0
+ ---------------------------------------------------------------------------------
+ (1) _uart_init                                            0     0      0       0
+ ---------------------------------------------------------------------------------
+ (1) _to_lower                                             1     1      0      60
+                                              0 COMMON     1     1      0
+ ---------------------------------------------------------------------------------
+ (1) _lcd_print_string                                     1     0      1      62
+                                              3 COMMON     1     0      1
+                           _lcd_data
+ ---------------------------------------------------------------------------------
+ (2) _lcd_data                                             3     3      0      15
+                                              0 COMMON     3     3      0
+ ---------------------------------------------------------------------------------
+ (1) _lcd_init                                             2     2      0      15
+                                              3 COMMON     2     2      0
+                            _lcd_cmd
+ ---------------------------------------------------------------------------------
+ (2) _lcd_cmd                                              3     3      0      15
+                                              0 COMMON     3     3      0
+ ---------------------------------------------------------------------------------
+ Estimated maximum stack depth 2
+ ---------------------------------------------------------------------------------
+
+ Call Graph Graphs:
+
+ _main (ROOT)
+   _lcd_cmd
+   _lcd_data
+   _lcd_init
+     _lcd_cmd
+   _lcd_print_string
+     _lcd_data
+   _to_lower
+   _uart_init
+   _uart_tx
+
+Address spaces:
+Name               Size   Autos  Total    Usage
+BITCOMMON           14      0       0      0.0%
+BITBANK0            80      0       0      0.0%
+BITBANK1            80      0       0      0.0%
+BITBANK3            96      0       0      0.0%
+BITBANK2            96      0       0      0.0%
+COMMON              14      5       6     42.9%
+BANK0               80      0       0      0.0%
+BANK1               80      0       0      0.0%
+BANK3               96      0       0      0.0%
+BANK2               96      0       0      0.0%
+STACK                0      0       0      0.0%
+DATA                 0      0       6      0.0%
+
+
+Microchip Technology PIC Macro Assembler V3.00 build 20241204225717 
+Symbol Table                                                                                   Sun May 25 09:21:56 2025
+
+                       pc 0002              lcd_data@data 0072                        l60 0721  
+                      l70 0733                        l63 070C                        l73 07A3  
+                      l66 0714                        l76 0748                        l85 0779  
+                      l79 075D                        u20 0729                        u21 0728  
+                      u30 072F                        u31 072E                        u40 0712  
+                      u41 0711                        u60 0779                        u61 0778  
+                      u70 07BF                        u71 07BE                        u87 0758  
+                      u97 077E                        fsr 0004                       l631 0738  
+                     l633 073A                       l641 074D                       l721 076B  
+                     l635 073B                       l651 0782                       l643 074F  
+                     l723 076D                       l731 07A9                       l637 073C  
+                     l629 0735                       l653 0788                       l645 0750  
+                     l717 075E                       l741 07BF                       l733 07AA  
+                     l725 07A4                       l655 078E                       l647 0751  
+                     l639 074A                       l719 075F                       l671 0729  
+                     l751 07DA                       l743 07C1                       l735 07AF  
+                     l727 07A7                       l657 0794                       l649 077A  
+                     l673 072F                       l681 070C                       l753 07E1  
+                     l745 07C7                       l737 07B4                       l729 07A8  
+                     l659 0715                       l683 0712                       l755 07EC  
+                     l747 07CE                       l739 07B9                       l677 0732  
+                     l669 0723                       l749 07D4                       _RB1 0031  
+                     _RB3 0033                       u107 079E                       u117 0743  
+                     fsr0 0004                      STR_1 0009                      STR_2 0014  
+                    _RCIF 0065                      _TXIF 0064                      _main 07A4  
+                    btemp 007E                      start 0000                     ?_main 0070  
+                   _RCREG 001A                     _RCSTA 0018                     _SPBRG 0099  
+                   _PORTB 0006                     _PORTD 0008                     _TRISD 0088  
+                   _TXREG 0019                     _TXSTA 0098           __end_of_lcd_cmd 0749  
+                   pclath 000A           __end_of_uart_tx 0715                     status 0003  
+                   wtemp0 007E           __initialization 07FB              __end_of_main 07FB  
+                  ??_main 0075                    _TRISC6 043E                    _TRISC7 043F  
+        __end_of_lcd_data 075E          __end_of_lcd_init 07A4                 ??_lcd_cmd 0070  
+        __end_of_to_lower 0734                 ??_uart_tx 0070   __end_of__initialization 07FC  
+       ?_lcd_print_string 0073        ??_lcd_print_string 0074            __pcstackCOMMON 0070  
+     lcd_print_string@str 0073                __pmaintext 07A4                 ?_lcd_data 0070  
+               ?_lcd_init 0070                __stringtab 0003                 ?_to_lower 0070  
+                 __ptext1 070B                   __ptext2 0715                   __ptext3 0722  
+                 __ptext4 075E                   __ptext5 0749                   __ptext6 077A  
+                 __ptext7 0734                   _lcd_cmd 0734                   _uart_tx 070B  
+                 _rx_data 0075                ??_lcd_data 0070                ??_lcd_init 0073  
+    end_of_initialization 07FC         __end_of_uart_init 0722                ??_to_lower 0070  
+             uart_tx@data 0070                 _TRISBbits 0086                lcd_cmd@cmd 0072  
+     start_initialization 07FB               __pbssCOMMON 0075                 ___latbits 0002  
+               __pstrings 0003                  ?_lcd_cmd 0070                  ?_uart_tx 0070  
+               _uart_init 0715          _lcd_print_string 075E               __stringbase 0008  
+              to_lower@ch 0070                ?_uart_init 0070        __end_of__stringtab 0009  
+                _lcd_data 0749                  _lcd_init 077A                  _to_lower 0722  
+               stringcode 0003               ??_uart_init 0070                  stringdir 0003  
+                stringtab 0003  __end_of_lcd_print_string 077A  

@@ -1,0 +1,2164 @@
+
+
+Microchip MPLAB XC8 Assembler V3.00 build 20241204225717 
+                                                                                               Sun Nov 30 08:27:04 2025
+
+Microchip MPLAB XC8 C Compiler v3.00 (Free license) build 20241204225717 Og1 
+     1                           	processor	18LF23K22
+     2                           	fnconf	rparam,??,?,0
+     3                           	pagewidth 120
+     4                           	opt	flic
+     5                           	psect	smallconst,global,reloc=2,class=SMALLCONST,space=0,delta=1,noexec
+     6                           	psect	cinit,global,reloc=2,class=CODE,space=0,delta=1
+     7                           	psect	cstackCOMRAM,global,class=COMRAM,space=1,delta=1,lowdata,noexec
+     8                           	psect	text0,global,reloc=2,class=CODE,space=0,delta=1
+     9                           	psect	text1,global,reloc=2,class=CODE,space=0,delta=1
+    10                           	psect	text2,global,reloc=2,class=CODE,space=0,delta=1
+    11                           	psect	text3,global,reloc=2,class=CODE,space=0,delta=1
+    12                           	psect	text4,global,reloc=2,class=CODE,space=0,delta=1
+    13                           	psect	text5,global,reloc=2,class=CODE,space=0,delta=1
+    14                           	psect	text6,global,reloc=2,class=CODE,space=0,delta=1
+    15                           	psect	text7,global,reloc=2,class=CODE,space=0,delta=1
+    16                           	psect	text8,global,reloc=2,class=CODE,space=0,delta=1
+    17                           	psect	intsave_regs,global,class=BIGRAM,space=1,delta=1,noexec
+    18                           	psect	rparam,global,class=COMRAM,space=1,delta=1,noexec
+    19                           	psect	config,global,abs,ovrld,class=CONFIG,space=4,delta=1,noexec
+    20   000000                     
+    21                           ; Generated 13/12/2024 GMT
+    22                           ; 
+    23                           ; Copyright © 2024, Microchip Technology Inc. and its subsidiaries ("Microchip")
+    24                           ; All rights reserved.
+    25                           ; 
+    26                           ; This software is developed by Microchip Technology Inc. and its subsidiaries ("Microch
+      +                          ip").
+    27                           ; 
+    28                           ; Redistribution and use in source and binary forms, with or without modification, are
+    29                           ; permitted provided that the following conditions are met:
+    30                           ; 
+    31                           ;     1. Redistributions of source code must retain the above copyright notice, this lis
+      +                          t of
+    32                           ;        conditions and the following disclaimer.
+    33                           ; 
+    34                           ;     2. Redistributions in binary form must reproduce the above copyright notice, this 
+      +                          list
+    35                           ;        of conditions and the following disclaimer in the documentation and/or other
+    36                           ;        materials provided with the distribution. Publication is not required when
+    37                           ;        this file is used in an embedded application.
+    38                           ; 
+    39                           ;     3. Microchip's name may not be used to endorse or promote products derived from th
+      +                          is
+    40                           ;        software without specific prior written permission.
+    41                           ; 
+    42                           ; THIS SOFTWARE IS PROVIDED BY MICROCHIP "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES,
+    43                           ; INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS F
+      +                          OR
+    44                           ; PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL MICROCHIP BE LIABLE FOR ANY DIRECT, INDIREC
+      +                          T,
+    45                           ; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING BUT NOT LIMITED TO
+    46                           ; PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA OR PROFITS; OR BUSINESS
+    47                           ; INTERRUPTION) HOWSOEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, ST
+      +                          RICT
+    48                           ; LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE U
+      +                          SE OF
+    49                           ; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+    50                           ; 
+    51                           ; 
+    52                           ; Code-generator required, PIC18LF23K22 Definitions
+    53                           ; 
+    54                           ; SFR Addresses
+    55   000FE0                     bsr             equ	4064
+    56   000FE9                     fsr0            equ	4073
+    57   000FEA                     fsr0h           equ	4074
+    58   000FE9                     fsr0l           equ	4073
+    59   000FE1                     fsr1            equ	4065
+    60   000FE2                     fsr1h           equ	4066
+    61   000FE1                     fsr1l           equ	4065
+    62   000FD9                     fsr2            equ	4057
+    63   000FDA                     fsr2h           equ	4058
+    64   000FD9                     fsr2l           equ	4057
+    65   000FEF                     indf0           equ	4079
+    66   000FE7                     indf1           equ	4071
+    67   000FDF                     indf2           equ	4063
+    68   000FF2                     intcon          equ	4082
+    69   000000                     nvmcon          equ	0
+    70   000FF9                     pcl             equ	4089
+    71   000FFA                     pclath          equ	4090
+    72   000FFB                     pclatu          equ	4091
+    73   000FEB                     plusw0          equ	4075
+    74   000FE3                     plusw1          equ	4067
+    75   000FDB                     plusw2          equ	4059
+    76   000FED                     postdec0        equ	4077
+    77   000FE5                     postdec1        equ	4069
+    78   000FDD                     postdec2        equ	4061
+    79   000FEE                     postinc0        equ	4078
+    80   000FE6                     postinc1        equ	4070
+    81   000FDE                     postinc2        equ	4062
+    82   000FEC                     preinc0         equ	4076
+    83   000FE4                     preinc1         equ	4068
+    84   000FDC                     preinc2         equ	4060
+    85   000FF3                     prod            equ	4083
+    86   000FF4                     prodh           equ	4084
+    87   000FF3                     prodl           equ	4083
+    88   000FD8                     status          equ	4056
+    89   000FF5                     tablat          equ	4085
+    90   000FF6                     tblptr          equ	4086
+    91   000FF7                     tblptrh         equ	4087
+    92   000FF6                     tblptrl         equ	4086
+    93   000FF8                     tblptru         equ	4088
+    94   000FFD                     tosl            equ	4093
+    95   000FE8                     wreg            equ	4072
+    96   000F38                     ANSELA          equ	3896	;# 
+    97   000F39                     ANSELB          equ	3897	;# 
+    98   000F3A                     ANSELC          equ	3898	;# 
+    99   000F3D                     PMD2            equ	3901	;# 
+   100   000F3E                     PMD1            equ	3902	;# 
+   101   000F3F                     PMD0            equ	3903	;# 
+   102   000F40                     VREFCON2        equ	3904	;# 
+   103   000F40                     DACCON1         equ	3904	;# 
+   104   000F41                     VREFCON1        equ	3905	;# 
+   105   000F41                     DACCON0         equ	3905	;# 
+   106   000F42                     VREFCON0        equ	3906	;# 
+   107   000F42                     FVRCON          equ	3906	;# 
+   108   000F43                     CTMUICON        equ	3907	;# 
+   109   000F43                     CTMUICONH       equ	3907	;# 
+   110   000F44                     CTMUCONL        equ	3908	;# 
+   111   000F44                     CTMUCON1        equ	3908	;# 
+   112   000F45                     CTMUCONH        equ	3909	;# 
+   113   000F45                     CTMUCON0        equ	3909	;# 
+   114   000F46                     SRCON1          equ	3910	;# 
+   115   000F47                     SRCON0          equ	3911	;# 
+   116   000F48                     CCPTMRS1        equ	3912	;# 
+   117   000F49                     CCPTMRS0        equ	3913	;# 
+   118   000F4A                     T6CON           equ	3914	;# 
+   119   000F4B                     PR6             equ	3915	;# 
+   120   000F4C                     TMR6            equ	3916	;# 
+   121   000F4D                     T5GCON          equ	3917	;# 
+   122   000F4E                     T5CON           equ	3918	;# 
+   123   000F4F                     TMR5            equ	3919	;# 
+   124   000F4F                     TMR5L           equ	3919	;# 
+   125   000F50                     TMR5H           equ	3920	;# 
+   126   000F51                     T4CON           equ	3921	;# 
+   127   000F52                     PR4             equ	3922	;# 
+   128   000F53                     TMR4            equ	3923	;# 
+   129   000F54                     CCP5CON         equ	3924	;# 
+   130   000F55                     CCPR5           equ	3925	;# 
+   131   000F55                     CCPR5L          equ	3925	;# 
+   132   000F56                     CCPR5H          equ	3926	;# 
+   133   000F57                     CCP4CON         equ	3927	;# 
+   134   000F58                     CCPR4           equ	3928	;# 
+   135   000F58                     CCPR4L          equ	3928	;# 
+   136   000F59                     CCPR4H          equ	3929	;# 
+   137   000F5A                     PSTR3CON        equ	3930	;# 
+   138   000F5B                     ECCP3AS         equ	3931	;# 
+   139   000F5B                     CCP3AS          equ	3931	;# 
+   140   000F5C                     PWM3CON         equ	3932	;# 
+   141   000F5D                     CCP3CON         equ	3933	;# 
+   142   000F5E                     CCPR3           equ	3934	;# 
+   143   000F5E                     CCPR3L          equ	3934	;# 
+   144   000F5F                     CCPR3H          equ	3935	;# 
+   145   000F60                     SLRCON          equ	3936	;# 
+   146   000F61                     WPUB            equ	3937	;# 
+   147   000F62                     IOCB            equ	3938	;# 
+   148   000F63                     PSTR2CON        equ	3939	;# 
+   149   000F64                     ECCP2AS         equ	3940	;# 
+   150   000F64                     CCP2AS          equ	3940	;# 
+   151   000F65                     PWM2CON         equ	3941	;# 
+   152   000F66                     CCP2CON         equ	3942	;# 
+   153   000F67                     CCPR2           equ	3943	;# 
+   154   000F67                     CCPR2L          equ	3943	;# 
+   155   000F68                     CCPR2H          equ	3944	;# 
+   156   000F69                     SSP2CON3        equ	3945	;# 
+   157   000F6A                     SSP2MSK         equ	3946	;# 
+   158   000F6B                     SSP2CON2        equ	3947	;# 
+   159   000F6C                     SSP2CON1        equ	3948	;# 
+   160   000F6D                     SSP2STAT        equ	3949	;# 
+   161   000F6E                     SSP2ADD         equ	3950	;# 
+   162   000F6F                     SSP2BUF         equ	3951	;# 
+   163   000F70                     BAUDCON2        equ	3952	;# 
+   164   000F70                     BAUD2CON        equ	3952	;# 
+   165   000F71                     RCSTA2          equ	3953	;# 
+   166   000F71                     RC2STA          equ	3953	;# 
+   167   000F72                     TXSTA2          equ	3954	;# 
+   168   000F72                     TX2STA          equ	3954	;# 
+   169   000F73                     TXREG2          equ	3955	;# 
+   170   000F73                     TX2REG          equ	3955	;# 
+   171   000F74                     RCREG2          equ	3956	;# 
+   172   000F74                     RC2REG          equ	3956	;# 
+   173   000F75                     SPBRG2          equ	3957	;# 
+   174   000F75                     SP2BRG          equ	3957	;# 
+   175   000F76                     SPBRGH2         equ	3958	;# 
+   176   000F76                     SP2BRGH         equ	3958	;# 
+   177   000F77                     CM2CON1         equ	3959	;# 
+   178   000F77                     CM12CON         equ	3959	;# 
+   179   000F78                     CM2CON0         equ	3960	;# 
+   180   000F78                     CM2CON          equ	3960	;# 
+   181   000F79                     CM1CON0         equ	3961	;# 
+   182   000F79                     CM1CON          equ	3961	;# 
+   183   000F7A                     PIE4            equ	3962	;# 
+   184   000F7B                     PIR4            equ	3963	;# 
+   185   000F7C                     IPR4            equ	3964	;# 
+   186   000F7D                     PIE5            equ	3965	;# 
+   187   000F7E                     PIR5            equ	3966	;# 
+   188   000F7F                     IPR5            equ	3967	;# 
+   189   000F80                     PORTA           equ	3968	;# 
+   190   000F81                     PORTB           equ	3969	;# 
+   191   000F82                     PORTC           equ	3970	;# 
+   192   000F84                     PORTE           equ	3972	;# 
+   193   000F89                     LATA            equ	3977	;# 
+   194   000F8A                     LATB            equ	3978	;# 
+   195   000F8B                     LATC            equ	3979	;# 
+   196   000F92                     TRISA           equ	3986	;# 
+   197   000F92                     DDRA            equ	3986	;# 
+   198   000F93                     TRISB           equ	3987	;# 
+   199   000F93                     DDRB            equ	3987	;# 
+   200   000F94                     TRISC           equ	3988	;# 
+   201   000F94                     DDRC            equ	3988	;# 
+   202   000F96                     TRISE           equ	3990	;# 
+   203   000F9B                     OSCTUNE         equ	3995	;# 
+   204   000F9C                     HLVDCON         equ	3996	;# 
+   205   000F9C                     LVDCON          equ	3996	;# 
+   206   000F9D                     PIE1            equ	3997	;# 
+   207   000F9E                     PIR1            equ	3998	;# 
+   208   000F9F                     IPR1            equ	3999	;# 
+   209   000FA0                     PIE2            equ	4000	;# 
+   210   000FA1                     PIR2            equ	4001	;# 
+   211   000FA2                     IPR2            equ	4002	;# 
+   212   000FA3                     PIE3            equ	4003	;# 
+   213   000FA4                     PIR3            equ	4004	;# 
+   214   000FA5                     IPR3            equ	4005	;# 
+   215   000FA6                     EECON1          equ	4006	;# 
+   216   000FA7                     EECON2          equ	4007	;# 
+   217   000FA8                     EEDATA          equ	4008	;# 
+   218   000FA9                     EEADR           equ	4009	;# 
+   219   000FAB                     RCSTA1          equ	4011	;# 
+   220   000FAB                     RCSTA           equ	4011	;# 
+   221   000FAB                     RC1STA          equ	4011	;# 
+   222   000FAC                     TXSTA1          equ	4012	;# 
+   223   000FAC                     TXSTA           equ	4012	;# 
+   224   000FAC                     TX1STA          equ	4012	;# 
+   225   000FAD                     TXREG1          equ	4013	;# 
+   226   000FAD                     TXREG           equ	4013	;# 
+   227   000FAD                     TX1REG          equ	4013	;# 
+   228   000FAE                     RCREG1          equ	4014	;# 
+   229   000FAE                     RCREG           equ	4014	;# 
+   230   000FAE                     RC1REG          equ	4014	;# 
+   231   000FAF                     SPBRG1          equ	4015	;# 
+   232   000FAF                     SPBRG           equ	4015	;# 
+   233   000FAF                     SP1BRG          equ	4015	;# 
+   234   000FB0                     SPBRGH1         equ	4016	;# 
+   235   000FB0                     SPBRGH          equ	4016	;# 
+   236   000FB0                     SP1BRGH         equ	4016	;# 
+   237   000FB1                     T3CON           equ	4017	;# 
+   238   000FB2                     TMR3            equ	4018	;# 
+   239   000FB2                     TMR3L           equ	4018	;# 
+   240   000FB3                     TMR3H           equ	4019	;# 
+   241   000FB4                     T3GCON          equ	4020	;# 
+   242   000FB6                     ECCP1AS         equ	4022	;# 
+   243   000FB6                     ECCPAS          equ	4022	;# 
+   244   000FB7                     PWM1CON         equ	4023	;# 
+   245   000FB7                     PWMCON          equ	4023	;# 
+   246   000FB8                     BAUDCON1        equ	4024	;# 
+   247   000FB8                     BAUDCON         equ	4024	;# 
+   248   000FB8                     BAUDCTL         equ	4024	;# 
+   249   000FB8                     BAUD1CON        equ	4024	;# 
+   250   000FB9                     PSTR1CON        equ	4025	;# 
+   251   000FB9                     PSTRCON         equ	4025	;# 
+   252   000FBA                     T2CON           equ	4026	;# 
+   253   000FBB                     PR2             equ	4027	;# 
+   254   000FBC                     TMR2            equ	4028	;# 
+   255   000FBD                     CCP1CON         equ	4029	;# 
+   256   000FBE                     CCPR1           equ	4030	;# 
+   257   000FBE                     CCPR1L          equ	4030	;# 
+   258   000FBF                     CCPR1H          equ	4031	;# 
+   259   000FC0                     ADCON2          equ	4032	;# 
+   260   000FC1                     ADCON1          equ	4033	;# 
+   261   000FC2                     ADCON0          equ	4034	;# 
+   262   000FC3                     ADRES           equ	4035	;# 
+   263   000FC3                     ADRESL          equ	4035	;# 
+   264   000FC4                     ADRESH          equ	4036	;# 
+   265   000FC5                     SSP1CON2        equ	4037	;# 
+   266   000FC5                     SSPCON2         equ	4037	;# 
+   267   000FC6                     SSP1CON1        equ	4038	;# 
+   268   000FC6                     SSPCON1         equ	4038	;# 
+   269   000FC7                     SSP1STAT        equ	4039	;# 
+   270   000FC7                     SSPSTAT         equ	4039	;# 
+   271   000FC8                     SSP1ADD         equ	4040	;# 
+   272   000FC8                     SSPADD          equ	4040	;# 
+   273   000FC9                     SSP1BUF         equ	4041	;# 
+   274   000FC9                     SSPBUF          equ	4041	;# 
+   275   000FCA                     SSP1MSK         equ	4042	;# 
+   276   000FCA                     SSPMSK          equ	4042	;# 
+   277   000FCB                     SSP1CON3        equ	4043	;# 
+   278   000FCB                     SSPCON3         equ	4043	;# 
+   279   000FCC                     T1GCON          equ	4044	;# 
+   280   000FCD                     T1CON           equ	4045	;# 
+   281   000FCE                     TMR1            equ	4046	;# 
+   282   000FCE                     TMR1L           equ	4046	;# 
+   283   000FCF                     TMR1H           equ	4047	;# 
+   284   000FD0                     RCON            equ	4048	;# 
+   285   000FD1                     WDTCON          equ	4049	;# 
+   286   000FD2                     OSCCON2         equ	4050	;# 
+   287   000FD3                     OSCCON          equ	4051	;# 
+   288   000FD5                     T0CON           equ	4053	;# 
+   289   000FD6                     TMR0            equ	4054	;# 
+   290   000FD6                     TMR0L           equ	4054	;# 
+   291   000FD7                     TMR0H           equ	4055	;# 
+   292   000FD8                     STATUS          equ	4056	;# 
+   293   000FD9                     FSR2            equ	4057	;# 
+   294   000FD9                     FSR2L           equ	4057	;# 
+   295   000FDA                     FSR2H           equ	4058	;# 
+   296   000FDB                     PLUSW2          equ	4059	;# 
+   297   000FDC                     PREINC2         equ	4060	;# 
+   298   000FDD                     POSTDEC2        equ	4061	;# 
+   299   000FDE                     POSTINC2        equ	4062	;# 
+   300   000FDF                     INDF2           equ	4063	;# 
+   301   000FE0                     BSR             equ	4064	;# 
+   302   000FE1                     FSR1            equ	4065	;# 
+   303   000FE1                     FSR1L           equ	4065	;# 
+   304   000FE2                     FSR1H           equ	4066	;# 
+   305   000FE3                     PLUSW1          equ	4067	;# 
+   306   000FE4                     PREINC1         equ	4068	;# 
+   307   000FE5                     POSTDEC1        equ	4069	;# 
+   308   000FE6                     POSTINC1        equ	4070	;# 
+   309   000FE7                     INDF1           equ	4071	;# 
+   310   000FE8                     WREG            equ	4072	;# 
+   311   000FE9                     FSR0            equ	4073	;# 
+   312   000FE9                     FSR0L           equ	4073	;# 
+   313   000FEA                     FSR0H           equ	4074	;# 
+   314   000FEB                     PLUSW0          equ	4075	;# 
+   315   000FEC                     PREINC0         equ	4076	;# 
+   316   000FED                     POSTDEC0        equ	4077	;# 
+   317   000FEE                     POSTINC0        equ	4078	;# 
+   318   000FEF                     INDF0           equ	4079	;# 
+   319   000FF0                     INTCON3         equ	4080	;# 
+   320   000FF1                     INTCON2         equ	4081	;# 
+   321   000FF2                     INTCON          equ	4082	;# 
+   322   000FF3                     PROD            equ	4083	;# 
+   323   000FF3                     PRODL           equ	4083	;# 
+   324   000FF4                     PRODH           equ	4084	;# 
+   325   000FF5                     TABLAT          equ	4085	;# 
+   326   000FF6                     TBLPTR          equ	4086	;# 
+   327   000FF6                     TBLPTRL         equ	4086	;# 
+   328   000FF7                     TBLPTRH         equ	4087	;# 
+   329   000FF8                     TBLPTRU         equ	4088	;# 
+   330   000FF9                     PCLAT           equ	4089	;# 
+   331   000FF9                     PC              equ	4089	;# 
+   332   000FF9                     PCL             equ	4089	;# 
+   333   000FFA                     PCLATH          equ	4090	;# 
+   334   000FFB                     PCLATU          equ	4091	;# 
+   335   000FFC                     STKPTR          equ	4092	;# 
+   336   000FFD                     TOS             equ	4093	;# 
+   337   000FFD                     TOSL            equ	4093	;# 
+   338   000FFE                     TOSH            equ	4094	;# 
+   339   000FFF                     TOSU            equ	4095	;# 
+   340   000F38                     ANSELA          equ	3896	;# 
+   341   000F39                     ANSELB          equ	3897	;# 
+   342   000F3A                     ANSELC          equ	3898	;# 
+   343   000F3D                     PMD2            equ	3901	;# 
+   344   000F3E                     PMD1            equ	3902	;# 
+   345   000F3F                     PMD0            equ	3903	;# 
+   346   000F40                     VREFCON2        equ	3904	;# 
+   347   000F40                     DACCON1         equ	3904	;# 
+   348   000F41                     VREFCON1        equ	3905	;# 
+   349   000F41                     DACCON0         equ	3905	;# 
+   350   000F42                     VREFCON0        equ	3906	;# 
+   351   000F42                     FVRCON          equ	3906	;# 
+   352   000F43                     CTMUICON        equ	3907	;# 
+   353   000F43                     CTMUICONH       equ	3907	;# 
+   354   000F44                     CTMUCONL        equ	3908	;# 
+   355   000F44                     CTMUCON1        equ	3908	;# 
+   356   000F45                     CTMUCONH        equ	3909	;# 
+   357   000F45                     CTMUCON0        equ	3909	;# 
+   358   000F46                     SRCON1          equ	3910	;# 
+   359   000F47                     SRCON0          equ	3911	;# 
+   360   000F48                     CCPTMRS1        equ	3912	;# 
+   361   000F49                     CCPTMRS0        equ	3913	;# 
+   362   000F4A                     T6CON           equ	3914	;# 
+   363   000F4B                     PR6             equ	3915	;# 
+   364   000F4C                     TMR6            equ	3916	;# 
+   365   000F4D                     T5GCON          equ	3917	;# 
+   366   000F4E                     T5CON           equ	3918	;# 
+   367   000F4F                     TMR5            equ	3919	;# 
+   368   000F4F                     TMR5L           equ	3919	;# 
+   369   000F50                     TMR5H           equ	3920	;# 
+   370   000F51                     T4CON           equ	3921	;# 
+   371   000F52                     PR4             equ	3922	;# 
+   372   000F53                     TMR4            equ	3923	;# 
+   373   000F54                     CCP5CON         equ	3924	;# 
+   374   000F55                     CCPR5           equ	3925	;# 
+   375   000F55                     CCPR5L          equ	3925	;# 
+   376   000F56                     CCPR5H          equ	3926	;# 
+   377   000F57                     CCP4CON         equ	3927	;# 
+   378   000F58                     CCPR4           equ	3928	;# 
+   379   000F58                     CCPR4L          equ	3928	;# 
+   380   000F59                     CCPR4H          equ	3929	;# 
+   381   000F5A                     PSTR3CON        equ	3930	;# 
+   382   000F5B                     ECCP3AS         equ	3931	;# 
+   383   000F5B                     CCP3AS          equ	3931	;# 
+   384   000F5C                     PWM3CON         equ	3932	;# 
+   385   000F5D                     CCP3CON         equ	3933	;# 
+   386   000F5E                     CCPR3           equ	3934	;# 
+   387   000F5E                     CCPR3L          equ	3934	;# 
+   388   000F5F                     CCPR3H          equ	3935	;# 
+   389   000F60                     SLRCON          equ	3936	;# 
+   390   000F61                     WPUB            equ	3937	;# 
+   391   000F62                     IOCB            equ	3938	;# 
+   392   000F63                     PSTR2CON        equ	3939	;# 
+   393   000F64                     ECCP2AS         equ	3940	;# 
+   394   000F64                     CCP2AS          equ	3940	;# 
+   395   000F65                     PWM2CON         equ	3941	;# 
+   396   000F66                     CCP2CON         equ	3942	;# 
+   397   000F67                     CCPR2           equ	3943	;# 
+   398   000F67                     CCPR2L          equ	3943	;# 
+   399   000F68                     CCPR2H          equ	3944	;# 
+   400   000F69                     SSP2CON3        equ	3945	;# 
+   401   000F6A                     SSP2MSK         equ	3946	;# 
+   402   000F6B                     SSP2CON2        equ	3947	;# 
+   403   000F6C                     SSP2CON1        equ	3948	;# 
+   404   000F6D                     SSP2STAT        equ	3949	;# 
+   405   000F6E                     SSP2ADD         equ	3950	;# 
+   406   000F6F                     SSP2BUF         equ	3951	;# 
+   407   000F70                     BAUDCON2        equ	3952	;# 
+   408   000F70                     BAUD2CON        equ	3952	;# 
+   409   000F71                     RCSTA2          equ	3953	;# 
+   410   000F71                     RC2STA          equ	3953	;# 
+   411   000F72                     TXSTA2          equ	3954	;# 
+   412   000F72                     TX2STA          equ	3954	;# 
+   413   000F73                     TXREG2          equ	3955	;# 
+   414   000F73                     TX2REG          equ	3955	;# 
+   415   000F74                     RCREG2          equ	3956	;# 
+   416   000F74                     RC2REG          equ	3956	;# 
+   417   000F75                     SPBRG2          equ	3957	;# 
+   418   000F75                     SP2BRG          equ	3957	;# 
+   419   000F76                     SPBRGH2         equ	3958	;# 
+   420   000F76                     SP2BRGH         equ	3958	;# 
+   421   000F77                     CM2CON1         equ	3959	;# 
+   422   000F77                     CM12CON         equ	3959	;# 
+   423   000F78                     CM2CON0         equ	3960	;# 
+   424   000F78                     CM2CON          equ	3960	;# 
+   425   000F79                     CM1CON0         equ	3961	;# 
+   426   000F79                     CM1CON          equ	3961	;# 
+   427   000F7A                     PIE4            equ	3962	;# 
+   428   000F7B                     PIR4            equ	3963	;# 
+   429   000F7C                     IPR4            equ	3964	;# 
+   430   000F7D                     PIE5            equ	3965	;# 
+   431   000F7E                     PIR5            equ	3966	;# 
+   432   000F7F                     IPR5            equ	3967	;# 
+   433   000F80                     PORTA           equ	3968	;# 
+   434   000F81                     PORTB           equ	3969	;# 
+   435   000F82                     PORTC           equ	3970	;# 
+   436   000F84                     PORTE           equ	3972	;# 
+   437   000F89                     LATA            equ	3977	;# 
+   438   000F8A                     LATB            equ	3978	;# 
+   439   000F8B                     LATC            equ	3979	;# 
+   440   000F92                     TRISA           equ	3986	;# 
+   441   000F92                     DDRA            equ	3986	;# 
+   442   000F93                     TRISB           equ	3987	;# 
+   443   000F93                     DDRB            equ	3987	;# 
+   444   000F94                     TRISC           equ	3988	;# 
+   445   000F94                     DDRC            equ	3988	;# 
+   446   000F96                     TRISE           equ	3990	;# 
+   447   000F9B                     OSCTUNE         equ	3995	;# 
+   448   000F9C                     HLVDCON         equ	3996	;# 
+   449   000F9C                     LVDCON          equ	3996	;# 
+   450   000F9D                     PIE1            equ	3997	;# 
+   451   000F9E                     PIR1            equ	3998	;# 
+   452   000F9F                     IPR1            equ	3999	;# 
+   453   000FA0                     PIE2            equ	4000	;# 
+   454   000FA1                     PIR2            equ	4001	;# 
+   455   000FA2                     IPR2            equ	4002	;# 
+   456   000FA3                     PIE3            equ	4003	;# 
+   457   000FA4                     PIR3            equ	4004	;# 
+   458   000FA5                     IPR3            equ	4005	;# 
+   459   000FA6                     EECON1          equ	4006	;# 
+   460   000FA7                     EECON2          equ	4007	;# 
+   461   000FA8                     EEDATA          equ	4008	;# 
+   462   000FA9                     EEADR           equ	4009	;# 
+   463   000FAB                     RCSTA1          equ	4011	;# 
+   464   000FAB                     RCSTA           equ	4011	;# 
+   465   000FAB                     RC1STA          equ	4011	;# 
+   466   000FAC                     TXSTA1          equ	4012	;# 
+   467   000FAC                     TXSTA           equ	4012	;# 
+   468   000FAC                     TX1STA          equ	4012	;# 
+   469   000FAD                     TXREG1          equ	4013	;# 
+   470   000FAD                     TXREG           equ	4013	;# 
+   471   000FAD                     TX1REG          equ	4013	;# 
+   472   000FAE                     RCREG1          equ	4014	;# 
+   473   000FAE                     RCREG           equ	4014	;# 
+   474   000FAE                     RC1REG          equ	4014	;# 
+   475   000FAF                     SPBRG1          equ	4015	;# 
+   476   000FAF                     SPBRG           equ	4015	;# 
+   477   000FAF                     SP1BRG          equ	4015	;# 
+   478   000FB0                     SPBRGH1         equ	4016	;# 
+   479   000FB0                     SPBRGH          equ	4016	;# 
+   480   000FB0                     SP1BRGH         equ	4016	;# 
+   481   000FB1                     T3CON           equ	4017	;# 
+   482   000FB2                     TMR3            equ	4018	;# 
+   483   000FB2                     TMR3L           equ	4018	;# 
+   484   000FB3                     TMR3H           equ	4019	;# 
+   485   000FB4                     T3GCON          equ	4020	;# 
+   486   000FB6                     ECCP1AS         equ	4022	;# 
+   487   000FB6                     ECCPAS          equ	4022	;# 
+   488   000FB7                     PWM1CON         equ	4023	;# 
+   489   000FB7                     PWMCON          equ	4023	;# 
+   490   000FB8                     BAUDCON1        equ	4024	;# 
+   491   000FB8                     BAUDCON         equ	4024	;# 
+   492   000FB8                     BAUDCTL         equ	4024	;# 
+   493   000FB8                     BAUD1CON        equ	4024	;# 
+   494   000FB9                     PSTR1CON        equ	4025	;# 
+   495   000FB9                     PSTRCON         equ	4025	;# 
+   496   000FBA                     T2CON           equ	4026	;# 
+   497   000FBB                     PR2             equ	4027	;# 
+   498   000FBC                     TMR2            equ	4028	;# 
+   499   000FBD                     CCP1CON         equ	4029	;# 
+   500   000FBE                     CCPR1           equ	4030	;# 
+   501   000FBE                     CCPR1L          equ	4030	;# 
+   502   000FBF                     CCPR1H          equ	4031	;# 
+   503   000FC0                     ADCON2          equ	4032	;# 
+   504   000FC1                     ADCON1          equ	4033	;# 
+   505   000FC2                     ADCON0          equ	4034	;# 
+   506   000FC3                     ADRES           equ	4035	;# 
+   507   000FC3                     ADRESL          equ	4035	;# 
+   508   000FC4                     ADRESH          equ	4036	;# 
+   509   000FC5                     SSP1CON2        equ	4037	;# 
+   510   000FC5                     SSPCON2         equ	4037	;# 
+   511   000FC6                     SSP1CON1        equ	4038	;# 
+   512   000FC6                     SSPCON1         equ	4038	;# 
+   513   000FC7                     SSP1STAT        equ	4039	;# 
+   514   000FC7                     SSPSTAT         equ	4039	;# 
+   515   000FC8                     SSP1ADD         equ	4040	;# 
+   516   000FC8                     SSPADD          equ	4040	;# 
+   517   000FC9                     SSP1BUF         equ	4041	;# 
+   518   000FC9                     SSPBUF          equ	4041	;# 
+   519   000FCA                     SSP1MSK         equ	4042	;# 
+   520   000FCA                     SSPMSK          equ	4042	;# 
+   521   000FCB                     SSP1CON3        equ	4043	;# 
+   522   000FCB                     SSPCON3         equ	4043	;# 
+   523   000FCC                     T1GCON          equ	4044	;# 
+   524   000FCD                     T1CON           equ	4045	;# 
+   525   000FCE                     TMR1            equ	4046	;# 
+   526   000FCE                     TMR1L           equ	4046	;# 
+   527   000FCF                     TMR1H           equ	4047	;# 
+   528   000FD0                     RCON            equ	4048	;# 
+   529   000FD1                     WDTCON          equ	4049	;# 
+   530   000FD2                     OSCCON2         equ	4050	;# 
+   531   000FD3                     OSCCON          equ	4051	;# 
+   532   000FD5                     T0CON           equ	4053	;# 
+   533   000FD6                     TMR0            equ	4054	;# 
+   534   000FD6                     TMR0L           equ	4054	;# 
+   535   000FD7                     TMR0H           equ	4055	;# 
+   536   000FD8                     STATUS          equ	4056	;# 
+   537   000FD9                     FSR2            equ	4057	;# 
+   538   000FD9                     FSR2L           equ	4057	;# 
+   539   000FDA                     FSR2H           equ	4058	;# 
+   540   000FDB                     PLUSW2          equ	4059	;# 
+   541   000FDC                     PREINC2         equ	4060	;# 
+   542   000FDD                     POSTDEC2        equ	4061	;# 
+   543   000FDE                     POSTINC2        equ	4062	;# 
+   544   000FDF                     INDF2           equ	4063	;# 
+   545   000FE0                     BSR             equ	4064	;# 
+   546   000FE1                     FSR1            equ	4065	;# 
+   547   000FE1                     FSR1L           equ	4065	;# 
+   548   000FE2                     FSR1H           equ	4066	;# 
+   549   000FE3                     PLUSW1          equ	4067	;# 
+   550   000FE4                     PREINC1         equ	4068	;# 
+   551   000FE5                     POSTDEC1        equ	4069	;# 
+   552   000FE6                     POSTINC1        equ	4070	;# 
+   553   000FE7                     INDF1           equ	4071	;# 
+   554   000FE8                     WREG            equ	4072	;# 
+   555   000FE9                     FSR0            equ	4073	;# 
+   556   000FE9                     FSR0L           equ	4073	;# 
+   557   000FEA                     FSR0H           equ	4074	;# 
+   558   000FEB                     PLUSW0          equ	4075	;# 
+   559   000FEC                     PREINC0         equ	4076	;# 
+   560   000FED                     POSTDEC0        equ	4077	;# 
+   561   000FEE                     POSTINC0        equ	4078	;# 
+   562   000FEF                     INDF0           equ	4079	;# 
+   563   000FF0                     INTCON3         equ	4080	;# 
+   564   000FF1                     INTCON2         equ	4081	;# 
+   565   000FF2                     INTCON          equ	4082	;# 
+   566   000FF3                     PROD            equ	4083	;# 
+   567   000FF3                     PRODL           equ	4083	;# 
+   568   000FF4                     PRODH           equ	4084	;# 
+   569   000FF5                     TABLAT          equ	4085	;# 
+   570   000FF6                     TBLPTR          equ	4086	;# 
+   571   000FF6                     TBLPTRL         equ	4086	;# 
+   572   000FF7                     TBLPTRH         equ	4087	;# 
+   573   000FF8                     TBLPTRU         equ	4088	;# 
+   574   000FF9                     PCLAT           equ	4089	;# 
+   575   000FF9                     PC              equ	4089	;# 
+   576   000FF9                     PCL             equ	4089	;# 
+   577   000FFA                     PCLATH          equ	4090	;# 
+   578   000FFB                     PCLATU          equ	4091	;# 
+   579   000FFC                     STKPTR          equ	4092	;# 
+   580   000FFD                     TOS             equ	4093	;# 
+   581   000FFD                     TOSL            equ	4093	;# 
+   582   000FFE                     TOSH            equ	4094	;# 
+   583   000FFF                     TOSU            equ	4095	;# 
+   584   000F38                     ANSELA          equ	3896	;# 
+   585   000F39                     ANSELB          equ	3897	;# 
+   586   000F3A                     ANSELC          equ	3898	;# 
+   587   000F3D                     PMD2            equ	3901	;# 
+   588   000F3E                     PMD1            equ	3902	;# 
+   589   000F3F                     PMD0            equ	3903	;# 
+   590   000F40                     VREFCON2        equ	3904	;# 
+   591   000F40                     DACCON1         equ	3904	;# 
+   592   000F41                     VREFCON1        equ	3905	;# 
+   593   000F41                     DACCON0         equ	3905	;# 
+   594   000F42                     VREFCON0        equ	3906	;# 
+   595   000F42                     FVRCON          equ	3906	;# 
+   596   000F43                     CTMUICON        equ	3907	;# 
+   597   000F43                     CTMUICONH       equ	3907	;# 
+   598   000F44                     CTMUCONL        equ	3908	;# 
+   599   000F44                     CTMUCON1        equ	3908	;# 
+   600   000F45                     CTMUCONH        equ	3909	;# 
+   601   000F45                     CTMUCON0        equ	3909	;# 
+   602   000F46                     SRCON1          equ	3910	;# 
+   603   000F47                     SRCON0          equ	3911	;# 
+   604   000F48                     CCPTMRS1        equ	3912	;# 
+   605   000F49                     CCPTMRS0        equ	3913	;# 
+   606   000F4A                     T6CON           equ	3914	;# 
+   607   000F4B                     PR6             equ	3915	;# 
+   608   000F4C                     TMR6            equ	3916	;# 
+   609   000F4D                     T5GCON          equ	3917	;# 
+   610   000F4E                     T5CON           equ	3918	;# 
+   611   000F4F                     TMR5            equ	3919	;# 
+   612   000F4F                     TMR5L           equ	3919	;# 
+   613   000F50                     TMR5H           equ	3920	;# 
+   614   000F51                     T4CON           equ	3921	;# 
+   615   000F52                     PR4             equ	3922	;# 
+   616   000F53                     TMR4            equ	3923	;# 
+   617   000F54                     CCP5CON         equ	3924	;# 
+   618   000F55                     CCPR5           equ	3925	;# 
+   619   000F55                     CCPR5L          equ	3925	;# 
+   620   000F56                     CCPR5H          equ	3926	;# 
+   621   000F57                     CCP4CON         equ	3927	;# 
+   622   000F58                     CCPR4           equ	3928	;# 
+   623   000F58                     CCPR4L          equ	3928	;# 
+   624   000F59                     CCPR4H          equ	3929	;# 
+   625   000F5A                     PSTR3CON        equ	3930	;# 
+   626   000F5B                     ECCP3AS         equ	3931	;# 
+   627   000F5B                     CCP3AS          equ	3931	;# 
+   628   000F5C                     PWM3CON         equ	3932	;# 
+   629   000F5D                     CCP3CON         equ	3933	;# 
+   630   000F5E                     CCPR3           equ	3934	;# 
+   631   000F5E                     CCPR3L          equ	3934	;# 
+   632   000F5F                     CCPR3H          equ	3935	;# 
+   633   000F60                     SLRCON          equ	3936	;# 
+   634   000F61                     WPUB            equ	3937	;# 
+   635   000F62                     IOCB            equ	3938	;# 
+   636   000F63                     PSTR2CON        equ	3939	;# 
+   637   000F64                     ECCP2AS         equ	3940	;# 
+   638   000F64                     CCP2AS          equ	3940	;# 
+   639   000F65                     PWM2CON         equ	3941	;# 
+   640   000F66                     CCP2CON         equ	3942	;# 
+   641   000F67                     CCPR2           equ	3943	;# 
+   642   000F67                     CCPR2L          equ	3943	;# 
+   643   000F68                     CCPR2H          equ	3944	;# 
+   644   000F69                     SSP2CON3        equ	3945	;# 
+   645   000F6A                     SSP2MSK         equ	3946	;# 
+   646   000F6B                     SSP2CON2        equ	3947	;# 
+   647   000F6C                     SSP2CON1        equ	3948	;# 
+   648   000F6D                     SSP2STAT        equ	3949	;# 
+   649   000F6E                     SSP2ADD         equ	3950	;# 
+   650   000F6F                     SSP2BUF         equ	3951	;# 
+   651   000F70                     BAUDCON2        equ	3952	;# 
+   652   000F70                     BAUD2CON        equ	3952	;# 
+   653   000F71                     RCSTA2          equ	3953	;# 
+   654   000F71                     RC2STA          equ	3953	;# 
+   655   000F72                     TXSTA2          equ	3954	;# 
+   656   000F72                     TX2STA          equ	3954	;# 
+   657   000F73                     TXREG2          equ	3955	;# 
+   658   000F73                     TX2REG          equ	3955	;# 
+   659   000F74                     RCREG2          equ	3956	;# 
+   660   000F74                     RC2REG          equ	3956	;# 
+   661   000F75                     SPBRG2          equ	3957	;# 
+   662   000F75                     SP2BRG          equ	3957	;# 
+   663   000F76                     SPBRGH2         equ	3958	;# 
+   664   000F76                     SP2BRGH         equ	3958	;# 
+   665   000F77                     CM2CON1         equ	3959	;# 
+   666   000F77                     CM12CON         equ	3959	;# 
+   667   000F78                     CM2CON0         equ	3960	;# 
+   668   000F78                     CM2CON          equ	3960	;# 
+   669   000F79                     CM1CON0         equ	3961	;# 
+   670   000F79                     CM1CON          equ	3961	;# 
+   671   000F7A                     PIE4            equ	3962	;# 
+   672   000F7B                     PIR4            equ	3963	;# 
+   673   000F7C                     IPR4            equ	3964	;# 
+   674   000F7D                     PIE5            equ	3965	;# 
+   675   000F7E                     PIR5            equ	3966	;# 
+   676   000F7F                     IPR5            equ	3967	;# 
+   677   000F80                     PORTA           equ	3968	;# 
+   678   000F81                     PORTB           equ	3969	;# 
+   679   000F82                     PORTC           equ	3970	;# 
+   680   000F84                     PORTE           equ	3972	;# 
+   681   000F89                     LATA            equ	3977	;# 
+   682   000F8A                     LATB            equ	3978	;# 
+   683   000F8B                     LATC            equ	3979	;# 
+   684   000F92                     TRISA           equ	3986	;# 
+   685   000F92                     DDRA            equ	3986	;# 
+   686   000F93                     TRISB           equ	3987	;# 
+   687   000F93                     DDRB            equ	3987	;# 
+   688   000F94                     TRISC           equ	3988	;# 
+   689   000F94                     DDRC            equ	3988	;# 
+   690   000F96                     TRISE           equ	3990	;# 
+   691   000F9B                     OSCTUNE         equ	3995	;# 
+   692   000F9C                     HLVDCON         equ	3996	;# 
+   693   000F9C                     LVDCON          equ	3996	;# 
+   694   000F9D                     PIE1            equ	3997	;# 
+   695   000F9E                     PIR1            equ	3998	;# 
+   696   000F9F                     IPR1            equ	3999	;# 
+   697   000FA0                     PIE2            equ	4000	;# 
+   698   000FA1                     PIR2            equ	4001	;# 
+   699   000FA2                     IPR2            equ	4002	;# 
+   700   000FA3                     PIE3            equ	4003	;# 
+   701   000FA4                     PIR3            equ	4004	;# 
+   702   000FA5                     IPR3            equ	4005	;# 
+   703   000FA6                     EECON1          equ	4006	;# 
+   704   000FA7                     EECON2          equ	4007	;# 
+   705   000FA8                     EEDATA          equ	4008	;# 
+   706   000FA9                     EEADR           equ	4009	;# 
+   707   000FAB                     RCSTA1          equ	4011	;# 
+   708   000FAB                     RCSTA           equ	4011	;# 
+   709   000FAB                     RC1STA          equ	4011	;# 
+   710   000FAC                     TXSTA1          equ	4012	;# 
+   711   000FAC                     TXSTA           equ	4012	;# 
+   712   000FAC                     TX1STA          equ	4012	;# 
+   713   000FAD                     TXREG1          equ	4013	;# 
+   714   000FAD                     TXREG           equ	4013	;# 
+   715   000FAD                     TX1REG          equ	4013	;# 
+   716   000FAE                     RCREG1          equ	4014	;# 
+   717   000FAE                     RCREG           equ	4014	;# 
+   718   000FAE                     RC1REG          equ	4014	;# 
+   719   000FAF                     SPBRG1          equ	4015	;# 
+   720   000FAF                     SPBRG           equ	4015	;# 
+   721   000FAF                     SP1BRG          equ	4015	;# 
+   722   000FB0                     SPBRGH1         equ	4016	;# 
+   723   000FB0                     SPBRGH          equ	4016	;# 
+   724   000FB0                     SP1BRGH         equ	4016	;# 
+   725   000FB1                     T3CON           equ	4017	;# 
+   726   000FB2                     TMR3            equ	4018	;# 
+   727   000FB2                     TMR3L           equ	4018	;# 
+   728   000FB3                     TMR3H           equ	4019	;# 
+   729   000FB4                     T3GCON          equ	4020	;# 
+   730   000FB6                     ECCP1AS         equ	4022	;# 
+   731   000FB6                     ECCPAS          equ	4022	;# 
+   732   000FB7                     PWM1CON         equ	4023	;# 
+   733   000FB7                     PWMCON          equ	4023	;# 
+   734   000FB8                     BAUDCON1        equ	4024	;# 
+   735   000FB8                     BAUDCON         equ	4024	;# 
+   736   000FB8                     BAUDCTL         equ	4024	;# 
+   737   000FB8                     BAUD1CON        equ	4024	;# 
+   738   000FB9                     PSTR1CON        equ	4025	;# 
+   739   000FB9                     PSTRCON         equ	4025	;# 
+   740   000FBA                     T2CON           equ	4026	;# 
+   741   000FBB                     PR2             equ	4027	;# 
+   742   000FBC                     TMR2            equ	4028	;# 
+   743   000FBD                     CCP1CON         equ	4029	;# 
+   744   000FBE                     CCPR1           equ	4030	;# 
+   745   000FBE                     CCPR1L          equ	4030	;# 
+   746   000FBF                     CCPR1H          equ	4031	;# 
+   747   000FC0                     ADCON2          equ	4032	;# 
+   748   000FC1                     ADCON1          equ	4033	;# 
+   749   000FC2                     ADCON0          equ	4034	;# 
+   750   000FC3                     ADRES           equ	4035	;# 
+   751   000FC3                     ADRESL          equ	4035	;# 
+   752   000FC4                     ADRESH          equ	4036	;# 
+   753   000FC5                     SSP1CON2        equ	4037	;# 
+   754   000FC5                     SSPCON2         equ	4037	;# 
+   755   000FC6                     SSP1CON1        equ	4038	;# 
+   756   000FC6                     SSPCON1         equ	4038	;# 
+   757   000FC7                     SSP1STAT        equ	4039	;# 
+   758   000FC7                     SSPSTAT         equ	4039	;# 
+   759   000FC8                     SSP1ADD         equ	4040	;# 
+   760   000FC8                     SSPADD          equ	4040	;# 
+   761   000FC9                     SSP1BUF         equ	4041	;# 
+   762   000FC9                     SSPBUF          equ	4041	;# 
+   763   000FCA                     SSP1MSK         equ	4042	;# 
+   764   000FCA                     SSPMSK          equ	4042	;# 
+   765   000FCB                     SSP1CON3        equ	4043	;# 
+   766   000FCB                     SSPCON3         equ	4043	;# 
+   767   000FCC                     T1GCON          equ	4044	;# 
+   768   000FCD                     T1CON           equ	4045	;# 
+   769   000FCE                     TMR1            equ	4046	;# 
+   770   000FCE                     TMR1L           equ	4046	;# 
+   771   000FCF                     TMR1H           equ	4047	;# 
+   772   000FD0                     RCON            equ	4048	;# 
+   773   000FD1                     WDTCON          equ	4049	;# 
+   774   000FD2                     OSCCON2         equ	4050	;# 
+   775   000FD3                     OSCCON          equ	4051	;# 
+   776   000FD5                     T0CON           equ	4053	;# 
+   777   000FD6                     TMR0            equ	4054	;# 
+   778   000FD6                     TMR0L           equ	4054	;# 
+   779   000FD7                     TMR0H           equ	4055	;# 
+   780   000FD8                     STATUS          equ	4056	;# 
+   781   000FD9                     FSR2            equ	4057	;# 
+   782   000FD9                     FSR2L           equ	4057	;# 
+   783   000FDA                     FSR2H           equ	4058	;# 
+   784   000FDB                     PLUSW2          equ	4059	;# 
+   785   000FDC                     PREINC2         equ	4060	;# 
+   786   000FDD                     POSTDEC2        equ	4061	;# 
+   787   000FDE                     POSTINC2        equ	4062	;# 
+   788   000FDF                     INDF2           equ	4063	;# 
+   789   000FE0                     BSR             equ	4064	;# 
+   790   000FE1                     FSR1            equ	4065	;# 
+   791   000FE1                     FSR1L           equ	4065	;# 
+   792   000FE2                     FSR1H           equ	4066	;# 
+   793   000FE3                     PLUSW1          equ	4067	;# 
+   794   000FE4                     PREINC1         equ	4068	;# 
+   795   000FE5                     POSTDEC1        equ	4069	;# 
+   796   000FE6                     POSTINC1        equ	4070	;# 
+   797   000FE7                     INDF1           equ	4071	;# 
+   798   000FE8                     WREG            equ	4072	;# 
+   799   000FE9                     FSR0            equ	4073	;# 
+   800   000FE9                     FSR0L           equ	4073	;# 
+   801   000FEA                     FSR0H           equ	4074	;# 
+   802   000FEB                     PLUSW0          equ	4075	;# 
+   803   000FEC                     PREINC0         equ	4076	;# 
+   804   000FED                     POSTDEC0        equ	4077	;# 
+   805   000FEE                     POSTINC0        equ	4078	;# 
+   806   000FEF                     INDF0           equ	4079	;# 
+   807   000FF0                     INTCON3         equ	4080	;# 
+   808   000FF1                     INTCON2         equ	4081	;# 
+   809   000FF2                     INTCON          equ	4082	;# 
+   810   000FF3                     PROD            equ	4083	;# 
+   811   000FF3                     PRODL           equ	4083	;# 
+   812   000FF4                     PRODH           equ	4084	;# 
+   813   000FF5                     TABLAT          equ	4085	;# 
+   814   000FF6                     TBLPTR          equ	4086	;# 
+   815   000FF6                     TBLPTRL         equ	4086	;# 
+   816   000FF7                     TBLPTRH         equ	4087	;# 
+   817   000FF8                     TBLPTRU         equ	4088	;# 
+   818   000FF9                     PCLAT           equ	4089	;# 
+   819   000FF9                     PC              equ	4089	;# 
+   820   000FF9                     PCL             equ	4089	;# 
+   821   000FFA                     PCLATH          equ	4090	;# 
+   822   000FFB                     PCLATU          equ	4091	;# 
+   823   000FFC                     STKPTR          equ	4092	;# 
+   824   000FFD                     TOS             equ	4093	;# 
+   825   000FFD                     TOSL            equ	4093	;# 
+   826   000FFE                     TOSH            equ	4094	;# 
+   827   000FFF                     TOSU            equ	4095	;# 
+   828                           
+   829                           	psect	smallconst
+   830   000200                     __psmallconst:
+   831                           	callstack 0
+   832   000200  00                 	db	0
+   833   000201                     key_scan@F5770:
+   834                           	callstack 0
+   835   000201  31                 	db	49
+   836   000202  32                 	db	50
+   837   000203  33                 	db	51
+   838   000204  41                 	db	65
+   839   000205  34                 	db	52
+   840   000206  35                 	db	53
+   841   000207  36                 	db	54
+   842   000208  42                 	db	66
+   843   000209  37                 	db	55
+   844   00020A  38                 	db	56
+   845   00020B  39                 	db	57
+   846   00020C  43                 	db	67
+   847   00020D  2A                 	db	42
+   848   00020E  30                 	db	48
+   849   00020F  23                 	db	35
+   850   000210  44                 	db	68
+   851   000211                     __end_ofkey_scan@F5770:
+   852                           	callstack 0
+   853   000F8A                     _LATB           set	3978
+   854   000F93                     _TRISB          set	3987
+   855   000F8B                     _LATCbits       set	3979
+   856   000F8B                     _LATC           set	3979
+   857   000F94                     _TRISC          set	3988
+   858   000F81                     _PORTB          set	3969
+   859   007C56                     _LATB6          set	31830
+   860   007C9E                     _TRISB6         set	31902
+   861   007C9D                     _TRISB5         set	31901
+   862   007C9C                     _TRISB4         set	31900
+   863   000211                     STR_1:
+   864   000211  44                 	db	68	;'D'
+   865   000212  49                 	db	73	;'I'
+   866   000213  50                 	db	80	;'P'
+   867   000214  20                 	db	32
+   868   000215  53                 	db	83	;'S'
+   869   000216  77                 	db	119	;'w'
+   870   000217  69                 	db	105	;'i'
+   871   000218  74                 	db	116	;'t'
+   872   000219  63                 	db	99	;'c'
+   873   00021A  68                 	db	104	;'h'
+   874   00021B  3A                 	db	58	;':'
+   875   00021C  20                 	db	32
+   876   00021D  00                 	db	0
+   877   00021E                     STR_2:
+   878   00021E  30                 	db	48	;'0'
+   879   00021F  30                 	db	48	;'0'
+   880   000220  00                 	db	0
+   881   000221                     STR_4:
+   882   000221  31                 	db	49	;'1'
+   883   000222  30                 	db	48	;'0'
+   884   000223  00                 	db	0
+   885   000224                     STR_3:
+   886   000224  30                 	db	48	;'0'
+   887   000225  31                 	db	49	;'1'
+   888   000226  00                 	db	0
+   889   000227                     STR_5:
+   890   000227  31                 	db	49	;'1'
+   891   000228  31                 	db	49	;'1'
+   892   000229  00                 	db	0
+   893   00022A  00                 	db	0	; dummy byte at the end
+   894   000200                     __smallconst    set	__psmallconst
+   895   000200                     __mediumconst   set	__psmallconst
+   896   000002                     __activetblptr  equ	2
+   897                           
+   898                           ; #config settings
+   899                           
+   900                           	psect	cinit
+   901   0004FA                     __pcinit:
+   902                           	callstack 0
+   903   0004FA                     start_initialization:
+   904                           	callstack 0
+   905   0004FA                     __initialization:
+   906                           	callstack 0
+   907   0004FA                     end_of_initialization:
+   908                           	callstack 0
+   909   0004FA                     __end_of__initialization:
+   910                           	callstack 0
+   911   0004FA  0E00               	movlw	low (__Lmediumconst shr (0+16))
+   912   0004FC  6EF8               	movwf	tblptru,c
+   913   0004FE  0100               	movlb	0
+   914   000500  EF16  F001         	goto	_main	;jump to C main() function
+   915                           
+   916                           	psect	cstackCOMRAM
+   917   000001                     __pcstackCOMRAM:
+   918                           	callstack 0
+   919   000001                     nibble@nib:
+   920                           	callstack 0
+   921   000001                     ??_lcd_enable:
+   922                           
+   923                           ; 1 bytes @ 0x0
+   924   000001                     	ds	2
+   925   000003                     lcd_data@data:
+   926                           	callstack 0
+   927   000003                     lcd_cmd@cmd:
+   928                           	callstack 0
+   929   000003                     
+   930                           ; 1 bytes @ 0x2
+   931   000003                     	ds	2
+   932   000005                     ??_lcd_cmd:
+   933   000005                     ??_lcd_data:
+   934                           
+   935                           ; 1 bytes @ 0x4
+   936   000005                     	ds	3
+   937   000008                     lcd_string@str:
+   938                           	callstack 0
+   939   000008                     ??_lcd_init:
+   940                           
+   941                           ; 1 bytes @ 0x7
+   942   000008                     	ds	1
+   943   000009                     display_dip@dip:
+   944                           	callstack 0
+   945   000009                     
+   946                           ; 1 bytes @ 0x8
+   947   000009                     	ds	1
+   948   00000A                     delay_check@total_sec:
+   949                           	callstack 0
+   950                           
+   951                           ; 2 bytes @ 0x9
+   952   00000A                     	ds	2
+   953   00000C                     delay_check@prev_dip:
+   954                           	callstack 0
+   955                           
+   956                           ; 1 bytes @ 0xB
+   957   00000C                     	ds	1
+   958   00000D                     
+   959                           ; 1 bytes @ 0xC
+   960   00000D                     	ds	1
+   961   00000E                     delay_check@i:
+   962                           	callstack 0
+   963                           
+   964                           ; 2 bytes @ 0xD
+   965   00000E                     	ds	2
+   966   000010                     delay_check@j:
+   967                           	callstack 0
+   968                           
+   969                           ; 2 bytes @ 0xF
+   970   000010                     	ds	2
+   971   000012                     delay_check@new_dip:
+   972                           	callstack 0
+   973                           
+   974                           ; 1 bytes @ 0x11
+   975   000012                     	ds	1
+   976   000013                     main@delay_sec:
+   977                           	callstack 0
+   978   000013                     
+   979                           ; 1 bytes @ 0x12
+   980   000013                     	ds	2
+   981   000015                     main@dip:
+   982                           	callstack 0
+   983                           
+   984                           ; 1 bytes @ 0x14
+   985   000015                     	ds	1
+   986                           
+   987 ;;
+   988 ;;Main: autosize = 0, tempsize = 0, incstack = 0, save=0
+   989 ;;
+   990 ;; *************** function _main *****************
+   991 ;; Defined at:
+   992 ;;		line 37 in file "main.c"
+   993 ;; Parameters:    Size  Location     Type
+   994 ;;		None
+   995 ;; Auto vars:     Size  Location     Type
+   996 ;;  delay_sec       2   18[COMRAM] unsigned int 
+   997 ;;  dip             1   20[COMRAM] unsigned char 
+   998 ;; Return value:  Size  Location     Type
+   999 ;;                  1    wreg      void 
+  1000 ;; Registers used:
+  1001 ;;		wreg, fsr2l, fsr2h, status,2, status,0, tblptrl, tblptrh, tblptru, cstack
+  1002 ;; Tracked objects:
+  1003 ;;		On entry : 0/0
+  1004 ;;		On exit  : 0/0
+  1005 ;;		Unchanged: 0/0
+  1006 ;; Data sizes:     COMRAM   BANK0   BANK1
+  1007 ;;      Params:         0       0       0
+  1008 ;;      Locals:         3       0       0
+  1009 ;;      Temps:          0       0       0
+  1010 ;;      Totals:         3       0       0
+  1011 ;;Total ram usage:        3 bytes
+  1012 ;; Hardware stack levels required when called: 5
+  1013 ;; This function calls:
+  1014 ;;		_delay_check
+  1015 ;;		_display_dip
+  1016 ;;		_lcd_init
+  1017 ;; This function is called by:
+  1018 ;;		Startup code after reset
+  1019 ;; This function uses a non-reentrant model
+  1020 ;;
+  1021                           
+  1022                           	psect	text0
+  1023   00022C                     __ptext0:
+  1024                           	callstack 0
+  1025   00022C                     _main:
+  1026                           	callstack 26
+  1027   00022C                     
+  1028                           ;main.c: 39:     TRISB4 = 1;
+  1029   00022C  8893               	bsf	3987,4,c	;volatile
+  1030                           
+  1031                           ;main.c: 40:     TRISB5 = 1;
+  1032   00022E  8A93               	bsf	3987,5,c	;volatile
+  1033                           
+  1034                           ;main.c: 41:     TRISB6 = 0;
+  1035   000230  9C93               	bcf	3987,6,c	;volatile
+  1036                           
+  1037                           ;main.c: 42:     LATB6 = 0;
+  1038   000232  9C8A               	bcf	3978,6,c	;volatile
+  1039                           
+  1040                           ;main.c: 44:     TRISC = 0x00;
+  1041   000234  6A94               	clrf	148,c	;volatile
+  1042   000236                     
+  1043                           ;main.c: 45:     lcd_init();
+  1044   000236  ECEA  F001         	call	_lcd_init	;wreg free
+  1045   00023A  5081               	movf	129,w,c	;volatile
+  1046   00023C                     l1024:
+  1047                           
+  1048                           ;main.c: 51:     {;main.c: 52:         dip = (PORTB >> 4) & 0x03;
+  1049   00023C  3881               	swapf	129,w,c	;volatile
+  1050   00023E  0B0F               	andlw	15
+  1051   000240  0B03               	andlw	3
+  1052   000242  6E15               	movwf	main@dip^0,c
+  1053   000244                     
+  1054                           ;main.c: 53:         display_dip(dip);
+  1055   000244  5015               	movf	main@dip^0,w,c
+  1056   000246  ECAB  F001         	call	_display_dip
+  1057                           
+  1058                           ;main.c: 55:         switch(dip)
+  1059   00024A  EF3F  F001         	goto	l1038
+  1060   00024E                     l1028:
+  1061   00024E  0E00               	movlw	0
+  1062   000250  6E14               	movwf	(main@delay_sec+1)^0,c
+  1063   000252  0E01               	movlw	1
+  1064   000254  6E13               	movwf	main@delay_sec^0,c
+  1065   000256  EF52  F001         	goto	l46
+  1066   00025A                     l1030:
+  1067   00025A  0E00               	movlw	0
+  1068   00025C  6E14               	movwf	(main@delay_sec+1)^0,c
+  1069   00025E  0E04               	movlw	4
+  1070   000260  6E13               	movwf	main@delay_sec^0,c
+  1071   000262  EF52  F001         	goto	l46
+  1072   000266                     l1032:
+  1073   000266  0E00               	movlw	0
+  1074   000268  6E14               	movwf	(main@delay_sec+1)^0,c
+  1075   00026A  0E0A               	movlw	10
+  1076   00026C  6E13               	movwf	main@delay_sec^0,c
+  1077   00026E  EF52  F001         	goto	l46
+  1078   000272                     l1034:
+  1079   000272  0E00               	movlw	0
+  1080   000274  6E14               	movwf	(main@delay_sec+1)^0,c
+  1081   000276  0E28               	movlw	40
+  1082   000278  6E13               	movwf	main@delay_sec^0,c
+  1083   00027A  EF52  F001         	goto	l46
+  1084   00027E                     l1038:
+  1085   00027E  5015               	movf	main@dip^0,w,c
+  1086                           
+  1087                           ; Switch size 1, requested type "simple"
+  1088                           ; Number of cases is 4, Range of values is 0 to 3
+  1089                           ; switch strategies available:
+  1090                           ; Name         Instructions Cycles
+  1091                           ; simple_byte           13     7 (average)
+  1092                           ;	Chosen strategy is simple_byte
+  1093   000280  0A00               	xorlw	0	; case 0
+  1094   000282  B4D8               	btfsc	status,2,c
+  1095   000284  EF27  F001         	goto	l1028
+  1096   000288  0A01               	xorlw	1	; case 1
+  1097   00028A  B4D8               	btfsc	status,2,c
+  1098   00028C  EF2D  F001         	goto	l1030
+  1099   000290  0A03               	xorlw	3	; case 2
+  1100   000292  B4D8               	btfsc	status,2,c
+  1101   000294  EF33  F001         	goto	l1032
+  1102   000298  0A01               	xorlw	1	; case 3
+  1103   00029A  B4D8               	btfsc	status,2,c
+  1104   00029C  EF39  F001         	goto	l1034
+  1105   0002A0  EF52  F001         	goto	l46
+  1106   0002A4                     l46:
+  1107                           
+  1108                           ;main.c: 63:         LATB6 = 1;
+  1109   0002A4  8C8A               	bsf	3978,6,c	;volatile
+  1110   0002A6                     
+  1111                           ;main.c: 64:         delay_check(delay_sec, &dip);
+  1112   0002A6  C013  F00A         	movff	main@delay_sec,delay_check@total_sec
+  1113   0002AA  C014  F00B         	movff	main@delay_sec+1,delay_check@total_sec+1
+  1114   0002AE  0E15               	movlw	low main@dip
+  1115   0002B0  6E0C               	movwf	delay_check@prev_dip^0,c
+  1116   0002B2  EC68  F001         	call	_delay_check	;wreg free
+  1117   0002B6                     
+  1118                           ;main.c: 66:         LATB6 = 0;
+  1119   0002B6  9C8A               	bcf	3978,6,c	;volatile
+  1120                           
+  1121                           ;main.c: 67:         delay_check(delay_sec, &dip);
+  1122   0002B8  C013  F00A         	movff	main@delay_sec,delay_check@total_sec
+  1123   0002BC  C014  F00B         	movff	main@delay_sec+1,delay_check@total_sec+1
+  1124   0002C0  0E15               	movlw	low main@dip
+  1125   0002C2  6E0C               	movwf	delay_check@prev_dip^0,c
+  1126   0002C4  EC68  F001         	call	_delay_check	;wreg free
+  1127   0002C8  EF1E  F001         	goto	l1024
+  1128   0002CC  EFFE  F00F         	goto	start
+  1129   0002D0                     __end_of_main:
+  1130                           	callstack 0
+  1131                           
+  1132 ;; *************** function _lcd_init *****************
+  1133 ;; Defined at:
+  1134 ;;		line 9 in file "lcd_4bit.c"
+  1135 ;; Parameters:    Size  Location     Type
+  1136 ;;		None
+  1137 ;; Auto vars:     Size  Location     Type
+  1138 ;;		None
+  1139 ;; Return value:  Size  Location     Type
+  1140 ;;                  1    wreg      void 
+  1141 ;; Registers used:
+  1142 ;;		wreg, status,2, status,0, cstack
+  1143 ;; Tracked objects:
+  1144 ;;		On entry : 0/0
+  1145 ;;		On exit  : 0/0
+  1146 ;;		Unchanged: 0/0
+  1147 ;; Data sizes:     COMRAM   BANK0   BANK1
+  1148 ;;      Params:         0       0       0
+  1149 ;;      Locals:         0       0       0
+  1150 ;;      Temps:          1       0       0
+  1151 ;;      Totals:         1       0       0
+  1152 ;;Total ram usage:        1 bytes
+  1153 ;; Hardware stack levels used: 1
+  1154 ;; Hardware stack levels required when called: 2
+  1155 ;; This function calls:
+  1156 ;;		_lcd_cmd
+  1157 ;; This function is called by:
+  1158 ;;		_main
+  1159 ;; This function uses a non-reentrant model
+  1160 ;;
+  1161                           
+  1162                           	psect	text1
+  1163   0003D4                     __ptext1:
+  1164                           	callstack 0
+  1165   0003D4                     _lcd_init:
+  1166                           	callstack 28
+  1167   0003D4                     
+  1168                           ;lcd_4bit.c: 11:     TRISC &= 0b11000000;
+  1169   0003D4  0EC0               	movlw	192
+  1170   0003D6  1694               	andwf	148,f,c	;volatile
+  1171                           
+  1172                           ;lcd_4bit.c: 12:     LATC &= 0b11000000;
+  1173   0003D8  0EC0               	movlw	192
+  1174   0003DA  168B               	andwf	139,f,c	;volatile
+  1175   0003DC                     
+  1176                           ;lcd_4bit.c: 14:     lcd_cmd(0x02);
+  1177   0003DC  0E00               	movlw	0
+  1178   0003DE  6E04               	movwf	(lcd_cmd@cmd+1)^0,c
+  1179   0003E0  0E02               	movlw	2
+  1180   0003E2  6E03               	movwf	lcd_cmd@cmd^0,c
+  1181   0003E4  EC32  F002         	call	_lcd_cmd	;wreg free
+  1182   0003E8                     
+  1183                           ;lcd_4bit.c: 15:     lcd_cmd(0x28);
+  1184   0003E8  0E00               	movlw	0
+  1185   0003EA  6E04               	movwf	(lcd_cmd@cmd+1)^0,c
+  1186   0003EC  0E28               	movlw	40
+  1187   0003EE  6E03               	movwf	lcd_cmd@cmd^0,c
+  1188   0003F0  EC32  F002         	call	_lcd_cmd	;wreg free
+  1189   0003F4                     
+  1190                           ;lcd_4bit.c: 16:     lcd_cmd(0x0C);
+  1191   0003F4  0E00               	movlw	0
+  1192   0003F6  6E04               	movwf	(lcd_cmd@cmd+1)^0,c
+  1193   0003F8  0E0C               	movlw	12
+  1194   0003FA  6E03               	movwf	lcd_cmd@cmd^0,c
+  1195   0003FC  EC32  F002         	call	_lcd_cmd	;wreg free
+  1196   000400                     
+  1197                           ;lcd_4bit.c: 17:     lcd_cmd(0x06);
+  1198   000400  0E00               	movlw	0
+  1199   000402  6E04               	movwf	(lcd_cmd@cmd+1)^0,c
+  1200   000404  0E06               	movlw	6
+  1201   000406  6E03               	movwf	lcd_cmd@cmd^0,c
+  1202   000408  EC32  F002         	call	_lcd_cmd	;wreg free
+  1203   00040C                     
+  1204                           ;lcd_4bit.c: 18:     lcd_cmd(0x01);
+  1205   00040C  0E00               	movlw	0
+  1206   00040E  6E04               	movwf	(lcd_cmd@cmd+1)^0,c
+  1207   000410  0E01               	movlw	1
+  1208   000412  6E03               	movwf	lcd_cmd@cmd^0,c
+  1209   000414  EC32  F002         	call	_lcd_cmd	;wreg free
+  1210   000418                     
+  1211                           ;lcd_4bit.c: 19:     _delay((unsigned long)((2)*(4000000/4000.0)));
+  1212   000418  0E03               	movlw	3
+  1213   00041A  6E08               	movwf	??_lcd_init^0,c
+  1214   00041C  0E98               	movlw	152
+  1215   00041E                     u217:
+  1216   00041E  2EE8               	decfsz	wreg,f,c
+  1217   000420  D7FE               	bra	u217
+  1218   000422  2E08               	decfsz	??_lcd_init^0,f,c
+  1219   000424  D7FC               	bra	u217
+  1220   000426  0012               	return		;funcret
+  1221   000428                     __end_of_lcd_init:
+  1222                           	callstack 0
+  1223                           
+  1224 ;; *************** function _delay_check *****************
+  1225 ;; Defined at:
+  1226 ;;		line 20 in file "main.c"
+  1227 ;; Parameters:    Size  Location     Type
+  1228 ;;  total_sec       2    9[COMRAM] unsigned int 
+  1229 ;;  prev_dip        1   11[COMRAM] PTR unsigned char 
+  1230 ;;		 -> main@dip(1), 
+  1231 ;; Auto vars:     Size  Location     Type
+  1232 ;;  j               2   15[COMRAM] unsigned int 
+  1233 ;;  new_dip         1   17[COMRAM] unsigned char 
+  1234 ;;  i               2   13[COMRAM] unsigned int 
+  1235 ;; Return value:  Size  Location     Type
+  1236 ;;                  1    wreg      void 
+  1237 ;; Registers used:
+  1238 ;;		wreg, fsr2l, fsr2h, status,2, status,0, tblptrl, tblptrh, tblptru, cstack
+  1239 ;; Tracked objects:
+  1240 ;;		On entry : 0/0
+  1241 ;;		On exit  : 0/0
+  1242 ;;		Unchanged: 0/0
+  1243 ;; Data sizes:     COMRAM   BANK0   BANK1
+  1244 ;;      Params:         3       0       0
+  1245 ;;      Locals:         5       0       0
+  1246 ;;      Temps:          1       0       0
+  1247 ;;      Totals:         9       0       0
+  1248 ;;Total ram usage:        9 bytes
+  1249 ;; Hardware stack levels used: 1
+  1250 ;; Hardware stack levels required when called: 4
+  1251 ;; This function calls:
+  1252 ;;		_display_dip
+  1253 ;; This function is called by:
+  1254 ;;		_main
+  1255 ;; This function uses a non-reentrant model
+  1256 ;;
+  1257                           
+  1258                           	psect	text2
+  1259   0002D0                     __ptext2:
+  1260                           	callstack 0
+  1261   0002D0                     _delay_check:
+  1262                           	callstack 26
+  1263   0002D0                     
+  1264                           ;main.c: 20: void delay_check(unsigned int total_sec, unsigned char *prev_dip);main.c: 2
+      +                          1: {;main.c: 22:     for(unsigned int i = 0; i < total_sec; i++)
+  1265   0002D0  0E00               	movlw	0
+  1266   0002D2  6E0F               	movwf	(delay_check@i+1)^0,c
+  1267   0002D4  0E00               	movlw	0
+  1268   0002D6  6E0E               	movwf	delay_check@i^0,c
+  1269   0002D8  EF9F  F001         	goto	l1002
+  1270   0002DC                     l980:
+  1271                           
+  1272                           ;main.c: 23:     {;main.c: 24:         for(unsigned int j = 0; j < 1000; j++)
+  1273   0002DC  0E00               	movlw	0
+  1274   0002DE  6E11               	movwf	(delay_check@j+1)^0,c
+  1275   0002E0  0E00               	movlw	0
+  1276   0002E2  6E10               	movwf	delay_check@j^0,c
+  1277   0002E4                     l986:
+  1278                           
+  1279                           ;main.c: 25:             _delay((unsigned long)((1)*(4000000/4000.0)));
+  1280   0002E4  0EC8               	movlw	200
+  1281   0002E6                     u227:
+  1282   0002E6  D000               	nop2	
+  1283   0002E8  2EE8               	decfsz	wreg,f,c
+  1284   0002EA  D7FD               	bra	u227
+  1285   0002EC  4A10               	infsnz	delay_check@j^0,f,c
+  1286   0002EE  2A11               	incf	(delay_check@j+1)^0,f,c
+  1287   0002F0  0EE8               	movlw	232
+  1288   0002F2  5C10               	subwf	delay_check@j^0,w,c
+  1289   0002F4  0E03               	movlw	3
+  1290   0002F6  5811               	subwfb	(delay_check@j+1)^0,w,c
+  1291   0002F8  A0D8               	btfss	status,0,c
+  1292   0002FA  EF81  F001         	goto	u181
+  1293   0002FE  EF83  F001         	goto	u180
+  1294   000302                     u181:
+  1295   000302  EF72  F001         	goto	l986
+  1296   000306                     u180:
+  1297   000306                     
+  1298                           ;main.c: 27:         unsigned char new_dip = (PORTB >> 4) & 0x03;
+  1299   000306  3881               	swapf	129,w,c	;volatile
+  1300   000308  0B0F               	andlw	15
+  1301   00030A  0B03               	andlw	3
+  1302   00030C  6E12               	movwf	delay_check@new_dip^0,c
+  1303   00030E                     
+  1304                           ;main.c: 28:         if(new_dip != *prev_dip)
+  1305   00030E  500C               	movf	delay_check@prev_dip^0,w,c
+  1306   000310  6ED9               	movwf	fsr2l,c
+  1307   000312  6ADA               	clrf	fsr2h,c
+  1308   000314  5012               	movf	delay_check@new_dip^0,w,c
+  1309   000316  18DE               	xorwf	postinc2,w,c
+  1310   000318  B4D8               	btfsc	status,2,c
+  1311   00031A  EF91  F001         	goto	u191
+  1312   00031E  EF93  F001         	goto	u190
+  1313   000322                     u191:
+  1314   000322  EF9D  F001         	goto	l1000
+  1315   000326                     u190:
+  1316   000326                     
+  1317                           ;main.c: 29:         {;main.c: 30:             *prev_dip = new_dip;
+  1318   000326  500C               	movf	delay_check@prev_dip^0,w,c
+  1319   000328  6ED9               	movwf	fsr2l,c
+  1320   00032A  6ADA               	clrf	fsr2h,c
+  1321   00032C  C012  FFDF         	movff	delay_check@new_dip,indf2
+  1322   000330                     
+  1323                           ;main.c: 31:             display_dip(new_dip);
+  1324   000330  5012               	movf	delay_check@new_dip^0,w,c
+  1325   000332  ECAB  F001         	call	_display_dip
+  1326   000336  EFAA  F001         	goto	l37
+  1327   00033A                     l1000:
+  1328                           
+  1329                           ;main.c: 34:     }
+  1330   00033A  4A0E               	infsnz	delay_check@i^0,f,c
+  1331   00033C  2A0F               	incf	(delay_check@i+1)^0,f,c
+  1332   00033E                     l1002:
+  1333   00033E  500A               	movf	delay_check@total_sec^0,w,c
+  1334   000340  5C0E               	subwf	delay_check@i^0,w,c
+  1335   000342  500B               	movf	(delay_check@total_sec+1)^0,w,c
+  1336   000344  580F               	subwfb	(delay_check@i+1)^0,w,c
+  1337   000346  A0D8               	btfss	status,0,c
+  1338   000348  EFA8  F001         	goto	u201
+  1339   00034C  EFAA  F001         	goto	u200
+  1340   000350                     u201:
+  1341   000350  EF6E  F001         	goto	l980
+  1342   000354                     u200:
+  1343   000354                     l37:
+  1344   000354  0012               	return		;funcret
+  1345   000356                     __end_of_delay_check:
+  1346                           	callstack 0
+  1347                           
+  1348 ;; *************** function _display_dip *****************
+  1349 ;; Defined at:
+  1350 ;;		line 4 in file "main.c"
+  1351 ;; Parameters:    Size  Location     Type
+  1352 ;;  dip             1    wreg     unsigned char 
+  1353 ;; Auto vars:     Size  Location     Type
+  1354 ;;  dip             1    8[COMRAM] unsigned char 
+  1355 ;; Return value:  Size  Location     Type
+  1356 ;;                  1    wreg      void 
+  1357 ;; Registers used:
+  1358 ;;		wreg, status,2, status,0, tblptrl, tblptrh, tblptru, cstack
+  1359 ;; Tracked objects:
+  1360 ;;		On entry : 0/0
+  1361 ;;		On exit  : 0/0
+  1362 ;;		Unchanged: 0/0
+  1363 ;; Data sizes:     COMRAM   BANK0   BANK1
+  1364 ;;      Params:         0       0       0
+  1365 ;;      Locals:         1       0       0
+  1366 ;;      Temps:          0       0       0
+  1367 ;;      Totals:         1       0       0
+  1368 ;;Total ram usage:        1 bytes
+  1369 ;; Hardware stack levels used: 1
+  1370 ;; Hardware stack levels required when called: 3
+  1371 ;; This function calls:
+  1372 ;;		_lcd_cmd
+  1373 ;;		_lcd_string
+  1374 ;; This function is called by:
+  1375 ;;		_delay_check
+  1376 ;;		_main
+  1377 ;; This function uses a non-reentrant model
+  1378 ;;
+  1379                           
+  1380                           	psect	text3
+  1381   000356                     __ptext3:
+  1382                           	callstack 0
+  1383   000356                     _display_dip:
+  1384                           	callstack 27
+  1385                           
+  1386                           ;incstack = 0
+  1387                           ;display_dip@dip stored from wreg
+  1388   000356  6E09               	movwf	display_dip@dip^0,c
+  1389   000358                     
+  1390                           ;main.c: 4: void display_dip(unsigned char dip);main.c: 5: {;main.c: 6:     lcd_cmd(0x80
+      +                          );
+  1391   000358  0E00               	movlw	0
+  1392   00035A  6E04               	movwf	(lcd_cmd@cmd+1)^0,c
+  1393   00035C  0E80               	movlw	128
+  1394   00035E  6E03               	movwf	lcd_cmd@cmd^0,c
+  1395   000360  EC32  F002         	call	_lcd_cmd	;wreg free
+  1396   000364                     
+  1397                           ;main.c: 7:     lcd_string("DIP Switch: ");
+  1398   000364  0E11               	movlw	low STR_1
+  1399   000366  6E08               	movwf	lcd_string@str^0,c
+  1400   000368  EC50  F002         	call	_lcd_string	;wreg free
+  1401   00036C                     
+  1402                           ;main.c: 8:     lcd_cmd(0x8D);
+  1403   00036C  0E00               	movlw	0
+  1404   00036E  6E04               	movwf	(lcd_cmd@cmd+1)^0,c
+  1405   000370  0E8D               	movlw	141
+  1406   000372  6E03               	movwf	lcd_cmd@cmd^0,c
+  1407   000374  EC32  F002         	call	_lcd_cmd	;wreg free
+  1408                           
+  1409                           ;main.c: 10:     switch(dip)
+  1410   000378  EFD6  F001         	goto	l976
+  1411   00037C                     l966:
+  1412   00037C  0E1E               	movlw	low STR_2
+  1413   00037E  6E08               	movwf	lcd_string@str^0,c
+  1414   000380  EC50  F002         	call	_lcd_string	;wreg free
+  1415   000384  EFE9  F001         	goto	l29
+  1416   000388                     l968:
+  1417   000388  0E24               	movlw	low STR_3
+  1418   00038A  6E08               	movwf	lcd_string@str^0,c
+  1419   00038C  EC50  F002         	call	_lcd_string	;wreg free
+  1420   000390  EFE9  F001         	goto	l29
+  1421   000394                     l970:
+  1422   000394  0E21               	movlw	low STR_4
+  1423   000396  6E08               	movwf	lcd_string@str^0,c
+  1424   000398  EC50  F002         	call	_lcd_string	;wreg free
+  1425   00039C  EFE9  F001         	goto	l29
+  1426   0003A0                     l972:
+  1427   0003A0  0E27               	movlw	low STR_5
+  1428   0003A2  6E08               	movwf	lcd_string@str^0,c
+  1429   0003A4  EC50  F002         	call	_lcd_string	;wreg free
+  1430   0003A8  EFE9  F001         	goto	l29
+  1431   0003AC                     l976:
+  1432   0003AC  5009               	movf	display_dip@dip^0,w,c
+  1433                           
+  1434                           ; Switch size 1, requested type "simple"
+  1435                           ; Number of cases is 4, Range of values is 0 to 3
+  1436                           ; switch strategies available:
+  1437                           ; Name         Instructions Cycles
+  1438                           ; simple_byte           13     7 (average)
+  1439                           ;	Chosen strategy is simple_byte
+  1440   0003AE  0A00               	xorlw	0	; case 0
+  1441   0003B0  B4D8               	btfsc	status,2,c
+  1442   0003B2  EFBE  F001         	goto	l966
+  1443   0003B6  0A01               	xorlw	1	; case 1
+  1444   0003B8  B4D8               	btfsc	status,2,c
+  1445   0003BA  EFC4  F001         	goto	l968
+  1446   0003BE  0A03               	xorlw	3	; case 2
+  1447   0003C0  B4D8               	btfsc	status,2,c
+  1448   0003C2  EFCA  F001         	goto	l970
+  1449   0003C6  0A01               	xorlw	1	; case 3
+  1450   0003C8  B4D8               	btfsc	status,2,c
+  1451   0003CA  EFD0  F001         	goto	l972
+  1452   0003CE  EFE9  F001         	goto	l29
+  1453   0003D2                     l29:
+  1454   0003D2  0012               	return		;funcret
+  1455   0003D4                     __end_of_display_dip:
+  1456                           	callstack 0
+  1457                           
+  1458 ;; *************** function _lcd_string *****************
+  1459 ;; Defined at:
+  1460 ;;		line 48 in file "lcd_4bit.c"
+  1461 ;; Parameters:    Size  Location     Type
+  1462 ;;  str             1    7[COMRAM] PTR unsigned char 
+  1463 ;;		 -> STR_5(3), STR_4(3), STR_3(3), STR_2(3), 
+  1464 ;;		 -> STR_1(13), 
+  1465 ;; Auto vars:     Size  Location     Type
+  1466 ;;		None
+  1467 ;; Return value:  Size  Location     Type
+  1468 ;;                  1    wreg      void 
+  1469 ;; Registers used:
+  1470 ;;		wreg, status,2, status,0, tblptrl, tblptrh, tblptru, cstack
+  1471 ;; Tracked objects:
+  1472 ;;		On entry : 0/0
+  1473 ;;		On exit  : 0/0
+  1474 ;;		Unchanged: 0/0
+  1475 ;; Data sizes:     COMRAM   BANK0   BANK1
+  1476 ;;      Params:         1       0       0
+  1477 ;;      Locals:         0       0       0
+  1478 ;;      Temps:          0       0       0
+  1479 ;;      Totals:         1       0       0
+  1480 ;;Total ram usage:        1 bytes
+  1481 ;; Hardware stack levels used: 1
+  1482 ;; Hardware stack levels required when called: 2
+  1483 ;; This function calls:
+  1484 ;;		_lcd_data
+  1485 ;; This function is called by:
+  1486 ;;		_display_dip
+  1487 ;; This function uses a non-reentrant model
+  1488 ;;
+  1489                           
+  1490                           	psect	text4
+  1491   0004A0                     __ptext4:
+  1492                           	callstack 0
+  1493   0004A0                     _lcd_string:
+  1494                           	callstack 27
+  1495   0004A0                     
+  1496                           ;lcd_4bit.c: 48: void lcd_string(char *str);lcd_4bit.c: 49: {;lcd_4bit.c: 50:     while(
+      +                          *str)
+  1497   0004A0  EF5D  F002         	goto	l958
+  1498   0004A4                     l954:
+  1499                           
+  1500                           ;lcd_4bit.c: 51:     {;lcd_4bit.c: 52:         lcd_data(*str++);
+  1501   0004A4  C008  FFF6         	movff	lcd_string@str,tblptrl
+  1502   0004A8                     	if	1	;There is more than 1 active tblptr byte
+  1503   0004A8  0E02               	movlw	high __smallconst
+  1504   0004AA  6EF7               	movwf	tblptrh,c
+  1505   0004AC                     	endif
+  1506   0004AC                     	if	0	;tblptru may be non-zero
+  1507   0004AC                     	endif
+  1508   0004AC                     	if	0	;tblptru may be non-zero
+  1509   0004AC                     	endif
+  1510   0004AC  0008               	tblrd		*
+  1511   0004AE  50F5               	movf	tablat,w,c
+  1512   0004B0  6E03               	movwf	lcd_data@data^0,c
+  1513   0004B2  6A04               	clrf	(lcd_data@data+1)^0,c
+  1514   0004B4  EC14  F002         	call	_lcd_data	;wreg free
+  1515   0004B8  2A08               	incf	lcd_string@str^0,f,c
+  1516   0004BA                     l958:
+  1517                           
+  1518                           ;lcd_4bit.c: 50:     while(*str)
+  1519   0004BA  C008  FFF6         	movff	lcd_string@str,tblptrl
+  1520   0004BE                     	if	1	;There is more than 1 active tblptr byte
+  1521   0004BE  0E02               	movlw	high __smallconst
+  1522   0004C0  6EF7               	movwf	tblptrh,c
+  1523   0004C2                     	endif
+  1524   0004C2                     	if	0	;tblptru may be non-zero
+  1525   0004C2                     	endif
+  1526   0004C2                     	if	0	;tblptru may be non-zero
+  1527   0004C2                     	endif
+  1528   0004C2  0008               	tblrd		*
+  1529   0004C4  50F5               	movf	tablat,w,c
+  1530   0004C6  0900               	iorlw	0
+  1531   0004C8  A4D8               	btfss	status,2,c
+  1532   0004CA  EF69  F002         	goto	u171
+  1533   0004CE  EF6B  F002         	goto	u170
+  1534   0004D2                     u171:
+  1535   0004D2  EF52  F002         	goto	l954
+  1536   0004D6                     u170:
+  1537   0004D6  0012               	return		;funcret
+  1538   0004D8                     __end_of_lcd_string:
+  1539                           	callstack 0
+  1540                           
+  1541 ;; *************** function _lcd_data *****************
+  1542 ;; Defined at:
+  1543 ;;		line 22 in file "lcd_4bit.c"
+  1544 ;; Parameters:    Size  Location     Type
+  1545 ;;  data            2    2[COMRAM] int 
+  1546 ;; Auto vars:     Size  Location     Type
+  1547 ;;		None
+  1548 ;; Return value:  Size  Location     Type
+  1549 ;;                  1    wreg      void 
+  1550 ;; Registers used:
+  1551 ;;		wreg, status,2, status,0, cstack
+  1552 ;; Tracked objects:
+  1553 ;;		On entry : 0/0
+  1554 ;;		On exit  : 0/0
+  1555 ;;		Unchanged: 0/0
+  1556 ;; Data sizes:     COMRAM   BANK0   BANK1
+  1557 ;;      Params:         2       0       0
+  1558 ;;      Locals:         0       0       0
+  1559 ;;      Temps:          3       0       0
+  1560 ;;      Totals:         5       0       0
+  1561 ;;Total ram usage:        5 bytes
+  1562 ;; Hardware stack levels used: 1
+  1563 ;; Hardware stack levels required when called: 1
+  1564 ;; This function calls:
+  1565 ;;		_lcd_enable
+  1566 ;;		_nibble
+  1567 ;; This function is called by:
+  1568 ;;		_lcd_string
+  1569 ;; This function uses a non-reentrant model
+  1570 ;;
+  1571                           
+  1572                           	psect	text5
+  1573   000428                     __ptext5:
+  1574                           	callstack 0
+  1575   000428                     _lcd_data:
+  1576                           	callstack 27
+  1577   000428                     
+  1578                           ;lcd_4bit.c: 22: void lcd_data(int data);lcd_4bit.c: 23: {;lcd_4bit.c: 24:     LATCbits.
+      +                          LATC0 = 1;
+  1579   000428  808B               	bsf	139,0,c	;volatile
+  1580   00042A                     
+  1581                           ;lcd_4bit.c: 25:     nibble(data >> 4);
+  1582   00042A  C003  F005         	movff	lcd_data@data,??_lcd_data
+  1583   00042E  C004  F006         	movff	lcd_data@data+1,??_lcd_data+1
+  1584   000432  0E04               	movlw	4
+  1585   000434  6E07               	movwf	(??_lcd_data+2)^0,c
+  1586   000436                     u155:
+  1587   000436  3406               	rlcf	(??_lcd_data+1)^0,w,c
+  1588   000438  3206               	rrcf	(??_lcd_data+1)^0,f,c
+  1589   00043A  3205               	rrcf	??_lcd_data^0,f,c
+  1590   00043C  2E07               	decfsz	(??_lcd_data+2)^0,f,c
+  1591   00043E  EF1B  F002         	goto	u155
+  1592   000442  C005  F001         	movff	??_lcd_data,nibble@nib
+  1593   000446  C006  F002         	movff	??_lcd_data+1,nibble@nib+1
+  1594   00044A  EC76  F002         	call	_nibble	;wreg free
+  1595   00044E                     
+  1596                           ;lcd_4bit.c: 26:     lcd_enable();
+  1597   00044E  EC6C  F002         	call	_lcd_enable	;wreg free
+  1598   000452                     
+  1599                           ;lcd_4bit.c: 27:     nibble(data & 0x0F);
+  1600   000452  0E0F               	movlw	15
+  1601   000454  1403               	andwf	lcd_data@data^0,w,c
+  1602   000456  6E01               	movwf	nibble@nib^0,c
+  1603   000458  6A02               	clrf	(nibble@nib+1)^0,c
+  1604   00045A  EC76  F002         	call	_nibble	;wreg free
+  1605                           
+  1606                           ;lcd_4bit.c: 28:     lcd_enable();
+  1607   00045E  EC6C  F002         	call	_lcd_enable	;wreg free
+  1608   000462  0012               	return		;funcret
+  1609   000464                     __end_of_lcd_data:
+  1610                           	callstack 0
+  1611                           
+  1612 ;; *************** function _lcd_cmd *****************
+  1613 ;; Defined at:
+  1614 ;;		line 31 in file "lcd_4bit.c"
+  1615 ;; Parameters:    Size  Location     Type
+  1616 ;;  cmd             2    2[COMRAM] int 
+  1617 ;; Auto vars:     Size  Location     Type
+  1618 ;;		None
+  1619 ;; Return value:  Size  Location     Type
+  1620 ;;                  1    wreg      void 
+  1621 ;; Registers used:
+  1622 ;;		wreg, status,2, status,0, cstack
+  1623 ;; Tracked objects:
+  1624 ;;		On entry : 0/0
+  1625 ;;		On exit  : 0/0
+  1626 ;;		Unchanged: 0/0
+  1627 ;; Data sizes:     COMRAM   BANK0   BANK1
+  1628 ;;      Params:         2       0       0
+  1629 ;;      Locals:         0       0       0
+  1630 ;;      Temps:          3       0       0
+  1631 ;;      Totals:         5       0       0
+  1632 ;;Total ram usage:        5 bytes
+  1633 ;; Hardware stack levels used: 1
+  1634 ;; Hardware stack levels required when called: 1
+  1635 ;; This function calls:
+  1636 ;;		_lcd_enable
+  1637 ;;		_nibble
+  1638 ;; This function is called by:
+  1639 ;;		_display_dip
+  1640 ;;		_lcd_init
+  1641 ;; This function uses a non-reentrant model
+  1642 ;;
+  1643                           
+  1644                           	psect	text6
+  1645   000464                     __ptext6:
+  1646                           	callstack 0
+  1647   000464                     _lcd_cmd:
+  1648                           	callstack 28
+  1649   000464                     
+  1650                           ;lcd_4bit.c: 31: void lcd_cmd(int cmd);lcd_4bit.c: 32: {;lcd_4bit.c: 33:     LATCbits.LA
+      +                          TC0 = 0;
+  1651   000464  908B               	bcf	139,0,c	;volatile
+  1652   000466                     
+  1653                           ;lcd_4bit.c: 34:     nibble(cmd >> 4);
+  1654   000466  C003  F005         	movff	lcd_cmd@cmd,??_lcd_cmd
+  1655   00046A  C004  F006         	movff	lcd_cmd@cmd+1,??_lcd_cmd+1
+  1656   00046E  0E04               	movlw	4
+  1657   000470  6E07               	movwf	(??_lcd_cmd+2)^0,c
+  1658   000472                     u165:
+  1659   000472  3406               	rlcf	(??_lcd_cmd+1)^0,w,c
+  1660   000474  3206               	rrcf	(??_lcd_cmd+1)^0,f,c
+  1661   000476  3205               	rrcf	??_lcd_cmd^0,f,c
+  1662   000478  2E07               	decfsz	(??_lcd_cmd+2)^0,f,c
+  1663   00047A  EF39  F002         	goto	u165
+  1664   00047E  C005  F001         	movff	??_lcd_cmd,nibble@nib
+  1665   000482  C006  F002         	movff	??_lcd_cmd+1,nibble@nib+1
+  1666   000486  EC76  F002         	call	_nibble	;wreg free
+  1667   00048A                     
+  1668                           ;lcd_4bit.c: 35:     lcd_enable();
+  1669   00048A  EC6C  F002         	call	_lcd_enable	;wreg free
+  1670   00048E                     
+  1671                           ;lcd_4bit.c: 36:     nibble(cmd & 0x0F);
+  1672   00048E  0E0F               	movlw	15
+  1673   000490  1403               	andwf	lcd_cmd@cmd^0,w,c
+  1674   000492  6E01               	movwf	nibble@nib^0,c
+  1675   000494  6A02               	clrf	(nibble@nib+1)^0,c
+  1676   000496  EC76  F002         	call	_nibble	;wreg free
+  1677                           
+  1678                           ;lcd_4bit.c: 37:     lcd_enable();
+  1679   00049A  EC6C  F002         	call	_lcd_enable	;wreg free
+  1680   00049E  0012               	return		;funcret
+  1681   0004A0                     __end_of_lcd_cmd:
+  1682                           	callstack 0
+  1683                           
+  1684 ;; *************** function _nibble *****************
+  1685 ;; Defined at:
+  1686 ;;		line 3 in file "lcd_4bit.c"
+  1687 ;; Parameters:    Size  Location     Type
+  1688 ;;  nib             2    0[COMRAM] int 
+  1689 ;; Auto vars:     Size  Location     Type
+  1690 ;;		None
+  1691 ;; Return value:  Size  Location     Type
+  1692 ;;                  1    wreg      void 
+  1693 ;; Registers used:
+  1694 ;;		wreg, status,2, status,0
+  1695 ;; Tracked objects:
+  1696 ;;		On entry : 0/0
+  1697 ;;		On exit  : 0/0
+  1698 ;;		Unchanged: 0/0
+  1699 ;; Data sizes:     COMRAM   BANK0   BANK1
+  1700 ;;      Params:         2       0       0
+  1701 ;;      Locals:         0       0       0
+  1702 ;;      Temps:          0       0       0
+  1703 ;;      Totals:         2       0       0
+  1704 ;;Total ram usage:        2 bytes
+  1705 ;; Hardware stack levels used: 1
+  1706 ;; This function calls:
+  1707 ;;		Nothing
+  1708 ;; This function is called by:
+  1709 ;;		_lcd_data
+  1710 ;;		_lcd_cmd
+  1711 ;; This function uses a non-reentrant model
+  1712 ;;
+  1713                           
+  1714                           	psect	text7
+  1715   0004EC                     __ptext7:
+  1716                           	callstack 0
+  1717   0004EC                     _nibble:
+  1718                           	callstack 28
+  1719   0004EC                     
+  1720                           ;lcd_4bit.c: 3: void nibble(int nib);lcd_4bit.c: 4: {;lcd_4bit.c: 5:     LATC &= 0b11000
+      +                          011;
+  1721   0004EC  0EC3               	movlw	195
+  1722   0004EE  168B               	andwf	139,f,c	;volatile
+  1723                           
+  1724                           ;lcd_4bit.c: 6:     LATC |= (nib << 2);
+  1725   0004F0  4401               	rlncf	nibble@nib^0,w,c	;volatile
+  1726   0004F2  46E8               	rlncf	wreg,f,c
+  1727   0004F4  0BFC               	andlw	252
+  1728   0004F6  128B               	iorwf	139,f,c	;volatile
+  1729   0004F8  0012               	return		;funcret
+  1730   0004FA                     __end_of_nibble:
+  1731                           	callstack 0
+  1732                           
+  1733 ;; *************** function _lcd_enable *****************
+  1734 ;; Defined at:
+  1735 ;;		line 40 in file "lcd_4bit.c"
+  1736 ;; Parameters:    Size  Location     Type
+  1737 ;;		None
+  1738 ;; Auto vars:     Size  Location     Type
+  1739 ;;		None
+  1740 ;; Return value:  Size  Location     Type
+  1741 ;;                  1    wreg      void 
+  1742 ;; Registers used:
+  1743 ;;		wreg
+  1744 ;; Tracked objects:
+  1745 ;;		On entry : 0/0
+  1746 ;;		On exit  : 0/0
+  1747 ;;		Unchanged: 0/0
+  1748 ;; Data sizes:     COMRAM   BANK0   BANK1
+  1749 ;;      Params:         0       0       0
+  1750 ;;      Locals:         0       0       0
+  1751 ;;      Temps:          1       0       0
+  1752 ;;      Totals:         1       0       0
+  1753 ;;Total ram usage:        1 bytes
+  1754 ;; Hardware stack levels used: 1
+  1755 ;; This function calls:
+  1756 ;;		Nothing
+  1757 ;; This function is called by:
+  1758 ;;		_lcd_data
+  1759 ;;		_lcd_cmd
+  1760 ;; This function uses a non-reentrant model
+  1761 ;;
+  1762                           
+  1763                           	psect	text8
+  1764   0004D8                     __ptext8:
+  1765                           	callstack 0
+  1766   0004D8                     _lcd_enable:
+  1767                           	callstack 28
+  1768   0004D8                     
+  1769                           ;lcd_4bit.c: 42:     LATCbits.LATC1 = 1;
+  1770   0004D8  828B               	bsf	139,1,c	;volatile
+  1771   0004DA                     
+  1772                           ;lcd_4bit.c: 43:     _delay((unsigned long)((2)*(4000000/4000.0)));
+  1773   0004DA  0E03               	movlw	3
+  1774   0004DC  6E01               	movwf	??_lcd_enable^0,c
+  1775   0004DE  0E98               	movlw	152
+  1776   0004E0                     u237:
+  1777   0004E0  2EE8               	decfsz	wreg,f,c
+  1778   0004E2  D7FE               	bra	u237
+  1779   0004E4  2E01               	decfsz	??_lcd_enable^0,f,c
+  1780   0004E6  D7FC               	bra	u237
+  1781   0004E8                     
+  1782                           ;lcd_4bit.c: 44:     LATCbits.LATC1 = 0;
+  1783   0004E8  928B               	bcf	139,1,c	;volatile
+  1784   0004EA  0012               	return		;funcret
+  1785   0004EC                     __end_of_lcd_enable:
+  1786                           	callstack 0
+  1787                           
+  1788                           	psect	rparam
+  1789   000001                     ___rparam_used  equ	1
+  1790   000000                     ___param_bank   equ	0
+  1791   000000                     __Lparam        equ	__Lrparam
+  1792   000000                     __Hparam        equ	__Hrparam
+  1793                           
+  1794                           	psect	config
+  1795                           
+  1796                           ; Padding undefined space
+  1797   300000                     	org	3145728
+  1798   300000  FF                 	db	255
+  1799                           
+  1800                           ;Config register CONFIG1H @ 0x300001
+  1801                           ;	Oscillator Selection bits
+  1802                           ;	FOSC = ECHPIO6, EC oscillator (high power, >16 MHz)
+  1803                           ;	4X PLL Enable
+  1804                           ;	PLLCFG = OFF, Oscillator used directly
+  1805                           ;	Primary clock enable bit
+  1806                           ;	PRICLKEN = OFF, Primary clock can be disabled by software
+  1807                           ;	Fail-Safe Clock Monitor Enable bit
+  1808                           ;	FCMEN = OFF, Fail-Safe Clock Monitor disabled
+  1809                           ;	Internal/External Oscillator Switchover bit
+  1810                           ;	IESO = OFF, Oscillator Switchover mode disabled
+  1811   300001                     	org	3145729
+  1812   300001  05                 	db	5
+  1813                           
+  1814                           ;Config register CONFIG2L @ 0x300002
+  1815                           ;	Power-up Timer Enable bit
+  1816                           ;	PWRTEN = OFF, Power up timer disabled
+  1817                           ;	Brown-out Reset Enable bits
+  1818                           ;	BOREN = SBORDIS, Brown-out Reset enabled in hardware only (SBOREN is disabled)
+  1819                           ;	Brown Out Reset Voltage bits
+  1820                           ;	BORV = 190, VBOR set to 1.90 V nominal
+  1821   300002                     	org	3145730
+  1822   300002  1F                 	db	31
+  1823                           
+  1824                           ;Config register CONFIG2H @ 0x300003
+  1825                           ;	Watchdog Timer Enable bits
+  1826                           ;	WDTEN = OFF, Watch dog timer is always disabled. SWDTEN has no effect.
+  1827                           ;	Watchdog Timer Postscale Select bits
+  1828                           ;	WDTPS = 32768, 1:32768
+  1829   300003                     	org	3145731
+  1830   300003  3C                 	db	60
+  1831                           
+  1832                           ; Padding undefined space
+  1833   300004                     	org	3145732
+  1834   300004  FF                 	db	255
+  1835                           
+  1836                           ;Config register CONFIG3H @ 0x300005
+  1837                           ;	CCP2 MUX bit
+  1838                           ;	CCP2MX = PORTC1, CCP2 input/output is multiplexed with RC1
+  1839                           ;	PORTB A/D Enable bit
+  1840                           ;	PBADEN = OFF, PORTB<5:0> pins are configured as digital I/O on Reset
+  1841                           ;	P3A/CCP3 Mux bit
+  1842                           ;	CCP3MX = PORTB5, P3A/CCP3 input/output is multiplexed with RB5
+  1843                           ;	HFINTOSC Fast Start-up
+  1844                           ;	HFOFST = OFF, HFINTOSC output and ready status are delayed by the oscillator stable st
+      +                          atus
+  1845                           ;	Timer3 Clock input mux bit
+  1846                           ;	T3CMX = PORTC0, T3CKI is on RC0
+  1847                           ;	ECCP2 B output mux bit
+  1848                           ;	P2BMX = PORTB5, P2B is on RB5
+  1849                           ;	MCLR Pin Enable bit
+  1850                           ;	MCLRE = EXTMCLR, MCLR pin enabled, RE3 input pin disabled
+  1851   300005                     	org	3145733
+  1852   300005  B5                 	db	181
+  1853                           
+  1854                           ;Config register CONFIG4L @ 0x300006
+  1855                           ;	Stack Full/Underflow Reset Enable bit
+  1856                           ;	STVREN = OFF, Stack full/underflow will not cause Reset
+  1857                           ;	Single-Supply ICSP Enable bit
+  1858                           ;	LVP = OFF, Single-Supply ICSP disabled
+  1859                           ;	Extended Instruction Set Enable bit
+  1860                           ;	XINST = OFF, Instruction set extension and Indexed Addressing mode disabled (Legacy mo
+      +                          de)
+  1861                           ;	Background Debug
+  1862                           ;	DEBUG = 0x1, unprogrammed default
+  1863   300006                     	org	3145734
+  1864   300006  80                 	db	128
+  1865                           
+  1866                           ; Padding undefined space
+  1867   300007                     	org	3145735
+  1868   300007  FF                 	db	255
+  1869                           
+  1870                           ;Config register CONFIG5L @ 0x300008
+  1871                           ;	Code Protection Block 0
+  1872                           ;	CP0 = OFF, Block 0 (000200-000FFFh) not code-protected
+  1873                           ;	Code Protection Block 1
+  1874                           ;	CP1 = OFF, Block 1 (001000-001FFFh) not code-protected
+  1875   300008                     	org	3145736
+  1876   300008  03                 	db	3
+  1877                           
+  1878                           ;Config register CONFIG5H @ 0x300009
+  1879                           ;	Boot Block Code Protection bit
+  1880                           ;	CPB = OFF, Boot block (000000-0001FFh) not code-protected
+  1881                           ;	Data EEPROM Code Protection bit
+  1882                           ;	CPD = OFF, Data EEPROM not code-protected
+  1883   300009                     	org	3145737
+  1884   300009  C0                 	db	192
+  1885                           
+  1886                           ;Config register CONFIG6L @ 0x30000A
+  1887                           ;	Write Protection Block 0
+  1888                           ;	WRT0 = OFF, Block 0 (000200-000FFFh) not write-protected
+  1889                           ;	Write Protection Block 1
+  1890                           ;	WRT1 = OFF, Block 1 (001000-001FFFh) not write-protected
+  1891   30000A                     	org	3145738
+  1892   30000A  03                 	db	3
+  1893                           
+  1894                           ;Config register CONFIG6H @ 0x30000B
+  1895                           ;	Configuration Register Write Protection bit
+  1896                           ;	WRTC = OFF, Configuration registers (300000-3000FFh) not write-protected
+  1897                           ;	Boot Block Write Protection bit
+  1898                           ;	WRTB = OFF, Boot Block (000000-0001FFh) not write-protected
+  1899                           ;	Data EEPROM Write Protection bit
+  1900                           ;	WRTD = OFF, Data EEPROM not write-protected
+  1901   30000B                     	org	3145739
+  1902   30000B  E0                 	db	224
+  1903                           
+  1904                           ;Config register CONFIG7L @ 0x30000C
+  1905                           ;	Table Read Protection Block 0
+  1906                           ;	EBTR0 = OFF, Block 0 (000200-000FFFh) not protected from table reads executed in other
+      +                           blocks
+  1907                           ;	Table Read Protection Block 1
+  1908                           ;	EBTR1 = OFF, Block 1 (001000-001FFFh) not protected from table reads executed in other
+      +                           blocks
+  1909   30000C                     	org	3145740
+  1910   30000C  03                 	db	3
+  1911                           
+  1912                           ;Config register CONFIG7H @ 0x30000D
+  1913                           ;	Boot Block Table Read Protection bit
+  1914                           ;	EBTRB = OFF, Boot Block (000000-0001FFh) not protected from table reads executed in ot
+      +                          her blocks
+  1915   30000D                     	org	3145741
+  1916   30000D  40                 	db	64
+  1917                           tosu	equ	0xFFF
+  1918                           tosh	equ	0xFFE
+  1919                           tosl	equ	0xFFD
+  1920                           stkptr	equ	0xFFC
+  1921                           pclatu	equ	0xFFB
+  1922                           pclath	equ	0xFFA
+  1923                           pcl	equ	0xFF9
+  1924                           tblptru	equ	0xFF8
+  1925                           tblptrh	equ	0xFF7
+  1926                           tblptrl	equ	0xFF6
+  1927                           tablat	equ	0xFF5
+  1928                           prodh	equ	0xFF4
+  1929                           prodl	equ	0xFF3
+  1930                           indf0	equ	0xFEF
+  1931                           postinc0	equ	0xFEE
+  1932                           postdec0	equ	0xFED
+  1933                           preinc0	equ	0xFEC
+  1934                           plusw0	equ	0xFEB
+  1935                           fsr0h	equ	0xFEA
+  1936                           fsr0l	equ	0xFE9
+  1937                           wreg	equ	0xFE8
+  1938                           indf1	equ	0xFE7
+  1939                           postinc1	equ	0xFE6
+  1940                           postdec1	equ	0xFE5
+  1941                           preinc1	equ	0xFE4
+  1942                           plusw1	equ	0xFE3
+  1943                           fsr1h	equ	0xFE2
+  1944                           fsr1l	equ	0xFE1
+  1945                           bsr	equ	0xFE0
+  1946                           indf2	equ	0xFDF
+  1947                           postinc2	equ	0xFDE
+  1948                           postdec2	equ	0xFDD
+  1949                           preinc2	equ	0xFDC
+  1950                           plusw2	equ	0xFDB
+  1951                           fsr2h	equ	0xFDA
+  1952                           fsr2l	equ	0xFD9
+  1953                           status	equ	0xFD8
+
+Data Sizes:
+    Strings     25
+    Constant    16
+    Data        0
+    BSS         0
+    Persistent  0
+    Stack       0
+
+Auto Spaces:
+    Space          Size  Autos    Used
+    COMRAM           95     21      21
+    BANK0           160      0       0
+    BANK1           256      0       0
+
+Pointer List with Targets:
+
+    delay_check@prev_dip	PTR unsigned char  size(1) Largest target is 1
+		 -> main@dip(COMRAM[1]), 
+
+    lcd_string@str	PTR unsigned char  size(1) Largest target is 13
+		 -> STR_1(CODE[13]), STR_2(CODE[3]), STR_3(CODE[3]), STR_4(CODE[3]), 
+		 -> STR_5(CODE[3]), 
+
+
+Critical Paths under _main in COMRAM
+
+    _main->_delay_check
+    _lcd_init->_lcd_cmd
+    _delay_check->_display_dip
+    _display_dip->_lcd_string
+    _lcd_string->_lcd_data
+    _lcd_data->_nibble
+    _lcd_cmd->_nibble
+
+Critical Paths under _main in BANK0
+
+    None.
+
+Critical Paths under _main in BANK1
+
+    None.
+
+Call Graph Tables:
+
+ ---------------------------------------------------------------------------------
+ (Depth) Function   	        Calls       Base Space   Used Autos Params    Refs
+ ---------------------------------------------------------------------------------
+ (0) _main                                                 3     3      0     879
+                                             18 COMRAM     3     3      0
+                        _delay_check
+                        _display_dip
+                           _lcd_init
+ ---------------------------------------------------------------------------------
+ (1) _lcd_init                                             1     1      0      77
+                                              7 COMRAM     1     1      0
+                            _lcd_cmd
+ ---------------------------------------------------------------------------------
+ (1) _delay_check                                          9     6      3     434
+                                              9 COMRAM     9     6      3
+                        _display_dip
+ ---------------------------------------------------------------------------------
+ (1) _display_dip                                          1     1      0     227
+                                              8 COMRAM     1     1      0
+                            _lcd_cmd
+                         _lcd_string
+ ---------------------------------------------------------------------------------
+ (2) _lcd_string                                           1     0      1     121
+                                              7 COMRAM     1     0      1
+                           _lcd_data
+ ---------------------------------------------------------------------------------
+ (3) _lcd_data                                             5     3      2      71
+                                              2 COMRAM     5     3      2
+                         _lcd_enable
+                             _nibble
+ ---------------------------------------------------------------------------------
+ (2) _lcd_cmd                                              5     3      2      77
+                                              2 COMRAM     5     3      2
+                         _lcd_enable
+                             _nibble
+ ---------------------------------------------------------------------------------
+ (3) _nibble                                               2     0      2      26
+                                              0 COMRAM     2     0      2
+ ---------------------------------------------------------------------------------
+ (3) _lcd_enable                                           1     1      0       0
+                                              0 COMRAM     1     1      0
+ ---------------------------------------------------------------------------------
+ Estimated maximum stack depth 3
+ ---------------------------------------------------------------------------------
+
+ Call Graph Graphs:
+
+ _main (ROOT)
+   _delay_check
+     _display_dip
+       _lcd_cmd
+         _lcd_enable
+         _nibble
+       _lcd_string
+         _lcd_data
+           _lcd_enable
+           _nibble
+   _display_dip
+   _lcd_init
+     _lcd_cmd
+
+Address spaces:
+Name               Size   Autos  Total    Usage
+BITCOMRAM           95      0       0      0.0%
+BITBANK0           160      0       0      0.0%
+BITBANK1           256      0       0      0.0%
+BITBIGSFRh         108      0       0      0.0%
+BITBIGSFRll         73      0       0      0.0%
+BITBIGSFRlh         17      0       0      0.0%
+COMRAM              95     21      21     22.1%
+BANK0              160      0       0      0.0%
+BANK1              256      0       0      0.0%
+BIGRAM             511      0       0      0.0%
+STACK                0      0       0      0.0%
+DATA                 0      0      21      0.0%
+
+
+Microchip Technology PIC18 Macro Assembler V3.00 build 20241204225717 
+Symbol Table                                                                                   Sun Nov 30 08:27:04 2025
+
+           lcd_data@data 0003             ?_display_dip 0001                       l29 03D2  
+                     l37 0354                       l70 0426                       l46 02A4  
+                     l73 0462                       l67 04F8                       l76 049E  
+                     l85 04D6                       l79 04EA                      l940 044E  
+                    l934 04EC                      l950 048E                      l942 0452  
+                    l784 04D8                      l944 0464                      l936 0428  
+                    l952 04A0                      l960 0358                      l786 04DA  
+                    l946 0466                      l938 042A                      l954 04A4  
+                    l970 0394                      l962 0364                      l788 04E8  
+                    l948 048A                      l956 04B8                      l972 03A0  
+                    l964 036C                      l980 02DC                      l958 04BA  
+                    l966 037C                      l990 0306                      l968 0388  
+                    l976 03AC                      l992 030E                      l994 0326  
+                    l986 02E4                      l978 02D0                      l996 0330  
+                    l988 02EC                      u200 0354                      u201 0350  
+                    u217 041E                      u170 04D6                      u155 0436  
+                    u171 04D2                      u227 02E6                      u180 0306  
+                    u237 04E0                      u165 0472                      u181 0302  
+                    u190 0326                      u191 0322                      wreg 0FE8  
+                   l1000 033A                     l1002 033E                     l1010 03F4  
+                   l1012 0400                     l1004 03D4                     l1020 0236  
+                   l1014 040C                     l1006 03DC                     l1030 025A  
+                   l1022 023A                     l1016 0418                     l1008 03E8  
+                   l1040 02A6                     l1032 0266                     l1024 023C  
+                   l1042 02B6                     l1034 0272                     l1026 0244  
+                   l1018 022C                     l1028 024E                     l1038 027E  
+                   STR_1 0211                     STR_2 021E                     STR_3 0224  
+                   STR_4 0221                     STR_5 0227                     _LATB 0F8A  
+                   _LATC 0F8B                     _main 022C                     fsr2h 0FDA  
+                   indf2 0FDF                     fsr2l 0FD9                     start 1FFC  
+           ___param_bank 0000                    ?_main 0001                    _LATB6 7C56  
+                  _PORTB 0F81                    _TRISB 0F93                    _TRISC 0F94  
+        __end_of_lcd_cmd 04A0                    tablat 0FF5                    status 0FD8  
+        __initialization 04FA             __end_of_main 02D0            main@delay_sec 0013  
+                 ??_main 0013            __activetblptr 0002                   _TRISB4 7C9C  
+                 _TRISB5 7C9D                   _TRISB6 7C9E         __end_of_lcd_data 0464  
+       __end_of_lcd_init 0428                   _nibble 04EC                   isa$std 0001  
+              ??_lcd_cmd 0005             __mediumconst 0200                   tblptrh 0FF7  
+                 tblptrl 0FF6                   tblptru 0FF8            lcd_string@str 0008  
+             __accesstop 0060  __end_of__initialization 04FA            ___rparam_used 0001  
+         __pcstackCOMRAM 0001    __end_ofkey_scan@F5770 0211                  ?_nibble 0001  
+             _lcd_enable 04D8                ?_lcd_data 0003               _lcd_string 04A0  
+              ?_lcd_init 0001                  __Hparam 0000                  __Lparam 0000  
+           __psmallconst 0200                  __pcinit 04FA                  __ramtop 0200  
+                __ptext0 022C                  __ptext1 03D4                  __ptext2 02D0  
+                __ptext3 0356                  __ptext4 04A0                  __ptext5 0428  
+                __ptext6 0464                  __ptext7 04EC                  __ptext8 04D8  
+                _lcd_cmd 0464               ??_lcd_data 0005                  main@dip 0015  
+             ??_lcd_init 0008     end_of_initialization 04FA            __Lmediumconst 0000  
+          ??_delay_check 000D           display_dip@dip 0009                  postinc2 0FDE  
+            ?_lcd_enable 0001               lcd_cmd@cmd 0003              ?_lcd_string 0008  
+    __end_of_delay_check 0356            ??_display_dip 0009           __end_of_nibble 04FA  
+    start_initialization 04FA                 ??_nibble 0003      __end_of_display_dip 03D4  
+            _delay_check 02D0                 ?_lcd_cmd 0003              __smallconst 0200  
+               _LATCbits 0F8B              _display_dip 0356             ??_lcd_enable 0001  
+           delay_check@i 000E             delay_check@j 0010             ??_lcd_string 0009  
+              nibble@nib 0001                 __Hrparam 0000                 __Lrparam 0000  
+     __end_of_lcd_enable 04EC            key_scan@F5770 0201       __end_of_lcd_string 04D8  
+               _lcd_data 0428                 _lcd_init 03D4                 isa$xinst 0000  
+   delay_check@total_sec 000A             ?_delay_check 000A      delay_check@prev_dip 000C  
+     delay_check@new_dip 0012  

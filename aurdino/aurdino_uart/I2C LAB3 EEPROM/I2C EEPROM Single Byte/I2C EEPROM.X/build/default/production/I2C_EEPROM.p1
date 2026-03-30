@@ -1,0 +1,715 @@
+Version 4.0 HI-TECH Software Intermediate Code
+"813 C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 813: extern volatile unsigned char SSPCON __attribute__((address(0x014)));
+[v _SSPCON `Vuc ~T0 @X0 0 e@20 ]
+"1752
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 1752: extern volatile unsigned char SSPCON2 __attribute__((address(0x091)));
+[v _SSPCON2 `Vuc ~T0 @X0 0 e@145 ]
+"1821
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 1821: extern volatile unsigned char SSPADD __attribute__((address(0x093)));
+[v _SSPADD `Vuc ~T0 @X0 0 e@147 ]
+"1828
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 1828: extern volatile unsigned char SSPSTAT __attribute__((address(0x094)));
+[v _SSPSTAT `Vuc ~T0 @X0 0 e@148 ]
+"2970
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 2970: extern volatile __bit TRISC3 __attribute__((address(0x43B)));
+[v _TRISC3 `Vb ~T0 @X0 0 e@1083 ]
+"2973
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 2973: extern volatile __bit TRISC4 __attribute__((address(0x43C)));
+[v _TRISC4 `Vb ~T0 @X0 0 e@1084 ]
+"2808
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 2808: extern volatile __bit SEN __attribute__((address(0x488)));
+[v _SEN `Vb ~T0 @X0 0 e@1160 ]
+"2793
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 2793: extern volatile __bit RSEN __attribute__((address(0x489)));
+[v _RSEN `Vb ~T0 @X0 0 e@1161 ]
+"2634
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 2634: extern volatile __bit PEN __attribute__((address(0x48A)));
+[v _PEN `Vb ~T0 @X0 0 e@1162 ]
+"806
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 806: extern volatile unsigned char SSPBUF __attribute__((address(0x013)));
+[v _SSPBUF `Vuc ~T0 @X0 0 e@19 ]
+"2826
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 2826: extern volatile __bit SSPIF __attribute__((address(0x63)));
+[v _SSPIF `Vb ~T0 @X0 0 e@99 ]
+"2382
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 2382: extern volatile __bit ACKSTAT __attribute__((address(0x48E)));
+[v _ACKSTAT `Vb ~T0 @X0 0 e@1166 ]
+"2739
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 2739: extern volatile __bit RCEN __attribute__((address(0x48B)));
+[v _RCEN `Vb ~T0 @X0 0 e@1163 ]
+"2376
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 2376: extern volatile __bit ACKDT __attribute__((address(0x48D)));
+[v _ACKDT `Vb ~T0 @X0 0 e@1165 ]
+"2379
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 2379: extern volatile __bit ACKEN __attribute__((address(0x48C)));
+[v _ACKEN `Vb ~T0 @X0 0 e@1164 ]
+[v F164 `(v ~T0 @X0 1 tf1`ul ]
+"20 C:\Program Files\Microchip\xc8\v3.00\pic\include/builtins.h
+[v __delay `JF164 ~T0 @X0 0 e ]
+[p i __delay ]
+"52 C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 52: __asm("INDF equ 00h");
+[; <" INDF equ 00h ;# ">
+"59
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 59: __asm("TMR0 equ 01h");
+[; <" TMR0 equ 01h ;# ">
+"66
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 66: __asm("PCL equ 02h");
+[; <" PCL equ 02h ;# ">
+"73
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 73: __asm("STATUS equ 03h");
+[; <" STATUS equ 03h ;# ">
+"159
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 159: __asm("FSR equ 04h");
+[; <" FSR equ 04h ;# ">
+"166
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 166: __asm("PORTA equ 05h");
+[; <" PORTA equ 05h ;# ">
+"216
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 216: __asm("PORTB equ 06h");
+[; <" PORTB equ 06h ;# ">
+"278
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 278: __asm("PORTC equ 07h");
+[; <" PORTC equ 07h ;# ">
+"340
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 340: __asm("PORTD equ 08h");
+[; <" PORTD equ 08h ;# ">
+"402
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 402: __asm("PORTE equ 09h");
+[; <" PORTE equ 09h ;# ">
+"434
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 434: __asm("PCLATH equ 0Ah");
+[; <" PCLATH equ 0Ah ;# ">
+"454
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 454: __asm("INTCON equ 0Bh");
+[; <" INTCON equ 0Bh ;# ">
+"532
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 532: __asm("PIR1 equ 0Ch");
+[; <" PIR1 equ 0Ch ;# ">
+"594
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 594: __asm("PIR2 equ 0Dh");
+[; <" PIR2 equ 0Dh ;# ">
+"634
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 634: __asm("TMR1 equ 0Eh");
+[; <" TMR1 equ 0Eh ;# ">
+"641
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 641: __asm("TMR1L equ 0Eh");
+[; <" TMR1L equ 0Eh ;# ">
+"648
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 648: __asm("TMR1H equ 0Fh");
+[; <" TMR1H equ 0Fh ;# ">
+"655
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 655: __asm("T1CON equ 010h");
+[; <" T1CON equ 010h ;# ">
+"730
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 730: __asm("TMR2 equ 011h");
+[; <" TMR2 equ 011h ;# ">
+"737
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 737: __asm("T2CON equ 012h");
+[; <" T2CON equ 012h ;# ">
+"808
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 808: __asm("SSPBUF equ 013h");
+[; <" SSPBUF equ 013h ;# ">
+"815
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 815: __asm("SSPCON equ 014h");
+[; <" SSPCON equ 014h ;# ">
+"885
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 885: __asm("CCPR1 equ 015h");
+[; <" CCPR1 equ 015h ;# ">
+"892
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 892: __asm("CCPR1L equ 015h");
+[; <" CCPR1L equ 015h ;# ">
+"899
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 899: __asm("CCPR1H equ 016h");
+[; <" CCPR1H equ 016h ;# ">
+"906
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 906: __asm("CCP1CON equ 017h");
+[; <" CCP1CON equ 017h ;# ">
+"964
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 964: __asm("RCSTA equ 018h");
+[; <" RCSTA equ 018h ;# ">
+"1059
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 1059: __asm("TXREG equ 019h");
+[; <" TXREG equ 019h ;# ">
+"1066
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 1066: __asm("RCREG equ 01Ah");
+[; <" RCREG equ 01Ah ;# ">
+"1073
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 1073: __asm("CCPR2 equ 01Bh");
+[; <" CCPR2 equ 01Bh ;# ">
+"1080
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 1080: __asm("CCPR2L equ 01Bh");
+[; <" CCPR2L equ 01Bh ;# ">
+"1087
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 1087: __asm("CCPR2H equ 01Ch");
+[; <" CCPR2H equ 01Ch ;# ">
+"1094
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 1094: __asm("CCP2CON equ 01Dh");
+[; <" CCP2CON equ 01Dh ;# ">
+"1152
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 1152: __asm("ADRESH equ 01Eh");
+[; <" ADRESH equ 01Eh ;# ">
+"1159
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 1159: __asm("ADCON0 equ 01Fh");
+[; <" ADCON0 equ 01Fh ;# ">
+"1255
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 1255: __asm("OPTION_REG equ 081h");
+[; <" OPTION_REG equ 081h ;# ">
+"1325
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 1325: __asm("TRISA equ 085h");
+[; <" TRISA equ 085h ;# ">
+"1375
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 1375: __asm("TRISB equ 086h");
+[; <" TRISB equ 086h ;# ">
+"1437
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 1437: __asm("TRISC equ 087h");
+[; <" TRISC equ 087h ;# ">
+"1499
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 1499: __asm("TRISD equ 088h");
+[; <" TRISD equ 088h ;# ">
+"1561
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 1561: __asm("TRISE equ 089h");
+[; <" TRISE equ 089h ;# ">
+"1618
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 1618: __asm("PIE1 equ 08Ch");
+[; <" PIE1 equ 08Ch ;# ">
+"1680
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 1680: __asm("PIE2 equ 08Dh");
+[; <" PIE2 equ 08Dh ;# ">
+"1720
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 1720: __asm("PCON equ 08Eh");
+[; <" PCON equ 08Eh ;# ">
+"1754
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 1754: __asm("SSPCON2 equ 091h");
+[; <" SSPCON2 equ 091h ;# ">
+"1816
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 1816: __asm("PR2 equ 092h");
+[; <" PR2 equ 092h ;# ">
+"1823
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 1823: __asm("SSPADD equ 093h");
+[; <" SSPADD equ 093h ;# ">
+"1830
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 1830: __asm("SSPSTAT equ 094h");
+[; <" SSPSTAT equ 094h ;# ">
+"1999
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 1999: __asm("TXSTA equ 098h");
+[; <" TXSTA equ 098h ;# ">
+"2080
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 2080: __asm("SPBRG equ 099h");
+[; <" SPBRG equ 099h ;# ">
+"2087
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 2087: __asm("CMCON equ 09Ch");
+[; <" CMCON equ 09Ch ;# ">
+"2157
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 2157: __asm("CVRCON equ 09Dh");
+[; <" CVRCON equ 09Dh ;# ">
+"2222
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 2222: __asm("ADRESL equ 09Eh");
+[; <" ADRESL equ 09Eh ;# ">
+"2229
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 2229: __asm("ADCON1 equ 09Fh");
+[; <" ADCON1 equ 09Fh ;# ">
+"2288
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 2288: __asm("EEDATA equ 010Ch");
+[; <" EEDATA equ 010Ch ;# ">
+"2295
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 2295: __asm("EEADR equ 010Dh");
+[; <" EEADR equ 010Dh ;# ">
+"2302
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 2302: __asm("EEDATH equ 010Eh");
+[; <" EEDATH equ 010Eh ;# ">
+"2309
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 2309: __asm("EEADRH equ 010Fh");
+[; <" EEADRH equ 010Fh ;# ">
+"2316
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 2316: __asm("EECON1 equ 018Ch");
+[; <" EECON1 equ 018Ch ;# ">
+"2361
+[; ;C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic16f877a.h: 2361: __asm("EECON2 equ 018Dh");
+[; <" EECON2 equ 018Dh ;# ">
+"9 I2C_EEPROM.c
+[; ;I2C_EEPROM.c: 9: void I2C_Master_Init(const unsigned long baud)
+[v _I2C_Master_Init `(v ~T0 @X0 1 ef1`Cul ]
+"10
+[; ;I2C_EEPROM.c: 10: {
+{
+[e :U _I2C_Master_Init ]
+"9
+[; ;I2C_EEPROM.c: 9: void I2C_Master_Init(const unsigned long baud)
+[v _baud `Cul ~T0 @X0 1 r1 ]
+"10
+[; ;I2C_EEPROM.c: 10: {
+[f ]
+"11
+[; ;I2C_EEPROM.c: 11:     SSPCON = 0b00101000;
+[e = _SSPCON -> -> 40 `i `uc ]
+"12
+[; ;I2C_EEPROM.c: 12:     SSPCON2 = 0;
+[e = _SSPCON2 -> -> 0 `i `uc ]
+"13
+[; ;I2C_EEPROM.c: 13:     SSPADD = (16000000/(4*baud))-1;
+[e = _SSPADD -> - / -> -> 16000000 `l `ul * -> -> -> 4 `i `l `ul _baud -> -> -> 1 `i `l `ul `uc ]
+"14
+[; ;I2C_EEPROM.c: 14:     SSPSTAT = 0;
+[e = _SSPSTAT -> -> 0 `i `uc ]
+"15
+[; ;I2C_EEPROM.c: 15:     TRISC3 = 1;
+[e = _TRISC3 -> -> 1 `i `b ]
+"16
+[; ;I2C_EEPROM.c: 16:     TRISC4 = 1;
+[e = _TRISC4 -> -> 1 `i `b ]
+"17
+[; ;I2C_EEPROM.c: 17: }
+[e :UE 99 ]
+}
+"19
+[; ;I2C_EEPROM.c: 19: void I2C_Master_Wait()
+[v _I2C_Master_Wait `(v ~T0 @X0 1 ef ]
+"20
+[; ;I2C_EEPROM.c: 20: {
+{
+[e :U _I2C_Master_Wait ]
+[f ]
+"21
+[; ;I2C_EEPROM.c: 21:     while ((SSPSTAT & 0x04) || (SSPCON2 & 0x1F));
+[e $U 101  ]
+[e :U 102 ]
+[e :U 101 ]
+[e $ || != & -> _SSPSTAT `i -> 4 `i -> 0 `i != & -> _SSPCON2 `i -> 31 `i -> 0 `i 102  ]
+[e :U 103 ]
+"22
+[; ;I2C_EEPROM.c: 22: }
+[e :UE 100 ]
+}
+"24
+[; ;I2C_EEPROM.c: 24: void I2C_Master_Start()
+[v _I2C_Master_Start `(v ~T0 @X0 1 ef ]
+"25
+[; ;I2C_EEPROM.c: 25: {
+{
+[e :U _I2C_Master_Start ]
+[f ]
+"26
+[; ;I2C_EEPROM.c: 26:     I2C_Master_Wait();
+[e ( _I2C_Master_Wait ..  ]
+"27
+[; ;I2C_EEPROM.c: 27:     SEN = 1;
+[e = _SEN -> -> 1 `i `b ]
+"28
+[; ;I2C_EEPROM.c: 28: }
+[e :UE 104 ]
+}
+"30
+[; ;I2C_EEPROM.c: 30: void I2C_Master_RepeatedStart()
+[v _I2C_Master_RepeatedStart `(v ~T0 @X0 1 ef ]
+"31
+[; ;I2C_EEPROM.c: 31: {
+{
+[e :U _I2C_Master_RepeatedStart ]
+[f ]
+"32
+[; ;I2C_EEPROM.c: 32:     I2C_Master_Wait();
+[e ( _I2C_Master_Wait ..  ]
+"33
+[; ;I2C_EEPROM.c: 33:     RSEN = 1;
+[e = _RSEN -> -> 1 `i `b ]
+"34
+[; ;I2C_EEPROM.c: 34: }
+[e :UE 105 ]
+}
+"36
+[; ;I2C_EEPROM.c: 36: void I2C_Master_Stop()
+[v _I2C_Master_Stop `(v ~T0 @X0 1 ef ]
+"37
+[; ;I2C_EEPROM.c: 37: {
+{
+[e :U _I2C_Master_Stop ]
+[f ]
+"38
+[; ;I2C_EEPROM.c: 38:     I2C_Master_Wait();
+[e ( _I2C_Master_Wait ..  ]
+"39
+[; ;I2C_EEPROM.c: 39:     PEN = 1;
+[e = _PEN -> -> 1 `i `b ]
+"40
+[; ;I2C_EEPROM.c: 40: }
+[e :UE 106 ]
+}
+"42
+[; ;I2C_EEPROM.c: 42: unsigned char I2C_Master_Write(unsigned char data)
+[v _I2C_Master_Write `(uc ~T0 @X0 1 ef1`uc ]
+"43
+[; ;I2C_EEPROM.c: 43: {
+{
+[e :U _I2C_Master_Write ]
+"42
+[; ;I2C_EEPROM.c: 42: unsigned char I2C_Master_Write(unsigned char data)
+[v _data `uc ~T0 @X0 1 r1 ]
+"43
+[; ;I2C_EEPROM.c: 43: {
+[f ]
+"44
+[; ;I2C_EEPROM.c: 44:     I2C_Master_Wait();
+[e ( _I2C_Master_Wait ..  ]
+"45
+[; ;I2C_EEPROM.c: 45:     SSPBUF = data;
+[e = _SSPBUF _data ]
+"46
+[; ;I2C_EEPROM.c: 46:     while(!SSPIF);
+[e $U 108  ]
+[e :U 109 ]
+[e :U 108 ]
+[e $ ! _SSPIF 109  ]
+[e :U 110 ]
+"47
+[; ;I2C_EEPROM.c: 47:     SSPIF = 0;
+[e = _SSPIF -> -> 0 `i `b ]
+"48
+[; ;I2C_EEPROM.c: 48:     return ACKSTAT;
+[e ) -> _ACKSTAT `uc ]
+[e $UE 107  ]
+"49
+[; ;I2C_EEPROM.c: 49: }
+[e :UE 107 ]
+}
+"51
+[; ;I2C_EEPROM.c: 51: unsigned char I2C_Read_Byte(void)
+[v _I2C_Read_Byte `(uc ~T0 @X0 1 ef ]
+"52
+[; ;I2C_EEPROM.c: 52: {
+{
+[e :U _I2C_Read_Byte ]
+[f ]
+"54
+[; ;I2C_EEPROM.c: 54:     I2C_Master_Wait();
+[e ( _I2C_Master_Wait ..  ]
+"55
+[; ;I2C_EEPROM.c: 55:     RCEN = 1;
+[e = _RCEN -> -> 1 `i `b ]
+"56
+[; ;I2C_EEPROM.c: 56:     while(!SSPIF);
+[e $U 112  ]
+[e :U 113 ]
+[e :U 112 ]
+[e $ ! _SSPIF 113  ]
+[e :U 114 ]
+"57
+[; ;I2C_EEPROM.c: 57:     SSPIF = 0;
+[e = _SSPIF -> -> 0 `i `b ]
+"58
+[; ;I2C_EEPROM.c: 58:     I2C_Master_Wait();
+[e ( _I2C_Master_Wait ..  ]
+"59
+[; ;I2C_EEPROM.c: 59:     return SSPBUF;
+[e ) _SSPBUF ]
+[e $UE 111  ]
+"60
+[; ;I2C_EEPROM.c: 60: }
+[e :UE 111 ]
+}
+"62
+[; ;I2C_EEPROM.c: 62: void I2C_ACK(void)
+[v _I2C_ACK `(v ~T0 @X0 1 ef ]
+"63
+[; ;I2C_EEPROM.c: 63: {
+{
+[e :U _I2C_ACK ]
+[f ]
+"64
+[; ;I2C_EEPROM.c: 64:     ACKDT = 0;
+[e = _ACKDT -> -> 0 `i `b ]
+"65
+[; ;I2C_EEPROM.c: 65:     I2C_Master_Wait();
+[e ( _I2C_Master_Wait ..  ]
+"66
+[; ;I2C_EEPROM.c: 66:     ACKEN = 1;
+[e = _ACKEN -> -> 1 `i `b ]
+"67
+[; ;I2C_EEPROM.c: 67: }
+[e :UE 115 ]
+}
+"69
+[; ;I2C_EEPROM.c: 69: void I2C_NACK(void)
+[v _I2C_NACK `(v ~T0 @X0 1 ef ]
+"70
+[; ;I2C_EEPROM.c: 70: {
+{
+[e :U _I2C_NACK ]
+[f ]
+"71
+[; ;I2C_EEPROM.c: 71:     ACKDT = 1;
+[e = _ACKDT -> -> 1 `i `b ]
+"72
+[; ;I2C_EEPROM.c: 72:     I2C_Master_Wait();
+[e ( _I2C_Master_Wait ..  ]
+"73
+[; ;I2C_EEPROM.c: 73:     ACKEN = 1;
+[e = _ACKEN -> -> 1 `i `b ]
+"74
+[; ;I2C_EEPROM.c: 74: }
+[e :UE 116 ]
+}
+"82
+[; ;I2C_EEPROM.c: 82: void EEPROM_Write(unsigned int add, unsigned char data)
+[v _EEPROM_Write `(v ~T0 @X0 1 ef2`ui`uc ]
+"83
+[; ;I2C_EEPROM.c: 83: {
+{
+[e :U _EEPROM_Write ]
+"82
+[; ;I2C_EEPROM.c: 82: void EEPROM_Write(unsigned int add, unsigned char data)
+[v _add `ui ~T0 @X0 1 r1 ]
+[v _data `uc ~T0 @X0 1 r2 ]
+"83
+[; ;I2C_EEPROM.c: 83: {
+[f ]
+"84
+[; ;I2C_EEPROM.c: 84:     I2C_Master_Start();
+[e ( _I2C_Master_Start ..  ]
+"87
+[; ;I2C_EEPROM.c: 87:     while(I2C_Master_Write(0xA0)) {
+[e $U 118  ]
+[e :U 119 ]
+{
+"88
+[; ;I2C_EEPROM.c: 88:         I2C_Master_Stop();
+[e ( _I2C_Master_Stop ..  ]
+"89
+[; ;I2C_EEPROM.c: 89:         _delay((unsigned long)((5)*(16000000/4000.0)));
+[e ( __delay (1 -> * -> -> 5 `i `d / -> -> 16000000 `l `d .4000.0 `ul ]
+"90
+[; ;I2C_EEPROM.c: 90:         I2C_Master_Start();
+[e ( _I2C_Master_Start ..  ]
+"91
+[; ;I2C_EEPROM.c: 91:     }
+}
+[e :U 118 ]
+"87
+[; ;I2C_EEPROM.c: 87:     while(I2C_Master_Write(0xA0)) {
+[e $ != -> ( _I2C_Master_Write (1 -> -> 160 `i `uc `i -> 0 `i 119  ]
+[e :U 120 ]
+"93
+[; ;I2C_EEPROM.c: 93:     I2C_Master_Write(add>>8);
+[e ( _I2C_Master_Write (1 -> >> _add -> 8 `i `uc ]
+"94
+[; ;I2C_EEPROM.c: 94:     I2C_Master_Write((unsigned char)add);
+[e ( _I2C_Master_Write (1 -> _add `uc ]
+"95
+[; ;I2C_EEPROM.c: 95:     I2C_Master_Write(data);
+[e ( _I2C_Master_Write (1 _data ]
+"96
+[; ;I2C_EEPROM.c: 96:     I2C_Master_Stop();
+[e ( _I2C_Master_Stop ..  ]
+"97
+[; ;I2C_EEPROM.c: 97: }
+[e :UE 117 ]
+}
+"100
+[; ;I2C_EEPROM.c: 100: void EEPROM_Write_Page(unsigned int add, unsigned char* data, unsigned char len)
+[v _EEPROM_Write_Page `(v ~T0 @X0 1 ef3`ui`*uc`uc ]
+"101
+[; ;I2C_EEPROM.c: 101: {
+{
+[e :U _EEPROM_Write_Page ]
+"100
+[; ;I2C_EEPROM.c: 100: void EEPROM_Write_Page(unsigned int add, unsigned char* data, unsigned char len)
+[v _add `ui ~T0 @X0 1 r1 ]
+[v _data `*uc ~T0 @X0 1 r2 ]
+[v _len `uc ~T0 @X0 1 r3 ]
+"101
+[; ;I2C_EEPROM.c: 101: {
+[f ]
+"102
+[; ;I2C_EEPROM.c: 102:     I2C_Master_Start();
+[e ( _I2C_Master_Start ..  ]
+"105
+[; ;I2C_EEPROM.c: 105:     while(I2C_Master_Write(0xA0))
+[e $U 122  ]
+[e :U 123 ]
+"106
+[; ;I2C_EEPROM.c: 106:         I2C_Master_RepeatedStart();
+[e ( _I2C_Master_RepeatedStart ..  ]
+[e :U 122 ]
+"105
+[; ;I2C_EEPROM.c: 105:     while(I2C_Master_Write(0xA0))
+[e $ != -> ( _I2C_Master_Write (1 -> -> 160 `i `uc `i -> 0 `i 123  ]
+[e :U 124 ]
+"108
+[; ;I2C_EEPROM.c: 108:     I2C_Master_Write(add>>8);
+[e ( _I2C_Master_Write (1 -> >> _add -> 8 `i `uc ]
+"109
+[; ;I2C_EEPROM.c: 109:     I2C_Master_Write((unsigned char)add);
+[e ( _I2C_Master_Write (1 -> _add `uc ]
+"110
+[; ;I2C_EEPROM.c: 110:     for(unsigned int i=0; i<len; i++)
+{
+[v _i `ui ~T0 @X0 1 a ]
+[e = _i -> -> 0 `i `ui ]
+[e $U 128  ]
+[e :U 125 ]
+"111
+[; ;I2C_EEPROM.c: 111:         I2C_Master_Write(data[i]);
+[e ( _I2C_Master_Write (1 *U + _data * -> _i `ux -> -> # *U _data `ui `ux ]
+[e ++ _i -> -> 1 `i `ui ]
+[e :U 128 ]
+[e $ < _i -> _len `ui 125  ]
+[e :U 126 ]
+}
+"112
+[; ;I2C_EEPROM.c: 112:     I2C_Master_Stop();
+[e ( _I2C_Master_Stop ..  ]
+"113
+[; ;I2C_EEPROM.c: 113: }
+[e :UE 121 ]
+}
+"118
+[; ;I2C_EEPROM.c: 118: unsigned char EEPROM_Read(unsigned int add)
+[v _EEPROM_Read `(uc ~T0 @X0 1 ef1`ui ]
+"119
+[; ;I2C_EEPROM.c: 119: {
+{
+[e :U _EEPROM_Read ]
+"118
+[; ;I2C_EEPROM.c: 118: unsigned char EEPROM_Read(unsigned int add)
+[v _add `ui ~T0 @X0 1 r1 ]
+"119
+[; ;I2C_EEPROM.c: 119: {
+[f ]
+"120
+[; ;I2C_EEPROM.c: 120:     unsigned char Data;
+[v _Data `uc ~T0 @X0 1 a ]
+"121
+[; ;I2C_EEPROM.c: 121:     I2C_Master_Start();
+[e ( _I2C_Master_Start ..  ]
+"124
+[; ;I2C_EEPROM.c: 124:     while(I2C_Master_Write(0xA0)) {
+[e $U 130  ]
+[e :U 131 ]
+{
+"125
+[; ;I2C_EEPROM.c: 125:         I2C_Master_Stop();
+[e ( _I2C_Master_Stop ..  ]
+"126
+[; ;I2C_EEPROM.c: 126:         _delay((unsigned long)((5)*(16000000/4000.0)));
+[e ( __delay (1 -> * -> -> 5 `i `d / -> -> 16000000 `l `d .4000.0 `ul ]
+"127
+[; ;I2C_EEPROM.c: 127:         I2C_Master_Start();
+[e ( _I2C_Master_Start ..  ]
+"128
+[; ;I2C_EEPROM.c: 128:     }
+}
+[e :U 130 ]
+"124
+[; ;I2C_EEPROM.c: 124:     while(I2C_Master_Write(0xA0)) {
+[e $ != -> ( _I2C_Master_Write (1 -> -> 160 `i `uc `i -> 0 `i 131  ]
+[e :U 132 ]
+"130
+[; ;I2C_EEPROM.c: 130:     I2C_Master_Write(add>>8);
+[e ( _I2C_Master_Write (1 -> >> _add -> 8 `i `uc ]
+"131
+[; ;I2C_EEPROM.c: 131:     I2C_Master_Write((unsigned char)add);
+[e ( _I2C_Master_Write (1 -> _add `uc ]
+"132
+[; ;I2C_EEPROM.c: 132:     I2C_Master_RepeatedStart();
+[e ( _I2C_Master_RepeatedStart ..  ]
+"134
+[; ;I2C_EEPROM.c: 134:     I2C_Master_Write(0xA1);
+[e ( _I2C_Master_Write (1 -> -> 161 `i `uc ]
+"135
+[; ;I2C_EEPROM.c: 135:     Data = I2C_Read_Byte();
+[e = _Data ( _I2C_Read_Byte ..  ]
+"136
+[; ;I2C_EEPROM.c: 136:     I2C_NACK();
+[e ( _I2C_NACK ..  ]
+"137
+[; ;I2C_EEPROM.c: 137:     I2C_Master_Stop();
+[e ( _I2C_Master_Stop ..  ]
+"139
+[; ;I2C_EEPROM.c: 139:     return Data;
+[e ) _Data ]
+[e $UE 129  ]
+"140
+[; ;I2C_EEPROM.c: 140: }
+[e :UE 129 ]
+}
+"143
+[; ;I2C_EEPROM.c: 143: void EEPROM_Read_Page(unsigned int add, unsigned char* data, unsigned int len)
+[v _EEPROM_Read_Page `(v ~T0 @X0 1 ef3`ui`*uc`ui ]
+"144
+[; ;I2C_EEPROM.c: 144: {
+{
+[e :U _EEPROM_Read_Page ]
+"143
+[; ;I2C_EEPROM.c: 143: void EEPROM_Read_Page(unsigned int add, unsigned char* data, unsigned int len)
+[v _add `ui ~T0 @X0 1 r1 ]
+[v _data `*uc ~T0 @X0 1 r2 ]
+[v _len `ui ~T0 @X0 1 r3 ]
+"144
+[; ;I2C_EEPROM.c: 144: {
+[f ]
+"145
+[; ;I2C_EEPROM.c: 145:     I2C_Master_Start();
+[e ( _I2C_Master_Start ..  ]
+"148
+[; ;I2C_EEPROM.c: 148:     while(I2C_Master_Write(0xA0))
+[e $U 134  ]
+[e :U 135 ]
+"149
+[; ;I2C_EEPROM.c: 149:         I2C_Master_RepeatedStart();
+[e ( _I2C_Master_RepeatedStart ..  ]
+[e :U 134 ]
+"148
+[; ;I2C_EEPROM.c: 148:     while(I2C_Master_Write(0xA0))
+[e $ != -> ( _I2C_Master_Write (1 -> -> 160 `i `uc `i -> 0 `i 135  ]
+[e :U 136 ]
+"151
+[; ;I2C_EEPROM.c: 151:     I2C_Master_Write(add>>8);
+[e ( _I2C_Master_Write (1 -> >> _add -> 8 `i `uc ]
+"152
+[; ;I2C_EEPROM.c: 152:     I2C_Master_Write((unsigned char)add);
+[e ( _I2C_Master_Write (1 -> _add `uc ]
+"153
+[; ;I2C_EEPROM.c: 153:     I2C_Master_RepeatedStart();
+[e ( _I2C_Master_RepeatedStart ..  ]
+"154
+[; ;I2C_EEPROM.c: 154:     I2C_Master_Write(0xA1);
+[e ( _I2C_Master_Write (1 -> -> 161 `i `uc ]
+"156
+[; ;I2C_EEPROM.c: 156:     for(unsigned int i=0; i<len; i++)
+{
+[v _i `ui ~T0 @X0 1 a ]
+[e = _i -> -> 0 `i `ui ]
+[e $U 140  ]
+[e :U 137 ]
+"157
+[; ;I2C_EEPROM.c: 157:     {
+{
+"158
+[; ;I2C_EEPROM.c: 158:         data[i] = I2C_Read_Byte();
+[e = *U + _data * -> _i `ux -> -> # *U _data `ui `ux ( _I2C_Read_Byte ..  ]
+"159
+[; ;I2C_EEPROM.c: 159:         if(i < len-1)
+[e $ ! < _i - _len -> -> 1 `i `ui 141  ]
+"160
+[; ;I2C_EEPROM.c: 160:             I2C_ACK();
+[e ( _I2C_ACK ..  ]
+[e :U 141 ]
+"161
+[; ;I2C_EEPROM.c: 161:     }
+}
+[e ++ _i -> -> 1 `i `ui ]
+[e :U 140 ]
+[e $ < _i _len 137  ]
+[e :U 138 ]
+}
+"162
+[; ;I2C_EEPROM.c: 162:     I2C_NACK();
+[e ( _I2C_NACK ..  ]
+"163
+[; ;I2C_EEPROM.c: 163:     I2C_Master_Stop();
+[e ( _I2C_Master_Stop ..  ]
+"164
+[; ;I2C_EEPROM.c: 164: }
+[e :UE 133 ]
+}

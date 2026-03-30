@@ -1,0 +1,153 @@
+[p GLOBOPT AUTOSTATIC IEEE_DBL IEEE_FLT PIC14 PICREGULAR PICMID ]
+[d version 1.1 ]
+[d edition pro ]
+[d chip 16F877A ]
+[d frameptr 0 ]
+"5 D:\Microchip\pic\sources\c99\common\lwdiv.c
+[v ___lwdiv __lwdiv `(ui  1 e 2 0 ]
+"5 D:\Microchip\pic\sources\c99\common\lwmod.c
+[v ___lwmod __lwmod `(ui  1 e 2 0 ]
+"10 D:\Microchip\pic\sources\c99\common\sprcadd.c
+[v ___fladd __fladd `(d  1 e 4 0 ]
+"15 D:\Microchip\pic\sources\c99\common\Umul16.c
+[v ___wmul __wmul `(ui  1 e 2 0 ]
+"4 D:\Microchip\pic\sources\c99\common\Umul8_16.c
+[v __Umul8_16 _Umul8_16 `(ui  1 e 2 0 ]
+"6 D:\Microchip\pic\sources\c99\pic\__eeprom.c
+[v ___eecpymem __eecpymem `(v  1 e 1 0 ]
+"39
+[v ___memcpyee __memcpyee `(v  1 e 1 0 ]
+"31 D:\embedded class\adc.X\newmain.c
+[v _lcd_command lcd_command `(v  1 e 1 0 ]
+"39
+[v _lcd_data lcd_data `(v  1 e 1 0 ]
+"47
+[v _lcd_init lcd_init `(v  1 e 1 0 ]
+"58
+[v _lcd_set_cursor lcd_set_cursor `(v  1 e 1 0 ]
+"63
+[v _display_value display_value `(v  1 e 1 0 ]
+"78
+[v _adc_init adc_init `(v  1 e 1 0 ]
+"85
+[v _adc_read adc_read `(ui  1 e 2 0 ]
+"96
+[v _main main `(v  1 e 1 0 ]
+"340 D:/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h
+[v _PORTD PORTD `VEuc  1 e 1 @8 ]
+"1152
+[v _ADRESH ADRESH `VEuc  1 e 1 @30 ]
+"1159
+[v _ADCON0 ADCON0 `VEuc  1 e 1 @31 ]
+"1325
+[v _TRISA TRISA `VEuc  1 e 1 @133 ]
+"1437
+[v _TRISC TRISC `VEuc  1 e 1 @135 ]
+"1499
+[v _TRISD TRISD `VEuc  1 e 1 @136 ]
+"2222
+[v _ADRESL ADRESL `VEuc  1 e 1 @158 ]
+"2229
+[v _ADCON1 ADCON1 `VEuc  1 e 1 @159 ]
+"2582
+[v _GO_nDONE GO_nDONE `VEb  1 e 0 @250 ]
+"2708
+[v _RC0 RC0 `VEb  1 e 0 @56 ]
+"2717
+[v _RC3 RC3 `VEb  1 e 0 @59 ]
+"96 D:\embedded class\adc.X\newmain.c
+[v _main main `(v  1 e 1 0 ]
+{
+"97
+[v main@ch4_raw ch4_raw `ui  1 a 2 17 ]
+"98
+[v main@ch4_scaled ch4_scaled `ui  1 a 2 15 ]
+"97
+[v main@ch1_raw ch1_raw `ui  1 a 2 13 ]
+"127
+} 0
+"58
+[v _lcd_set_cursor lcd_set_cursor `(v  1 e 1 0 ]
+{
+[v lcd_set_cursor@row row `uc  1 p 1 wreg ]
+"59
+[v lcd_set_cursor@pos pos `uc  1 a 1 7 ]
+"58
+[v lcd_set_cursor@row row `uc  1 p 1 wreg ]
+[v lcd_set_cursor@col col `uc  1 p 1 3 ]
+[v lcd_set_cursor@row row `uc  1 p 1 4 ]
+"61
+} 1
+"47
+[v _lcd_init lcd_init `(v  1 e 1 0 ]
+{
+"56
+} 0
+"31
+[v _lcd_command lcd_command `(v  1 e 1 0 ]
+{
+[v lcd_command@cmd cmd `uc  1 p 1 wreg ]
+[v lcd_command@cmd cmd `uc  1 p 1 wreg ]
+[v lcd_command@cmd cmd `uc  1 p 1 2 ]
+"37
+} 1
+"63
+[v _display_value display_value `(v  1 e 1 0 ]
+{
+[v display_value@value value `ui  1 p 2 7 ]
+[v display_value@digits digits `uc  1 p 1 9 ]
+"74
+} 0
+"39
+[v _lcd_data lcd_data `(v  1 e 1 0 ]
+{
+[v lcd_data@data data `uc  1 p 1 wreg ]
+[v lcd_data@data data `uc  1 p 1 wreg ]
+[v lcd_data@data data `uc  1 p 1 6 ]
+"45
+} 1
+"5 D:\Microchip\pic\sources\c99\common\lwmod.c
+[v ___lwmod __lwmod `(ui  1 e 2 0 ]
+{
+"10
+[v ___lwmod@counter counter `uc  1 a 1 13 ]
+"5
+[v ___lwmod@divisor divisor `ui  1 p 2 0 ]
+[v ___lwmod@dividend dividend `ui  1 p 2 2 ]
+"25
+} 0
+"5 D:\Microchip\pic\sources\c99\common\lwdiv.c
+[v ___lwdiv __lwdiv `(ui  1 e 2 0 ]
+{
+"10
+[v ___lwdiv@quotient quotient `ui  1 a 2 10 ]
+"11
+[v ___lwdiv@counter counter `uc  1 a 1 12 ]
+"5
+[v ___lwdiv@divisor divisor `ui  1 p 2 6 ]
+[v ___lwdiv@dividend dividend `ui  1 p 2 8 ]
+"30
+} 0
+"85 D:\embedded class\adc.X\newmain.c
+[v _adc_read adc_read `(ui  1 e 2 0 ]
+{
+[v adc_read@channel channel `uc  1 p 1 wreg ]
+[v adc_read@channel channel `uc  1 p 1 wreg ]
+[v adc_read@channel channel `uc  1 p 1 3 ]
+"92
+} 1
+"78
+[v _adc_init adc_init `(v  1 e 1 0 ]
+{
+"83
+} 0
+"15 D:\Microchip\pic\sources\c99\common\Umul16.c
+[v ___wmul __wmul `(ui  1 e 2 0 ]
+{
+"17
+[v ___wmul@product product `ui  1 a 2 4 ]
+"15
+[v ___wmul@multiplier multiplier `ui  1 p 2 0 ]
+[v ___wmul@multiplicand multiplicand `ui  1 p 2 2 ]
+"53
+} 0

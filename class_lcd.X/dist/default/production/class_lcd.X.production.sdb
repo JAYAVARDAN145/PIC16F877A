@@ -1,0 +1,61 @@
+[p GLOBOPT AUTOSTATIC IEEE_DBL IEEE_FLT PIC14 PICREGULAR PICMID ]
+[d version 1.1 ]
+[d edition pro ]
+[d chip 16F877A ]
+[d frameptr 0 ]
+"10 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\sprcadd.c
+[v ___fladd __fladd `(d  1 e 4 0 ]
+"4 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\Umul8_16.c
+[v __Umul8_16 _Umul8_16 `(ui  1 e 2 0 ]
+"6 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\pic\__eeprom.c
+[v ___eecpymem __eecpymem `(v  1 e 1 0 ]
+"39
+[v ___memcpyee __memcpyee `(v  1 e 1 0 ]
+"25 D:\embedded class\class_lcd.X\class_lcd.c
+[v _main main `(v  1 e 1 0 ]
+"38
+[v _init init `(v  1 e 1 0 ]
+"58
+[v _Lcd_data Lcd_data `(v  1 e 1 0 ]
+"67
+[v _Lcd_command Lcd_command `(v  1 e 1 0 ]
+"340 C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h
+[v _PORTD PORTD `VEuc  1 e 1 @8 ]
+"1437
+[v _TRISC TRISC `VEuc  1 e 1 @135 ]
+"1499
+[v _TRISD TRISD `VEuc  1 e 1 @136 ]
+"2708
+[v _RC0 RC0 `VEb  1 e 0 @56 ]
+"2717
+[v _RC3 RC3 `VEb  1 e 0 @59 ]
+"22 D:\embedded class\class_lcd.X\class_lcd.c
+[v _i i `uc  1 e 1 0 ]
+"23
+[v _array array `[12]uc  1 e 12 0 ]
+"25
+[v _main main `(v  1 e 1 0 ]
+{
+"35
+} 0
+"38
+[v _init init `(v  1 e 1 0 ]
+{
+"55
+} 0
+"67
+[v _Lcd_command Lcd_command `(v  1 e 1 0 ]
+{
+[v Lcd_command@l l `uc  1 p 1 wreg ]
+[v Lcd_command@l l `uc  1 p 1 wreg ]
+[v Lcd_command@l l `uc  1 p 1 2 ]
+"73
+} 0
+"58
+[v _Lcd_data Lcd_data `(v  1 e 1 0 ]
+{
+[v Lcd_data@j j `uc  1 p 1 wreg ]
+[v Lcd_data@j j `uc  1 p 1 wreg ]
+[v Lcd_data@j j `uc  1 p 1 2 ]
+"64
+} 0

@@ -1,0 +1,167 @@
+[p GLOBOPT AUTOSTATIC IEEE_DBL IEEE_FLT PIC14 PICREGULAR PICMID ]
+[d version 1.1 ]
+[d edition pro ]
+[d chip 16F877A ]
+[d frameptr 0 ]
+"30 D:\embedded class\adc_twochannel.X\adc_two_channel_task.c
+[v _lcd_command lcd_command `(v  1 e 1 0 ]
+"38
+[v _lcd_data lcd_data `(v  1 e 1 0 ]
+"46
+[v _lcd_init lcd_init `(v  1 e 1 0 ]
+"57
+[v _lcd_set_cursor lcd_set_cursor `(v  1 e 1 0 ]
+"62
+[v _display_value display_value `(v  1 e 1 0 ]
+"77
+[v _adc_init adc_init `(v  1 e 1 0 ]
+"84
+[v _adc_read adc_read `(ui  1 e 2 0 ]
+"95
+[v _main main `(v  1 e 1 0 ]
+"5 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\__lldiv.c
+[v ___lldiv __lldiv `(ul  1 e 4 0 ]
+"5 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\lwdiv.c
+[v ___lwdiv __lwdiv `(ui  1 e 2 0 ]
+"5 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\lwmod.c
+[v ___lwmod __lwmod `(ui  1 e 2 0 ]
+"10 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\sprcadd.c
+[v ___fladd __fladd `(d  1 e 4 0 ]
+"15 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\Umul32.c
+[v ___lmul __lmul `(ul  1 e 4 0 ]
+"4 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\Umul8_16.c
+[v __Umul8_16 _Umul8_16 `(ui  1 e 2 0 ]
+"6 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\pic\__eeprom.c
+[v ___eecpymem __eecpymem `(v  1 e 1 0 ]
+"39
+[v ___memcpyee __memcpyee `(v  1 e 1 0 ]
+"340 C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h
+[v _PORTD PORTD `VEuc  1 e 1 @8 ]
+"1152
+[v _ADRESH ADRESH `VEuc  1 e 1 @30 ]
+"1159
+[v _ADCON0 ADCON0 `VEuc  1 e 1 @31 ]
+"1325
+[v _TRISA TRISA `VEuc  1 e 1 @133 ]
+"1437
+[v _TRISC TRISC `VEuc  1 e 1 @135 ]
+"1499
+[v _TRISD TRISD `VEuc  1 e 1 @136 ]
+"2222
+[v _ADRESL ADRESL `VEuc  1 e 1 @158 ]
+"2229
+[v _ADCON1 ADCON1 `VEuc  1 e 1 @159 ]
+"2582
+[v _GO_nDONE GO_nDONE `VEb  1 e 0 @250 ]
+"2708
+[v _RC0 RC0 `VEb  1 e 0 @56 ]
+"2717
+[v _RC3 RC3 `VEb  1 e 0 @59 ]
+"95 D:\embedded class\adc_twochannel.X\adc_two_channel_task.c
+[v _main main `(v  1 e 1 0 ]
+{
+"96
+[v main@ch4_raw ch4_raw `ui  1 a 2 20 ]
+"97
+[v main@ch4_scaled ch4_scaled `ui  1 a 2 18 ]
+"96
+[v main@ch1_raw ch1_raw `ui  1 a 2 16 ]
+"128
+} 0
+"57
+[v _lcd_set_cursor lcd_set_cursor `(v  1 e 1 0 ]
+{
+[v lcd_set_cursor@row row `uc  1 p 1 wreg ]
+"58
+[v lcd_set_cursor@pos pos `uc  1 a 1 7 ]
+"57
+[v lcd_set_cursor@row row `uc  1 p 1 wreg ]
+[v lcd_set_cursor@col col `uc  1 p 1 3 ]
+[v lcd_set_cursor@row row `uc  1 p 1 4 ]
+"60
+} 0
+"46
+[v _lcd_init lcd_init `(v  1 e 1 0 ]
+{
+"55
+} 0
+"30
+[v _lcd_command lcd_command `(v  1 e 1 0 ]
+{
+[v lcd_command@cmd cmd `uc  1 p 1 wreg ]
+[v lcd_command@cmd cmd `uc  1 p 1 wreg ]
+[v lcd_command@cmd cmd `uc  1 p 1 2 ]
+"36
+} 0
+"62
+[v _display_value display_value `(v  1 e 1 0 ]
+{
+[v display_value@value value `ui  1 p 2 0 ]
+[v display_value@digits digits `uc  1 p 1 2 ]
+"73
+} 0
+"38
+[v _lcd_data lcd_data `(v  1 e 1 0 ]
+{
+[v lcd_data@data data `uc  1 p 1 wreg ]
+[v lcd_data@data data `uc  1 p 1 wreg ]
+[v lcd_data@data data `uc  1 p 1 2 ]
+"44
+} 0
+"5 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\lwmod.c
+[v ___lwmod __lwmod `(ui  1 e 2 0 ]
+{
+"10
+[v ___lwmod@counter counter `uc  1 a 1 11 ]
+"5
+[v ___lwmod@divisor divisor `ui  1 p 2 7 ]
+[v ___lwmod@dividend dividend `ui  1 p 2 9 ]
+"25
+} 0
+"5 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\lwdiv.c
+[v ___lwdiv __lwdiv `(ui  1 e 2 0 ]
+{
+"10
+[v ___lwdiv@quotient quotient `ui  1 a 2 4 ]
+"11
+[v ___lwdiv@counter counter `uc  1 a 1 6 ]
+"5
+[v ___lwdiv@divisor divisor `ui  1 p 2 0 ]
+[v ___lwdiv@dividend dividend `ui  1 p 2 2 ]
+"30
+} 0
+"84 D:\embedded class\adc_twochannel.X\adc_two_channel_task.c
+[v _adc_read adc_read `(ui  1 e 2 0 ]
+{
+[v adc_read@channel channel `uc  1 p 1 wreg ]
+[v adc_read@channel channel `uc  1 p 1 wreg ]
+[v adc_read@channel channel `uc  1 p 1 3 ]
+"91
+} 0
+"77
+[v _adc_init adc_init `(v  1 e 1 0 ]
+{
+"82
+} 0
+"15 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\Umul32.c
+[v ___lmul __lmul `(ul  1 e 4 0 ]
+{
+"17
+[v ___lmul@product product `ul  1 a 4 9 ]
+"15
+[v ___lmul@multiplier multiplier `ul  1 p 4 0 ]
+[v ___lmul@multiplicand multiplicand `ul  1 p 4 4 ]
+"129
+} 0
+"5 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\__lldiv.c
+[v ___lldiv __lldiv `(ul  1 e 4 0 ]
+{
+"10
+[v ___lldiv@quotient quotient `ul  1 a 4 8 ]
+"11
+[v ___lldiv@counter counter `uc  1 a 1 12 ]
+"5
+[v ___lldiv@divisor divisor `ul  1 p 4 0 ]
+[v ___lldiv@dividend dividend `ul  1 p 4 4 ]
+"30
+} 0

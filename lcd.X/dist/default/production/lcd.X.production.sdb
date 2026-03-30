@@ -1,0 +1,76 @@
+[p GLOBOPT AUTOSTATIC IEEE_DBL IEEE_FLT PIC14 PICREGULAR PICMID ]
+[d version 1.1 ]
+[d edition pro ]
+[d chip 16F877A ]
+[d frameptr 0 ]
+"10 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\sprcadd.c
+[v ___fladd __fladd `(d  1 e 4 0 ]
+"4 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\Umul8_16.c
+[v __Umul8_16 _Umul8_16 `(ui  1 e 2 0 ]
+"6 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\pic\__eeprom.c
+[v ___eecpymem __eecpymem `(v  1 e 1 0 ]
+"39
+[v ___memcpyee __memcpyee `(v  1 e 1 0 ]
+"7 D:\embedded class\lcd.X\driver8.c
+[v _init init `(v  1 e 1 0 ]
+"15
+[v _lcd_init lcd_init `(v  1 e 1 0 ]
+"24
+[v _lcd_cmd lcd_cmd `(v  1 e 1 0 ]
+"32
+[v _lcd_data lcd_data `(v  1 e 1 0 ]
+"40
+[v _lcd_string lcd_string `(v  1 e 1 0 ]
+"23 D:\embedded class\lcd.X\lcd_8bit.c
+[v _main main `(v  1 e 1 0 ]
+"276 C:/Users/jolap/.mchp_packs/Microchip/PIC16Fxxx_DFP/1.7.162/xc8\pic\include\proc/pic16f877a.h
+[v _PORTC PORTC `VEuc  1 e 1 @7 ]
+"338
+[v _PORTD PORTD `VEuc  1 e 1 @8 ]
+"1435
+[v _TRISC TRISC `VEuc  1 e 1 @135 ]
+"1497
+[v _TRISD TRISD `VEuc  1 e 1 @136 ]
+"2706
+[v _RC0 RC0 `VEb  1 e 0 @56 ]
+"2709
+[v _RC1 RC1 `VEb  1 e 0 @57 ]
+"23 D:\embedded class\lcd.X\lcd_8bit.c
+[v _main main `(v  1 e 1 0 ]
+{
+"33
+} 0
+"40 D:\embedded class\lcd.X\driver8.c
+[v _lcd_string lcd_string `(v  1 e 1 0 ]
+{
+[v lcd_string@p p `*.24uc  1 p 1 3 ]
+"47
+} 0
+"32
+[v _lcd_data lcd_data `(v  1 e 1 0 ]
+{
+[v lcd_data@data data `uc  1 p 1 wreg ]
+[v lcd_data@data data `uc  1 p 1 wreg ]
+"34
+[v lcd_data@data data `uc  1 p 1 2 ]
+"39
+} 0
+"15
+[v _lcd_init lcd_init `(v  1 e 1 0 ]
+{
+"23
+} 0
+"24
+[v _lcd_cmd lcd_cmd `(v  1 e 1 0 ]
+{
+[v lcd_cmd@cmd cmd `uc  1 p 1 wreg ]
+[v lcd_cmd@cmd cmd `uc  1 p 1 wreg ]
+"26
+[v lcd_cmd@cmd cmd `uc  1 p 1 2 ]
+"31
+} 0
+"7
+[v _init init `(v  1 e 1 0 ]
+{
+"14
+} 0

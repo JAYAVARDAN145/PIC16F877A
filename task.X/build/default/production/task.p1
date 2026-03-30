@@ -1,0 +1,568 @@
+Version 4.0 HI-TECH Software Intermediate Code
+[p mainexit ]
+"1499 C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 1499: extern volatile unsigned char TRISD __attribute__((address(0x088)));
+[v _TRISD `Vuc ~T0 @X0 0 e@136 ]
+"1437
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 1437: extern volatile unsigned char TRISC __attribute__((address(0x087)));
+[v _TRISC `Vuc ~T0 @X0 0 e@135 ]
+"20 task.c
+[; ;task.c: 20: void lcd_init(void);
+[v _lcd_init `(v ~T0 @X0 0 ef ]
+"25
+[; ;task.c: 25: void adc_init(void);
+[v _adc_init `(v ~T0 @X0 0 ef ]
+"1325 C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 1325: extern volatile unsigned char TRISA __attribute__((address(0x085)));
+[v _TRISA `Vuc ~T0 @X0 0 e@133 ]
+"26 task.c
+[; ;task.c: 26: unsigned int adc_read(unsigned char);
+[v _adc_read `(ui ~T0 @X0 0 ef1`uc ]
+"23
+[; ;task.c: 23: void lcd_set_cursor(unsigned char, unsigned char);
+[v _lcd_set_cursor `(v ~T0 @X0 0 ef2`uc`uc ]
+"22
+[; ;task.c: 22: void lcd_data(unsigned char);
+[v _lcd_data `(v ~T0 @X0 0 ef1`uc ]
+"24
+[; ;task.c: 24: void display_value(unsigned int, unsigned char);
+[v _display_value `(v ~T0 @X0 0 ef2`ui`uc ]
+[v F164 `(v ~T0 @X0 1 tf1`ul ]
+"20 C:\Program Files\Microchip\xc8\v3.00\pic\include/builtins.h
+[v __delay `JF164 ~T0 @X0 0 e ]
+[p i __delay ]
+"21 task.c
+[; ;task.c: 21: void lcd_command(unsigned char);
+[v _lcd_command `(v ~T0 @X0 0 ef1`uc ]
+"2687 C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 2687: extern volatile __bit RB3 __attribute__((address(0x33)));
+[v _RB3 `Vb ~T0 @X0 0 e@51 ]
+"340
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 340: extern volatile unsigned char PORTD __attribute__((address(0x008)));
+[v _PORTD `Vuc ~T0 @X0 0 e@8 ]
+"2681
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 2681: extern volatile __bit RB1 __attribute__((address(0x31)));
+[v _RB1 `Vb ~T0 @X0 0 e@49 ]
+"2229
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 2229: extern volatile unsigned char ADCON1 __attribute__((address(0x09F)));
+[v _ADCON1 `Vuc ~T0 @X0 0 e@159 ]
+"1159
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 1159: extern volatile unsigned char ADCON0 __attribute__((address(0x01F)));
+[v _ADCON0 `Vuc ~T0 @X0 0 e@31 ]
+"2582
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 2582: extern volatile __bit GO_nDONE __attribute__((address(0xFA)));
+[v _GO_nDONE `Vb ~T0 @X0 0 e@250 ]
+"1152
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 1152: extern volatile unsigned char ADRESH __attribute__((address(0x01E)));
+[v _ADRESH `Vuc ~T0 @X0 0 e@30 ]
+"2222
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 2222: extern volatile unsigned char ADRESL __attribute__((address(0x09E)));
+[v _ADRESL `Vuc ~T0 @X0 0 e@158 ]
+"2 task.c
+[p x FOSC  =  XT         ]
+"3
+[p x WDTE  =  OFF        ]
+"4
+[p x PWRTE  =  OFF       ]
+"5
+[p x BOREN  =  OFF       ]
+"6
+[p x LVP  =  OFF         ]
+"7
+[p x CPD  =  OFF         ]
+"8
+[p x WRT  =  OFF         ]
+"9
+[p x CP  =  OFF          ]
+"54 C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 54: __asm("INDF equ 00h");
+[; <" INDF equ 00h ;# ">
+"61
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 61: __asm("TMR0 equ 01h");
+[; <" TMR0 equ 01h ;# ">
+"68
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 68: __asm("PCL equ 02h");
+[; <" PCL equ 02h ;# ">
+"75
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 75: __asm("STATUS equ 03h");
+[; <" STATUS equ 03h ;# ">
+"161
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 161: __asm("FSR equ 04h");
+[; <" FSR equ 04h ;# ">
+"168
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 168: __asm("PORTA equ 05h");
+[; <" PORTA equ 05h ;# ">
+"218
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 218: __asm("PORTB equ 06h");
+[; <" PORTB equ 06h ;# ">
+"280
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 280: __asm("PORTC equ 07h");
+[; <" PORTC equ 07h ;# ">
+"342
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 342: __asm("PORTD equ 08h");
+[; <" PORTD equ 08h ;# ">
+"404
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 404: __asm("PORTE equ 09h");
+[; <" PORTE equ 09h ;# ">
+"436
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 436: __asm("PCLATH equ 0Ah");
+[; <" PCLATH equ 0Ah ;# ">
+"456
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 456: __asm("INTCON equ 0Bh");
+[; <" INTCON equ 0Bh ;# ">
+"534
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 534: __asm("PIR1 equ 0Ch");
+[; <" PIR1 equ 0Ch ;# ">
+"596
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 596: __asm("PIR2 equ 0Dh");
+[; <" PIR2 equ 0Dh ;# ">
+"636
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 636: __asm("TMR1 equ 0Eh");
+[; <" TMR1 equ 0Eh ;# ">
+"643
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 643: __asm("TMR1L equ 0Eh");
+[; <" TMR1L equ 0Eh ;# ">
+"650
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 650: __asm("TMR1H equ 0Fh");
+[; <" TMR1H equ 0Fh ;# ">
+"657
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 657: __asm("T1CON equ 010h");
+[; <" T1CON equ 010h ;# ">
+"732
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 732: __asm("TMR2 equ 011h");
+[; <" TMR2 equ 011h ;# ">
+"739
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 739: __asm("T2CON equ 012h");
+[; <" T2CON equ 012h ;# ">
+"810
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 810: __asm("SSPBUF equ 013h");
+[; <" SSPBUF equ 013h ;# ">
+"817
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 817: __asm("SSPCON equ 014h");
+[; <" SSPCON equ 014h ;# ">
+"887
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 887: __asm("CCPR1 equ 015h");
+[; <" CCPR1 equ 015h ;# ">
+"894
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 894: __asm("CCPR1L equ 015h");
+[; <" CCPR1L equ 015h ;# ">
+"901
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 901: __asm("CCPR1H equ 016h");
+[; <" CCPR1H equ 016h ;# ">
+"908
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 908: __asm("CCP1CON equ 017h");
+[; <" CCP1CON equ 017h ;# ">
+"966
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 966: __asm("RCSTA equ 018h");
+[; <" RCSTA equ 018h ;# ">
+"1061
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 1061: __asm("TXREG equ 019h");
+[; <" TXREG equ 019h ;# ">
+"1068
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 1068: __asm("RCREG equ 01Ah");
+[; <" RCREG equ 01Ah ;# ">
+"1075
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 1075: __asm("CCPR2 equ 01Bh");
+[; <" CCPR2 equ 01Bh ;# ">
+"1082
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 1082: __asm("CCPR2L equ 01Bh");
+[; <" CCPR2L equ 01Bh ;# ">
+"1089
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 1089: __asm("CCPR2H equ 01Ch");
+[; <" CCPR2H equ 01Ch ;# ">
+"1096
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 1096: __asm("CCP2CON equ 01Dh");
+[; <" CCP2CON equ 01Dh ;# ">
+"1154
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 1154: __asm("ADRESH equ 01Eh");
+[; <" ADRESH equ 01Eh ;# ">
+"1161
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 1161: __asm("ADCON0 equ 01Fh");
+[; <" ADCON0 equ 01Fh ;# ">
+"1257
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 1257: __asm("OPTION_REG equ 081h");
+[; <" OPTION_REG equ 081h ;# ">
+"1327
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 1327: __asm("TRISA equ 085h");
+[; <" TRISA equ 085h ;# ">
+"1377
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 1377: __asm("TRISB equ 086h");
+[; <" TRISB equ 086h ;# ">
+"1439
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 1439: __asm("TRISC equ 087h");
+[; <" TRISC equ 087h ;# ">
+"1501
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 1501: __asm("TRISD equ 088h");
+[; <" TRISD equ 088h ;# ">
+"1563
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 1563: __asm("TRISE equ 089h");
+[; <" TRISE equ 089h ;# ">
+"1620
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 1620: __asm("PIE1 equ 08Ch");
+[; <" PIE1 equ 08Ch ;# ">
+"1682
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 1682: __asm("PIE2 equ 08Dh");
+[; <" PIE2 equ 08Dh ;# ">
+"1722
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 1722: __asm("PCON equ 08Eh");
+[; <" PCON equ 08Eh ;# ">
+"1756
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 1756: __asm("SSPCON2 equ 091h");
+[; <" SSPCON2 equ 091h ;# ">
+"1818
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 1818: __asm("PR2 equ 092h");
+[; <" PR2 equ 092h ;# ">
+"1825
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 1825: __asm("SSPADD equ 093h");
+[; <" SSPADD equ 093h ;# ">
+"1832
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 1832: __asm("SSPSTAT equ 094h");
+[; <" SSPSTAT equ 094h ;# ">
+"2001
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 2001: __asm("TXSTA equ 098h");
+[; <" TXSTA equ 098h ;# ">
+"2082
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 2082: __asm("SPBRG equ 099h");
+[; <" SPBRG equ 099h ;# ">
+"2089
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 2089: __asm("CMCON equ 09Ch");
+[; <" CMCON equ 09Ch ;# ">
+"2159
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 2159: __asm("CVRCON equ 09Dh");
+[; <" CVRCON equ 09Dh ;# ">
+"2224
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 2224: __asm("ADRESL equ 09Eh");
+[; <" ADRESL equ 09Eh ;# ">
+"2231
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 2231: __asm("ADCON1 equ 09Fh");
+[; <" ADCON1 equ 09Fh ;# ">
+"2290
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 2290: __asm("EEDATA equ 010Ch");
+[; <" EEDATA equ 010Ch ;# ">
+"2297
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 2297: __asm("EEADR equ 010Dh");
+[; <" EEADR equ 010Dh ;# ">
+"2304
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 2304: __asm("EEDATH equ 010Eh");
+[; <" EEDATH equ 010Eh ;# ">
+"2311
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 2311: __asm("EEADRH equ 010Fh");
+[; <" EEADRH equ 010Fh ;# ">
+"2318
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 2318: __asm("EECON1 equ 018Ch");
+[; <" EECON1 equ 018Ch ;# ">
+"2363
+[; ;C:/Program Files/Microchip/MPLABX/v6.25/packs/Microchip/PIC16Fxxx_DFP/1.6.156/xc8\pic\include\proc/pic16f877a.h: 2363: __asm("EECON2 equ 018Dh");
+[; <" EECON2 equ 018Dh ;# ">
+[v $root$_main `(v ~T0 @X0 0 e ]
+"28 task.c
+[; ;task.c: 28: void main(void) {
+[v _main `(v ~T0 @X0 1 ef ]
+{
+[e :U _main ]
+[f ]
+"29
+[; ;task.c: 29:     unsigned int ch1_raw, ch4_raw, ch4_cal;
+[v _ch1_raw `ui ~T0 @X0 1 a ]
+[v _ch4_raw `ui ~T0 @X0 1 a ]
+[v _ch4_cal `ui ~T0 @X0 1 a ]
+"31
+[; ;task.c: 31:     TRISD = 0x00;
+[e = _TRISD -> -> 0 `i `uc ]
+"32
+[; ;task.c: 32:     TRISC &= 0xF4;
+[e =& _TRISC -> -> 244 `i `Vuc ]
+"34
+[; ;task.c: 34:     lcd_init();
+[e ( _lcd_init ..  ]
+"35
+[; ;task.c: 35:     adc_init();
+[e ( _adc_init ..  ]
+"36
+[; ;task.c: 36:     TRISA |= 0x22;
+[e =| _TRISA -> -> 34 `i `Vuc ]
+"38
+[; ;task.c: 38:     while (1) {
+[e :U 101 ]
+{
+"39
+[; ;task.c: 39:         ch1_raw = adc_read(1);
+[e = _ch1_raw ( _adc_read (1 -> -> 1 `i `uc ]
+"40
+[; ;task.c: 40:         ch4_raw = adc_read(4);
+[e = _ch4_raw ( _adc_read (1 -> -> 4 `i `uc ]
+"43
+[; ;task.c: 43:         ch4_cal = (ch4_raw * 135) / 1023;
+[e = _ch4_cal / * _ch4_raw -> -> 135 `i `ui -> -> 1023 `i `ui ]
+"46
+[; ;task.c: 46:         if (ch4_raw >= 1023) ch4_cal = 135;
+[e $ ! >= _ch4_raw -> -> 1023 `i `ui 103  ]
+[e = _ch4_cal -> -> 135 `i `ui ]
+[e :U 103 ]
+"47
+[; ;task.c: 47:         if (ch4_raw == 0) ch4_cal = 0;
+[e $ ! == _ch4_raw -> -> 0 `i `ui 104  ]
+[e = _ch4_cal -> -> 0 `i `ui ]
+[e :U 104 ]
+"50
+[; ;task.c: 50:         lcd_set_cursor(0, 0);
+[e ( _lcd_set_cursor (2 , -> -> 0 `i `uc -> -> 0 `i `uc ]
+"51
+[; ;task.c: 51:         lcd_data('C'); lcd_data('H'); lcd_data('1'); lcd_data(':'); lcd_data(' ');
+[e ( _lcd_data (1 -> -> 67 `ui `uc ]
+[e ( _lcd_data (1 -> -> 72 `ui `uc ]
+[e ( _lcd_data (1 -> -> 49 `ui `uc ]
+[e ( _lcd_data (1 -> -> 58 `ui `uc ]
+[e ( _lcd_data (1 -> -> 32 `ui `uc ]
+"52
+[; ;task.c: 52:         display_value(ch1_raw, 4);
+[e ( _display_value (2 , _ch1_raw -> -> 4 `i `uc ]
+"53
+[; ;task.c: 53:         lcd_data('V');
+[e ( _lcd_data (1 -> -> 86 `ui `uc ]
+"56
+[; ;task.c: 56:         lcd_set_cursor(1, 0);
+[e ( _lcd_set_cursor (2 , -> -> 1 `i `uc -> -> 0 `i `uc ]
+"57
+[; ;task.c: 57:         lcd_data('C'); lcd_data('H'); lcd_data('4'); lcd_data(':'); lcd_data(' ');
+[e ( _lcd_data (1 -> -> 67 `ui `uc ]
+[e ( _lcd_data (1 -> -> 72 `ui `uc ]
+[e ( _lcd_data (1 -> -> 52 `ui `uc ]
+[e ( _lcd_data (1 -> -> 58 `ui `uc ]
+[e ( _lcd_data (1 -> -> 32 `ui `uc ]
+"58
+[; ;task.c: 58:         display_value(ch4_cal, 3);
+[e ( _display_value (2 , _ch4_cal -> -> 3 `i `uc ]
+"59
+[; ;task.c: 59:         lcd_data('V');
+[e ( _lcd_data (1 -> -> 86 `ui `uc ]
+"61
+[; ;task.c: 61:         _delay((unsigned long)((200)*(6000000/4000.0)));
+[e ( __delay (1 -> * -> -> 200 `i `d / -> -> 6000000 `l `d .4000.0 `ul ]
+"62
+[; ;task.c: 62:     }
+}
+[e :U 100 ]
+[e $U 101  ]
+[e :U 102 ]
+"63
+[; ;task.c: 63: }
+[e :UE 99 ]
+}
+"65
+[; ;task.c: 65: void lcd_init(void) {
+[v _lcd_init `(v ~T0 @X0 1 ef ]
+{
+[e :U _lcd_init ]
+[f ]
+"66
+[; ;task.c: 66:     _delay((unsigned long)((15)*(6000000/4000.0)));
+[e ( __delay (1 -> * -> -> 15 `i `d / -> -> 6000000 `l `d .4000.0 `ul ]
+"67
+[; ;task.c: 67:     lcd_command(0x38);
+[e ( _lcd_command (1 -> -> 56 `i `uc ]
+"68
+[; ;task.c: 68:     _delay((unsigned long)((5)*(6000000/4000.0)));
+[e ( __delay (1 -> * -> -> 5 `i `d / -> -> 6000000 `l `d .4000.0 `ul ]
+"69
+[; ;task.c: 69:     lcd_command(0x38);
+[e ( _lcd_command (1 -> -> 56 `i `uc ]
+"70
+[; ;task.c: 70:     _delay((unsigned long)((1)*(6000000/4000.0)));
+[e ( __delay (1 -> * -> -> 1 `i `d / -> -> 6000000 `l `d .4000.0 `ul ]
+"71
+[; ;task.c: 71:     lcd_command(0x38);
+[e ( _lcd_command (1 -> -> 56 `i `uc ]
+"72
+[; ;task.c: 72:     lcd_command(0x0C);
+[e ( _lcd_command (1 -> -> 12 `i `uc ]
+"73
+[; ;task.c: 73:     lcd_command(0x06);
+[e ( _lcd_command (1 -> -> 6 `i `uc ]
+"74
+[; ;task.c: 74:     lcd_command(0x01);
+[e ( _lcd_command (1 -> -> 1 `i `uc ]
+"75
+[; ;task.c: 75:     _delay((unsigned long)((2)*(6000000/4000.0)));
+[e ( __delay (1 -> * -> -> 2 `i `d / -> -> 6000000 `l `d .4000.0 `ul ]
+"76
+[; ;task.c: 76: }
+[e :UE 105 ]
+}
+"78
+[; ;task.c: 78: void lcd_command(unsigned char cmd) {
+[v _lcd_command `(v ~T0 @X0 1 ef1`uc ]
+{
+[e :U _lcd_command ]
+[v _cmd `uc ~T0 @X0 1 r1 ]
+[f ]
+"79
+[; ;task.c: 79:     RB3 = 0;
+[e = _RB3 -> -> 0 `i `b ]
+"80
+[; ;task.c: 80:     PORTD = cmd;
+[e = _PORTD _cmd ]
+"81
+[; ;task.c: 81:     RB1 = 1;
+[e = _RB1 -> -> 1 `i `b ]
+"82
+[; ;task.c: 82:     _delay((unsigned long)((100)*(6000000/4000000.0)));
+[e ( __delay (1 -> * -> -> 100 `i `d / -> -> 6000000 `l `d .4000000.0 `ul ]
+"83
+[; ;task.c: 83:     RB1 = 0;
+[e = _RB1 -> -> 0 `i `b ]
+"84
+[; ;task.c: 84:     _delay((unsigned long)((1)*(6000000/4000.0)));
+[e ( __delay (1 -> * -> -> 1 `i `d / -> -> 6000000 `l `d .4000.0 `ul ]
+"85
+[; ;task.c: 85: }
+[e :UE 106 ]
+}
+"87
+[; ;task.c: 87: void lcd_data(unsigned char data) {
+[v _lcd_data `(v ~T0 @X0 1 ef1`uc ]
+{
+[e :U _lcd_data ]
+[v _data `uc ~T0 @X0 1 r1 ]
+[f ]
+"88
+[; ;task.c: 88:     RB3 = 1;
+[e = _RB3 -> -> 1 `i `b ]
+"89
+[; ;task.c: 89:     PORTD = data;
+[e = _PORTD _data ]
+"90
+[; ;task.c: 90:     RB1 = 1;
+[e = _RB1 -> -> 1 `i `b ]
+"91
+[; ;task.c: 91:     _delay((unsigned long)((100)*(6000000/4000000.0)));
+[e ( __delay (1 -> * -> -> 100 `i `d / -> -> 6000000 `l `d .4000000.0 `ul ]
+"92
+[; ;task.c: 92:     RB1 = 0;
+[e = _RB1 -> -> 0 `i `b ]
+"93
+[; ;task.c: 93:     _delay((unsigned long)((100)*(6000000/4000000.0)));
+[e ( __delay (1 -> * -> -> 100 `i `d / -> -> 6000000 `l `d .4000000.0 `ul ]
+"94
+[; ;task.c: 94: }
+[e :UE 107 ]
+}
+"96
+[; ;task.c: 96: void lcd_set_cursor(unsigned char row, unsigned char col) {
+[v _lcd_set_cursor `(v ~T0 @X0 1 ef2`uc`uc ]
+{
+[e :U _lcd_set_cursor ]
+[v _row `uc ~T0 @X0 1 r1 ]
+[v _col `uc ~T0 @X0 1 r2 ]
+[f ]
+"97
+[; ;task.c: 97:     unsigned char address = (row == 0) ? (0x80 + col) : (0xC0 + col);
+[v _address `uc ~T0 @X0 1 a ]
+[e = _address -> ? == -> _row `i -> 0 `i : + -> 128 `i -> _col `i + -> 192 `i -> _col `i `uc ]
+"98
+[; ;task.c: 98:     lcd_command(address);
+[e ( _lcd_command (1 _address ]
+"99
+[; ;task.c: 99: }
+[e :UE 108 ]
+}
+"101
+[; ;task.c: 101: void display_value(unsigned int num, unsigned char digits) {
+[v _display_value `(v ~T0 @X0 1 ef2`ui`uc ]
+{
+[e :U _display_value ]
+[v _num `ui ~T0 @X0 1 r1 ]
+[v _digits `uc ~T0 @X0 1 r2 ]
+[f ]
+"102
+[; ;task.c: 102:     if (digits == 4) {
+[e $ ! == -> _digits `i -> 4 `i 110  ]
+{
+"103
+[; ;task.c: 103:         lcd_data((num / 1000) + '0');
+[e ( _lcd_data (1 -> + / _num -> -> 1000 `i `ui -> 48 `ui `uc ]
+"104
+[; ;task.c: 104:         lcd_data(((num / 100) % 10) + '0');
+[e ( _lcd_data (1 -> + % / _num -> -> 100 `i `ui -> -> 10 `i `ui -> 48 `ui `uc ]
+"105
+[; ;task.c: 105:         lcd_data(((num / 10) % 10) + '0');
+[e ( _lcd_data (1 -> + % / _num -> -> 10 `i `ui -> -> 10 `i `ui -> 48 `ui `uc ]
+"106
+[; ;task.c: 106:         lcd_data((num % 10) + '0');
+[e ( _lcd_data (1 -> + % _num -> -> 10 `i `ui -> 48 `ui `uc ]
+"107
+[; ;task.c: 107:     } else {
+}
+[e $U 111  ]
+[e :U 110 ]
+{
+"108
+[; ;task.c: 108:         lcd_data(((num / 100) % 10) + '0');
+[e ( _lcd_data (1 -> + % / _num -> -> 100 `i `ui -> -> 10 `i `ui -> 48 `ui `uc ]
+"109
+[; ;task.c: 109:         lcd_data(((num / 10) % 10) + '0');
+[e ( _lcd_data (1 -> + % / _num -> -> 10 `i `ui -> -> 10 `i `ui -> 48 `ui `uc ]
+"110
+[; ;task.c: 110:         lcd_data((num % 10) + '0');
+[e ( _lcd_data (1 -> + % _num -> -> 10 `i `ui -> 48 `ui `uc ]
+"111
+[; ;task.c: 111:     }
+}
+[e :U 111 ]
+"112
+[; ;task.c: 112: }
+[e :UE 109 ]
+}
+"114
+[; ;task.c: 114: void adc_init(void) {
+[v _adc_init `(v ~T0 @X0 1 ef ]
+{
+[e :U _adc_init ]
+[f ]
+"115
+[; ;task.c: 115:     ADCON1 = 0x80;
+[e = _ADCON1 -> -> 128 `i `uc ]
+"116
+[; ;task.c: 116:     ADCON0 = 0x41;
+[e = _ADCON0 -> -> 65 `i `uc ]
+"117
+[; ;task.c: 117:     _delay((unsigned long)((10)*(6000000/4000.0)));
+[e ( __delay (1 -> * -> -> 10 `i `d / -> -> 6000000 `l `d .4000.0 `ul ]
+"118
+[; ;task.c: 118: }
+[e :UE 112 ]
+}
+"120
+[; ;task.c: 120: unsigned int adc_read(unsigned char channel) {
+[v _adc_read `(ui ~T0 @X0 1 ef1`uc ]
+{
+[e :U _adc_read ]
+[v _channel `uc ~T0 @X0 1 r1 ]
+[f ]
+"121
+[; ;task.c: 121:     ADCON0 &= 0xC5;
+[e =& _ADCON0 -> -> 197 `i `Vuc ]
+"122
+[; ;task.c: 122:     ADCON0 |= (channel << 3);
+[e =| _ADCON0 -> << -> _channel `i -> 3 `i `Vuc ]
+"123
+[; ;task.c: 123:     _delay((unsigned long)((20)*(6000000/4000000.0)));
+[e ( __delay (1 -> * -> -> 20 `i `d / -> -> 6000000 `l `d .4000000.0 `ul ]
+"124
+[; ;task.c: 124:     GO_nDONE = 1;
+[e = _GO_nDONE -> -> 1 `i `b ]
+"125
+[; ;task.c: 125:     while (GO_nDONE);
+[e $U 114  ]
+[e :U 115 ]
+[e :U 114 ]
+[e $ _GO_nDONE 115  ]
+[e :U 116 ]
+"126
+[; ;task.c: 126:     return ((ADRESH << 8) + ADRESL);
+[e ) -> + << -> _ADRESH `i -> 8 `i -> _ADRESL `i `ui ]
+[e $UE 113  ]
+"127
+[; ;task.c: 127: }
+[e :UE 113 ]
+}
